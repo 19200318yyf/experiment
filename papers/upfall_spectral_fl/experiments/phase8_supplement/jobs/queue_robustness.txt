@@ -1,0 +1,10 @@
+# A4L / A1L 鲁棒性（UPU：50轮 · dev_v2 · Linear）
+a4l multiclass 42 --eval-robustness --eval-imu-missing
+a4l multiclass 43 --eval-robustness --eval-imu-missing
+a4l multiclass 44 --eval-robustness --eval-imu-missing
+a1l multiclass 42 --eval-robustness --eval-imu-missing
+a1l multiclass 43 --eval-robustness --eval-imu-missing
+a1l multiclass 44 --eval-robustness --eval-imu-missing
+a4l binary 42 --eval-robustness --eval-imu-missing
+a4l binary 43 --eval-robustness --eval-imu-missing
+a4l binary 44 --eval-robustness --eval-imu-missing

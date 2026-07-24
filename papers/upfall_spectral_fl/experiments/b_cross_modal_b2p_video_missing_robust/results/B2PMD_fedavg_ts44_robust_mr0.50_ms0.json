@@ -1,0 +1,18 @@
+{
+  "variant": "B2PMD",
+  "algorithm": "fedavg",
+  "train_seed": 44,
+  "missing_rate": 0.5,
+  "mask_seed": 0,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/b_cross_modal_b2p/runs/20260615_123508_b_cross_modal_b2p_B2PMD_fedavg_s44/best_model_robust.pt",
+  "ckpt_type": "robust",
+  "phase_ckpt": "b_cross_modal_b2p",
+  "n_missing": 87,
+  "n_available": 77,
+  "overall_accuracy": 83.53658536585365,
+  "overall_macro_f1": 83.5528506635292,
+  "missing_accuracy": 80.45977011494253,
+  "missing_macro_f1": 80.24188230070583,
+  "available_accuracy": 87.01298701298701,
+  "available_macro_f1": 87.04707057648234
+}

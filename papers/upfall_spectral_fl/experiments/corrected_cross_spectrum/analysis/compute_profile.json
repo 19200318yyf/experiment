@@ -1,0 +1,34 @@
+{
+  "a1l": {
+    "variant": "A1L",
+    "trainable_params": 498603,
+    "total_params": 498603,
+    "model_size_mb": 1.902,
+    "latency_ms_cpu": 1.8252,
+    "latency_ms_cuda": 0.5938
+  },
+  "a4l": {
+    "variant": "A4L",
+    "trainable_params": 500268,
+    "total_params": 500268,
+    "model_size_mb": 1.9084,
+    "latency_ms_cpu": 8.7213,
+    "latency_ms_cuda": 1.0043
+  },
+  "a4pl": {
+    "variant": "A4PL",
+    "trainable_params": 500268,
+    "total_params": 500268,
+    "model_size_mb": 1.9084,
+    "latency_ms_cpu": 10.0449,
+    "latency_ms_cuda": 0.9062
+  },
+  "a4nr": {
+    "variant": "A4NR",
+    "trainable_params": 500268,
+    "total_params": 500268,
+    "model_size_mb": 1.9084,
+    "latency_ms_cpu": 9.8373,
+    "latency_ms_cuda": 0.9439
+  }
+}

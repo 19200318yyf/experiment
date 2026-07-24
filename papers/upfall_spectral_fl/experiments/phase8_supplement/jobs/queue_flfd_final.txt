@@ -1,0 +1,7 @@
+# FL-FD final_v2 Trial3 测试
+binary 42
+binary 43
+binary 44
+multiclass 42
+multiclass 43
+multiclass 44

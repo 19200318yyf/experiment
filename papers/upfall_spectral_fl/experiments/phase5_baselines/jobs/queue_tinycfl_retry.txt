@@ -1,0 +1,3 @@
+# TinyCFL 补跑：seed 43/44（前端共用 s42 checkpoint）
+tinycfl_full participating binary 43 --rounds 100
+tinycfl_full participating binary 44 --rounds 100

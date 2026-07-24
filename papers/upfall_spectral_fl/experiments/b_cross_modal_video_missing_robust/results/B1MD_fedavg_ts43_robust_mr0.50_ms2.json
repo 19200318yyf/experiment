@@ -1,0 +1,18 @@
+{
+  "variant": "B1MD",
+  "algorithm": "fedavg",
+  "train_seed": 43,
+  "missing_rate": 0.5,
+  "mask_seed": 2,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/b_cross_modal/runs/20260614_204245_b_cross_modal_B1MD_fedavg_s43/best_model_robust.pt",
+  "ckpt_type": "robust",
+  "phase_ckpt": "b_cross_modal",
+  "n_missing": 87,
+  "n_available": 77,
+  "overall_accuracy": 83.53658536585365,
+  "overall_macro_f1": 83.30968316242358,
+  "missing_accuracy": 78.16091954022988,
+  "missing_macro_f1": 77.83693860319246,
+  "available_accuracy": 89.6103896103896,
+  "available_macro_f1": 89.08336761277937
+}

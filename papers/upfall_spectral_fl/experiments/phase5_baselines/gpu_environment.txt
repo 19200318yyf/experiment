@@ -1,0 +1,69 @@
+Thu Jun 18 16:55:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L20                     On  |   00000000:01:00.0 Off |                    0 |
+| N/A   53C    P0            240W /  350W |    7629MiB /  46068MiB |     98%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA L20                     On  |   00000000:21:00.0 Off |                    0 |
+| N/A   46C    P0            191W /  350W |    6422MiB /  46068MiB |     93%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA L20                     On  |   00000000:41:00.0 Off |                    0 |
+| N/A   47C    P0            201W /  350W |    6422MiB /  46068MiB |     93%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA L20                     On  |   00000000:61:00.0 Off |                    0 |
+| N/A   44C    P0            192W /  350W |    6422MiB /  46068MiB |     95%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA L20                     On  |   00000000:81:00.0 Off |                    0 |
+| N/A   69C    P0            353W /  350W |    4400MiB /  46068MiB |     98%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA L20                     On  |   00000000:A1:00.0 Off |                    0 |
+| N/A   72C    P0            336W /  350W |    4252MiB /  46068MiB |     90%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA L20                     On  |   00000000:C1:00.0 Off |                    0 |
+| N/A   75C    P0            333W /  350W |    4260MiB /  46068MiB |     90%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA L20                     On  |   00000000:E1:00.0 Off |                    0 |
+| N/A   70C    P0            339W /  350W |    4546MiB /  46068MiB |     95%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    0   N/A  N/A            7614      G   /usr/lib/xorg/Xorg                      111MiB |
+|    0   N/A  N/A            7685      G   xfwm4                                    15MiB |
+|    0   N/A  N/A            7917      G   ...ault/.steam/ubuntu12_32/steam          6MiB |
+|    0   N/A  N/A            8432      G   ./steamwebhelper                          6MiB |
+|    0   N/A  N/A         1635202    C+G   ...am/ubuntu12_64/steamwebhelper         12MiB |
+|    0   N/A  N/A         2697373      C   python                                  994MiB |
+|    0   N/A  N/A         2899987      C   ...nda3/envs/DADL_hyf/bin/python       6398MiB |
+|    1   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    1   N/A  N/A         2899988      C   ...nda3/envs/DADL_hyf/bin/python       6398MiB |
+|    2   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    2   N/A  N/A         2899989      C   ...nda3/envs/DADL_hyf/bin/python       6398MiB |
+|    3   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    3   N/A  N/A         2899990      C   ...nda3/envs/DADL_hyf/bin/python       6398MiB |
+|    4   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    4   N/A  N/A         3309307      C   ....conda/envs/qks310/bin/python       4378MiB |
+|    5   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    5   N/A  N/A         3133808      C   ....conda/envs/qks310/bin/python       4230MiB |
+|    6   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    6   N/A  N/A         3255016      C   ....conda/envs/qks310/bin/python       4238MiB |
+|    7   N/A  N/A            3461      G   /usr/lib/xorg/Xorg                        4MiB |
+|    7   N/A  N/A         3257074      C   ....conda/envs/qks310/bin/python       4524MiB |
++-----------------------------------------------------------------------------------------+

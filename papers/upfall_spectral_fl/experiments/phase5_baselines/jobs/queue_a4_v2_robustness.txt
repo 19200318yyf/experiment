@@ -1,0 +1,25 @@
+# A4-v2 重跑 + 鲁棒性评估（video missing 0/20/50/100% on val）
+# 格式: METHOD EVAL_PROTOCOL TASK SEED EXTRA_FLAGS...
+
+# --- A4 v2 主结果 ---
+a4 participating binary 42 --eval-robustness
+a4 participating binary 43 --eval-robustness
+a4 participating binary 44 --eval-robustness
+a4 participating multiclass 42 --eval-robustness
+a4 participating multiclass 43 --eval-robustness
+a4 participating multiclass 44 --eval-robustness
+
+# --- A1/A3 鲁棒性对照（11类）---
+a1 participating multiclass 42 --eval-robustness
+a1 participating multiclass 43 --eval-robustness
+a1 participating multiclass 44 --eval-robustness
+a3 participating multiclass 42 --eval-robustness
+a3 participating multiclass 43 --eval-robustness
+a3 participating multiclass 44 --eval-robustness
+
+# --- 训练期 20% 视觉缺失 + 鲁棒性评估 ---
+a4 participating multiclass 42 --eval-robustness --sample-visual-missing-rate 0.2
+a4 participating binary 42 --eval-robustness --sample-visual-missing-rate 0.2
+
+# --- IMU 缺失鲁棒性（A4，验证集 0/20/50/100% IMU 置零）---
+a4 participating multiclass 42 --eval-robustness --eval-imu-missing

@@ -1,0 +1,16 @@
+{
+  "variant": "IMUL",
+  "algorithm": "fedavg",
+  "train_seed": 44,
+  "missing_rate": 0.2,
+  "mask_seed": 2,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_linear_fair_table/runs/20260614_171004_phase3_linear_fair_table_IMUL_fedavg_s44/best_model.pt",
+  "n_missing": 33,
+  "n_available": 131,
+  "overall_accuracy": 76.82926829268293,
+  "overall_macro_f1": 76.46152905576031,
+  "missing_accuracy": 75.75757575757575,
+  "missing_macro_f1": 75.15151515151514,
+  "available_accuracy": 77.09923664122137,
+  "available_macro_f1": 76.67497466436512
+}

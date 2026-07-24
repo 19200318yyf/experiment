@@ -1,0 +1,11 @@
+# 补跑：Focal / 模态缺失 / 多 seed
+tcnte_focal  participating  binary  42
+tcnte_focal  participating  binary  43
+tcnte_focal  participating  binary  44
+tcnte  participating  binary  43
+tcnte  participating  binary  44
+mfedmc_nn  participating  binary  42  -  --client-modality-ratio
+mfedmc_nn  participating  binary  42  -  --sample-visual-missing-rate 0.2
+mfedmc_nn  participating  binary  43
+fedavg  participating  binary  43
+fedper  participating  binary  43

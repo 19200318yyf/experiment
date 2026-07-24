@@ -1,0 +1,13 @@
+# TinyCFL-adapted-MLP 开发队列（串行后台）
+# 格式：METHOD EVAL_PROTOCOL TASK SEED FOLD_OR_EXTRA
+# 冒烟 5 轮
+tinycfl_v0 participating binary 42 --rounds 5
+tinycfl_v1 participating binary 42 --rounds 5
+tinycfl_v2 participating binary 42 --rounds 5
+tinycfl_full participating binary 42 --rounds 5
+# 主实验 100 轮
+tinycfl_v0 participating binary 42 --rounds 100
+tinycfl_v2 participating binary 42 --rounds 100
+tinycfl_full participating binary 42 --rounds 100
+tinycfl_full participating binary 43 --rounds 100
+tinycfl_full participating binary 44 --rounds 100

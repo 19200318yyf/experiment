@@ -1,0 +1,88 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Editors and operating-system files
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local credentials and connection state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+**/credentials.json
+**/client_secrets.json
+**/token.json
+.gitee_known_hosts
+.gitee_known_hosts.tmp
+
+# Raw datasets, processed tensors, and legacy copies
+/dataset/
+!/dataset/.gitkeep
+/outputs/
+/legacy/
+/newfolder/
+/papers/upfall_spectral_fl/data/
+
+# Training runs, caches, checkpoints, and transient job state
+**/runs/
+**/checkpoints/
+**/pretrain/
+**/logs/
+**/pids/
+**/wandb/
+**/tensorboard/
+**/hf_cache/
+**/.lock/
+*.pid
+nohup.out
+*.out
+*.log
+
+# Model weights and generated binary arrays
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+
+# Download archives and third-party reference paper
+*.zip
+*.7z
+*.tar
+*.tar.gz
+/FL-FD Federatedlearning-based fall detection with multimodaldatafusion.pdf
+
+# LaTeX temporary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc

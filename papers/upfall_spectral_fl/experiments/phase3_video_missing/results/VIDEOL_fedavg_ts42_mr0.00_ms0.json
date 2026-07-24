@@ -1,0 +1,16 @@
+{
+  "variant": "VIDEOL",
+  "algorithm": "fedavg",
+  "train_seed": 42,
+  "missing_rate": 0.0,
+  "mask_seed": 0,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_linear_fair_table/runs/20260614_170016_phase3_linear_fair_table_VIDEOL_fedavg_s42/best_model.pt",
+  "n_missing": 0,
+  "n_available": 164,
+  "overall_accuracy": 84.7560975609756,
+  "overall_macro_f1": 85.0108929732754,
+  "missing_accuracy": null,
+  "missing_macro_f1": null,
+  "available_accuracy": 84.7560975609756,
+  "available_macro_f1": 85.0108929732754
+}

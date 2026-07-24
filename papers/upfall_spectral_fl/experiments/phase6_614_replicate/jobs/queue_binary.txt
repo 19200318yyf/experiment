@@ -1,0 +1,20 @@
+# 实验 6.14 二分类复现（与 11 类同设定）
+# protocol_dev_v1 | 50 轮 FedAvg | Linear 头 | Accuracy 选模
+# run 目录后缀：_r50lin_devv1
+# 格式: METHOD EVAL_PROTOCOL TASK SEED FOLD
+
+a0l dev_v1 binary 42 -
+a0l dev_v1 binary 43 -
+a0l dev_v1 binary 44 -
+a1l dev_v1 binary 42 -
+a1l dev_v1 binary 43 -
+a1l dev_v1 binary 44 -
+a2l dev_v1 binary 42 -
+a2l dev_v1 binary 43 -
+a2l dev_v1 binary 44 -
+a3l dev_v1 binary 42 -
+a3l dev_v1 binary 43 -
+a3l dev_v1 binary 44 -
+a4l dev_v1 binary 42 -
+a4l dev_v1 binary 43 -
+a4l dev_v1 binary 44 -

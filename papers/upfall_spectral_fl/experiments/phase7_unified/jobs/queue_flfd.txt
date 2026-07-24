@@ -1,0 +1,7 @@
+# FL-FD · dev_v2 · FedAvg · TS+C1 · 50 轮
+binary 42
+binary 43
+binary 44
+multiclass 42
+multiclass 43
+multiclass 44

@@ -1,0 +1,18 @@
+{
+  "variant": "A4ILMD",
+  "algorithm": "fedavg",
+  "train_seed": 43,
+  "missing_rate": 0.5,
+  "mask_seed": 0,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_a4il_md/runs/20260614_175822_phase3_a4il_md_A4ILMD_fedavg_s43/best_model_robust.pt",
+  "ckpt_type": "robust",
+  "phase_ckpt": "phase3_a4il_md",
+  "n_missing": 87,
+  "n_available": 77,
+  "overall_accuracy": 82.92682926829268,
+  "overall_macro_f1": 82.9552864842075,
+  "missing_accuracy": 79.3103448275862,
+  "missing_macro_f1": 78.86639504286563,
+  "available_accuracy": 87.01298701298701,
+  "available_macro_f1": 87.11709413581072
+}

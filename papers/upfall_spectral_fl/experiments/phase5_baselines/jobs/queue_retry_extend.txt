@@ -1,0 +1,18 @@
+# 重试失败任务 + 扩展实验
+fedper  participating  binary  42
+tcnte_imu_concat  participating  binary  42
+tcnte_imu_gate  participating  binary  42
+mfedmc_nn  participating  binary  42  -  --client-modality-ratio
+mfedmc_nn  participating  binary  42  -  --sample-visual-missing-rate 0.2
+mfedmc_rf  participating  binary  42
+mcarn  participating  binary  42
+fedavg  heldout_b0  binary  42  0
+fedavg  heldout_b0  binary  42  1
+fedavg  heldout_b0  binary  42  2
+fedavg  heldout_b0  binary  42  3
+fedavg  heldout_b0  binary  42  4
+fedper  heldout_b1  binary  42  0
+fedper  heldout_b1  binary  42  1
+fedper  heldout_b1  binary  42  2
+fedper  heldout_b1  binary  42  3
+fedper  heldout_b1  binary  42  4

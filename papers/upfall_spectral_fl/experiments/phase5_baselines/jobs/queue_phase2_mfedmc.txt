@@ -1,0 +1,7 @@
+# phase2 MFedMC
+fedavg  participating  binary  42
+fedper  participating  binary  42
+mfedmc_nn  participating  binary  42
+mfedmc_nn  participating  binary  42  -  --client-modality-ratio
+mfedmc_nn  participating  binary  42  -  --sample-visual-missing-rate 0.2
+mfedmc_rf  participating  binary  42

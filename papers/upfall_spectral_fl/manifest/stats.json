@@ -1,0 +1,187 @@
+{
+  "dev_v1": {
+    "protocol": "dev",
+    "sensor_site": "Belt",
+    "camera": "C1",
+    "total_events": 329,
+    "per_split": {
+      "train": 165,
+      "val": 164
+    },
+    "per_class_multiclass": {
+      "0": 30,
+      "1": 30,
+      "2": 30,
+      "3": 30,
+      "4": 30,
+      "5": 30,
+      "6": 30,
+      "7": 30,
+      "8": 30,
+      "9": 30,
+      "10": 29
+    },
+    "per_client": {
+      "subject_1": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_2": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_3": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_4": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_6": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_7": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_8": {
+        "train": 11,
+        "val": 10
+      },
+      "subject_10": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_11": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_12": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_13": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_14": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_15": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_16": {
+        "train": 11,
+        "val": 11
+      },
+      "subject_17": {
+        "train": 11,
+        "val": 11
+      }
+    },
+    "missing_sensor_events": [
+      "S08_A11_T2"
+    ],
+    "missing_camera_events": [],
+    "expected_dev_train_per_client": 11,
+    "expected_dev_val_per_client": 11,
+    "expected_final_train_per_client": 22
+  },
+  "final_v1": {
+    "protocol": "final",
+    "sensor_site": "Belt",
+    "camera": "C1",
+    "total_events": 493,
+    "per_split": {
+      "train": 329,
+      "test": 164
+    },
+    "per_class_multiclass": {
+      "0": 45,
+      "1": 45,
+      "2": 45,
+      "3": 45,
+      "4": 45,
+      "5": 45,
+      "6": 45,
+      "7": 45,
+      "8": 45,
+      "9": 45,
+      "10": 43
+    },
+    "per_client": {
+      "subject_1": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_2": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_3": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_4": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_6": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_7": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_8": {
+        "train": 21,
+        "test": 10
+      },
+      "subject_10": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_11": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_12": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_13": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_14": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_15": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_16": {
+        "train": 22,
+        "test": 11
+      },
+      "subject_17": {
+        "train": 22,
+        "test": 11
+      }
+    },
+    "missing_sensor_events": [
+      "S08_A11_T2",
+      "S08_A11_T3"
+    ],
+    "missing_camera_events": [],
+    "expected_dev_train_per_client": 11,
+    "expected_dev_val_per_client": 11,
+    "expected_final_train_per_client": 22
+  }
+}

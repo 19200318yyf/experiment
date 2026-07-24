@@ -1,0 +1,28 @@
+# 18 次正式训练 · 严格串行（一行跑完再跑下一行）
+# 格式：METHOD TASK SEED PROTOCOL
+# PROTOCOL: participating = dev_v2 Val | final_v2 = Trial3 Test
+
+# === 阶段1：11类 E2 完整方法 A4L ===
+a4l multiclass 42 participating
+a4l multiclass 43 participating
+a4l multiclass 44 participating
+# === 阶段1：11类 E3 普通频域注入 A4PL ===
+a4pl multiclass 42 participating
+a4pl multiclass 43 participating
+a4pl multiclass 44 participating
+# === 阶段1：11类 E4 去 RMS A4NR ===
+a4nr multiclass 42 participating
+a4nr multiclass 43 participating
+a4nr multiclass 44 participating
+# === 阶段2：二分类 E1 完整方法 A4L ===
+a4l binary 42 participating
+a4l binary 43 participating
+a4l binary 44 participating
+# === 阶段3：held-out E6 11类 ===
+a4l multiclass 42 final_v2
+a4l multiclass 43 final_v2
+a4l multiclass 44 final_v2
+# === 阶段3：held-out E5 二分类 ===
+a4l binary 42 final_v2
+a4l binary 43 final_v2
+a4l binary 44 final_v2

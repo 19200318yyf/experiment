@@ -1,0 +1,8 @@
+# TinyCFL-adapted-MLP 11 类多分类（protocol dev v2，串行后台）
+# 格式：METHOD EVAL_PROTOCOL TASK SEED FOLD_OR_EXTRA
+# 冒烟
+tinycfl_full participating multiclass 42 --rounds 5
+# 主实验（200 轮，phase5 标准）
+tinycfl_full participating multiclass 42 --rounds 200
+tinycfl_full participating multiclass 43 --rounds 200
+tinycfl_full participating multiclass 44 --rounds 200

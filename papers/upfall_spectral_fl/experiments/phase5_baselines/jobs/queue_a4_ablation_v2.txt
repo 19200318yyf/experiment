@@ -1,0 +1,9 @@
+# A4 MACS-Gate 消融（seed=42，11类 + 二分类）
+a4nd participating binary 42 -
+a4nc participating binary 42 -
+a4nh participating binary 42 -
+a4fc participating binary 42 -
+a4nd participating multiclass 42 -
+a4nc participating multiclass 42 -
+a4nh participating multiclass 42 -
+a4fc participating multiclass 42 -

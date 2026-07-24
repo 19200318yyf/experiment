@@ -1,0 +1,16 @@
+{
+  "variant": "VIDEOL",
+  "algorithm": "centralized",
+  "train_seed": 42,
+  "missing_rate": 0.5,
+  "mask_seed": 3,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_linear_fair_table/runs/20260614_165957_phase3_linear_fair_table_VIDEOL_centralized_s42/best_model.pt",
+  "n_missing": 87,
+  "n_available": 77,
+  "overall_accuracy": 49.390243902439025,
+  "overall_macro_f1": 58.200313717287614,
+  "missing_accuracy": 9.195402298850574,
+  "missing_macro_f1": 1.5311004784688995,
+  "available_accuracy": 94.8051948051948,
+  "available_macro_f1": 94.75524475524476
+}

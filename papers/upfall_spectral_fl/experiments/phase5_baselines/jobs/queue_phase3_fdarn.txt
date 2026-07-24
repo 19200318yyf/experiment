@@ -1,0 +1,3 @@
+# phase3 FDARN + MCARN
+fdarn  participating  binary  42
+mcarn  participating  binary  42

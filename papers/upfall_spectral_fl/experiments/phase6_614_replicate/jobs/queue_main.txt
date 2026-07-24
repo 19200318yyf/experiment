@@ -1,0 +1,23 @@
+# 实验 6.14 复现（phase6_614_replicate）
+# 设定：protocol_dev_v1 | 50 轮 FedAvg | Linear 头 | 11 类 | Accuracy 选模
+# run 目录后缀：_r50lin_devv1（与 phase5 的 _r5mlp_v2fp 区分）
+# 格式: METHOD EVAL_PROTOCOL TASK SEED FOLD
+
+# --- A0L / A1L 基线（文档 ~89%）---
+a0l dev_v1 multiclass 42 -
+a0l dev_v1 multiclass 43 -
+a0l dev_v1 multiclass 44 -
+a1l dev_v1 multiclass 42 -
+a1l dev_v1 multiclass 43 -
+a1l dev_v1 multiclass 44 -
+
+# --- A2L / A3L / A4L 频域递进（同 Linear 头公平对比）---
+a2l dev_v1 multiclass 42 -
+a2l dev_v1 multiclass 43 -
+a2l dev_v1 multiclass 44 -
+a3l dev_v1 multiclass 42 -
+a3l dev_v1 multiclass 43 -
+a3l dev_v1 multiclass 44 -
+a4l dev_v1 multiclass 42 -
+a4l dev_v1 multiclass 43 -
+a4l dev_v1 multiclass 44 -

@@ -1,0 +1,13 @@
+# TCNTE 附属表 · 集中 50 epoch · dev_v2
+tcnte binary 42 -
+tcnte binary 43 -
+tcnte binary 44 -
+tcnte multiclass 42 -
+tcnte multiclass 43 -
+tcnte multiclass 44 -
+tcnte_imu_concat binary 42 -
+tcnte_imu_concat binary 43 -
+tcnte_imu_concat binary 44 -
+tcnte_imu_concat multiclass 42 -
+tcnte_imu_concat multiclass 43 -
+tcnte_imu_concat multiclass 44 -

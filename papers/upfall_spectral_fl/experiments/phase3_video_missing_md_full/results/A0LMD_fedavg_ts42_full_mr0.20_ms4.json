@@ -1,0 +1,18 @@
+{
+  "variant": "A0LMD",
+  "algorithm": "fedavg",
+  "train_seed": 42,
+  "missing_rate": 0.2,
+  "mask_seed": 4,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_modality_dropout/runs/20260614_173340_phase3_modality_dropout_A0LMD_fedavg_s42/best_model_full.pt",
+  "ckpt_type": "full",
+  "phase_ckpt": "phase3_modality_dropout",
+  "n_missing": 33,
+  "n_available": 131,
+  "overall_accuracy": 84.7560975609756,
+  "overall_macro_f1": 85.04001681774966,
+  "missing_accuracy": 69.6969696969697,
+  "missing_macro_f1": 69.43722943722945,
+  "available_accuracy": 88.54961832061069,
+  "available_macro_f1": 88.6767922459622
+}

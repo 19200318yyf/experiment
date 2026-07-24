@@ -1,0 +1,36 @@
+# A0–A4 递进实验（protocol_dev_v2_fallpos, FedAvg 5轮, 3 seeds）
+# 格式: METHOD EVAL_PROTOCOL TASK SEED FOLD
+
+# --- 二分类 ---
+a0 participating binary 42 -
+a0 participating binary 43 -
+a0 participating binary 44 -
+a1 participating binary 42 -
+a1 participating binary 43 -
+a1 participating binary 44 -
+a2 participating binary 42 -
+a2 participating binary 43 -
+a2 participating binary 44 -
+a3 participating binary 42 -
+a3 participating binary 43 -
+a3 participating binary 44 -
+a4 participating binary 42 -
+a4 participating binary 43 -
+a4 participating binary 44 -
+
+# --- 11 类（主指标 Macro-F1）---
+a0 participating multiclass 42 -
+a0 participating multiclass 43 -
+a0 participating multiclass 44 -
+a1 participating multiclass 42 -
+a1 participating multiclass 43 -
+a1 participating multiclass 44 -
+a2 participating multiclass 42 -
+a2 participating multiclass 43 -
+a2 participating multiclass 44 -
+a3 participating multiclass 42 -
+a3 participating multiclass 43 -
+a3 participating multiclass 44 -
+a4 participating multiclass 42 -
+a4 participating multiclass 43 -
+a4 participating multiclass 44 -

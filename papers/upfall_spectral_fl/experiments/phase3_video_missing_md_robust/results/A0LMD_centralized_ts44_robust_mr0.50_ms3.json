@@ -1,0 +1,18 @@
+{
+  "variant": "A0LMD",
+  "algorithm": "centralized",
+  "train_seed": 44,
+  "missing_rate": 0.5,
+  "mask_seed": 3,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_modality_dropout/runs/20260614_174102_phase3_modality_dropout_A0LMD_centralized_s44/best_model_robust.pt",
+  "ckpt_type": "robust",
+  "phase_ckpt": "phase3_modality_dropout",
+  "n_missing": 87,
+  "n_available": 77,
+  "overall_accuracy": 84.7560975609756,
+  "overall_macro_f1": 84.79672494802944,
+  "missing_accuracy": 85.0574712643678,
+  "missing_macro_f1": 85.3214329530119,
+  "available_accuracy": 84.4155844155844,
+  "available_macro_f1": 84.32484182484183
+}

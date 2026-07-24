@@ -1,0 +1,16 @@
+{
+  "variant": "A1LI",
+  "algorithm": "fedavg",
+  "train_seed": 42,
+  "missing_rate": 0.5,
+  "mask_seed": 3,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_linear_fair_table/runs/20260614_170353_phase3_linear_fair_table_A1LI_fedavg_s42/best_model.pt",
+  "n_missing": 87,
+  "n_available": 77,
+  "overall_accuracy": 76.82926829268293,
+  "overall_macro_f1": 76.09147966554889,
+  "missing_accuracy": 63.2183908045977,
+  "missing_macro_f1": 59.35565429171567,
+  "available_accuracy": 92.20779220779221,
+  "available_macro_f1": 92.28105228105228
+}

@@ -1,0 +1,2 @@
+# 权重确认后启用
+zeroshot  action_r1_official_zeroshot  binary

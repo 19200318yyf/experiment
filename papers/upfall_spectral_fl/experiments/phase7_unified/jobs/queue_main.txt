@@ -1,0 +1,58 @@
+# Phase7 UPU 统一主表队列
+# 配置：protocol_dev_v2_fallpos | 50 轮 FedAvg | Linear 头 | Accuracy 选模 | run_profile=r50lin_v2fp
+# 格式：method task seed [extra_args]
+# extra_args 用 "-" 占位
+
+# --- 二分类 binary（3 seeds × 7 methods = 21）---
+fedavg binary 42 -
+fedavg binary 43 -
+fedavg binary 44 -
+tinycfl_full binary 42 -
+tinycfl_full binary 43 -
+tinycfl_full binary 44 -
+a0l binary 42 -
+a0l binary 43 -
+a0l binary 44 -
+a1l binary 42 -
+a1l binary 43 -
+a1l binary 44 -
+a2l binary 42 -
+a2l binary 43 -
+a2l binary 44 -
+a3l binary 42 -
+a3l binary 43 -
+a3l binary 44 -
+a4l binary 42 -
+a4l binary 43 -
+a4l binary 44 -
+
+# --- 11 类 multiclass（3 seeds × 7 methods = 21）---
+fedavg multiclass 42 -
+fedavg multiclass 43 -
+fedavg multiclass 44 -
+tinycfl_full multiclass 42 -
+tinycfl_full multiclass 43 -
+tinycfl_full multiclass 44 -
+a0l multiclass 42 -
+a0l multiclass 43 -
+a0l multiclass 44 -
+a1l multiclass 42 -
+a1l multiclass 43 -
+a1l multiclass 44 -
+a2l multiclass 42 -
+a2l multiclass 43 -
+a2l multiclass 44 -
+a3l multiclass 42 -
+a3l multiclass 43 -
+a3l multiclass 44 -
+a4l multiclass 42 -
+a4l multiclass 43 -
+a4l multiclass 44 -
+
+# --- 附属表：TCNTE 集中式（50 epoch，同划分）---
+# tcnte binary 42 -
+# tcnte multiclass 42 -
+# tcnte_imu_concat multiclass 42 -
+
+# --- FL-FD 请用 flfd/run.py 单独启动（dev_v2 · 50 轮 · 3 seeds）---
+# 见 docs/UNIFIED_PROTOCOL.md §5.1

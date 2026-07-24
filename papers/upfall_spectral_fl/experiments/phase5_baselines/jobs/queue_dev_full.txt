@@ -1,0 +1,9 @@
+# 开发阶段完整队列（串行后台）
+fedavg  participating  binary  42
+fedper  participating  binary  42
+mfedmc_nn  participating  binary  42
+tcn  participating  binary  42
+transformer  participating  binary  42
+tcnte  participating  binary  42
+tcnte_focal  participating  binary  42
+fdarn  participating  binary  42

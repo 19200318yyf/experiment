@@ -1,0 +1,34 @@
+{
+  "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+  "python": "3.13.5",
+  "pytorch": "2.12.0+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA L20",
+  "gpu_count": 8,
+  "nvidia_smi": [
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB",
+    "NVIDIA L20, 580.105.08, 46068 MiB"
+  ],
+  "sklearn": "1.9.0",
+  "training_config": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "batch_size": 4,
+    "local_epochs": 3,
+    "rounds": 50,
+    "clients_per_round": 12,
+    "grad_clip_max_norm": 1.0,
+    "imu_shape": "[B,140,6]",
+    "video_shape": "[B,32,1280]",
+    "num_segments": 8,
+    "rfft_bins_per_segment": 5,
+    "q_cv_shape": "[B,4,10]"
+  }
+}

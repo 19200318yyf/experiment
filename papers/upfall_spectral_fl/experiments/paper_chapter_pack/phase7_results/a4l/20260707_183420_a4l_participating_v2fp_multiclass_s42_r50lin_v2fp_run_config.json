@@ -1,0 +1,22 @@
+{
+  "method": "a4l",
+  "variant": "A4L",
+  "task": "multiclass",
+  "protocol_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/data/protocol_dev_v2_fallpos",
+  "seed": 42,
+  "rounds": 50,
+  "batch_size": 4,
+  "local_epochs": 3,
+  "lr": 0.001,
+  "clients_per_round": 12,
+  "num_classes": 11,
+  "sample_visual_missing_rate": 0.0,
+  "eval_robustness": false,
+  "eval_imu_robustness": false,
+  "run_profile": "r50lin_v2fp",
+  "primary_metric": "accuracy",
+  "eval_protocol": "participating_v2fp",
+  "model_version": "A4L",
+  "label_schema": "activity_11",
+  "label_key": "multiclass_label"
+}

@@ -1,0 +1,65 @@
+{
+  "method": "qwen2vl_sft_upfall",
+  "checks": [
+    {
+      "check": "blank_image",
+      "method": "qwen2vl_sft_upfall",
+      "task": "binary",
+      "input_frames": 1,
+      "checkpoint": "/home/shaokun/FL-FD/papers/towards_vlm_upfall/experiments/checkpoints/qwen2vl_sft_upfall_binary_s42",
+      "raw_response": "<thinking>Scene: Indoor laboratory setting with stable ground and controlled environment</thinking>\n<answer>non-fall</answer>",
+      "pred": 0,
+      "parse_ok": true
+    },
+    {
+      "check": "shuffled_frame_event",
+      "method": "qwen2vl_sft_upfall",
+      "task": "binary",
+      "input_frames": 1,
+      "checkpoint": "/home/shaokun/FL-FD/papers/towards_vlm_upfall/experiments/checkpoints/qwen2vl_sft_upfall_binary_s42",
+      "shuffle_seed": 42,
+      "val_metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "num_classes": 2,
+        "label_key": "binary_label",
+        "accuracy": 45.1219512195122,
+        "macro_precision": 45.27177959791512,
+        "macro_recall": 45.243445692883896,
+        "macro_f1": 45.089285714285715,
+        "confusion_matrix": [
+          [
+            39,
+            50
+          ],
+          [
+            40,
+            35
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 46.666666666666664,
+        "specificity": 43.82022471910113,
+        "auc": null,
+        "fall_precision": 41.17647058823529,
+        "fall_f1": 43.75,
+        "fall_f1_01": 0.4375,
+        "fall_precision_01": 0.4117647058823529,
+        "fall_recall_01": 0.4666666666666666,
+        "parse_fail_rate": 0.006097560975609756,
+        "parse_fail_count": 1
+      },
+      "backend_info": {
+        "backend_class": "Qwen2VLBackend",
+        "heuristic_fallback": false,
+        "input_frames": 1,
+        "max_frames": 32,
+        "sanity": "shuffled_frame_event",
+        "shuffle_seed": 42,
+        "parse_fail_rate": 0.006097560975609756
+      }
+    }
+  ]
+}

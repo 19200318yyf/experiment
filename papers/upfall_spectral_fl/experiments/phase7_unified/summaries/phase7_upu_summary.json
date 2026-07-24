@@ -1,0 +1,1307 @@
+{
+  "runs": [
+    {
+      "method": "fedavg",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77153558052434,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_161335_fedavg_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_161335_fedavg_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "fedavg",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_161427_fedavg_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_161427_fedavg_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "fedavg",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 98.17073170731707,
+      "macro_f1": 98.15916488943766,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_161530_fedavg_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_161530_fedavg_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "tinycfl_full",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77153558052434,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_163015_tinycfl_full_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_163015_tinycfl_full_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "tinycfl_full",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38696172248804,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_164508_tinycfl_full_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_164508_tinycfl_full_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "tinycfl_full",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 98.47560975609755,
+      "macro_f1": 98.46597074119805,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170059_tinycfl_full_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_170059_tinycfl_full_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a0l",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170203_a0l_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_170203_a0l_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a0l",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77392344497608,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170306_a0l_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_170306_a0l_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a0l",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38509992126279,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170435_a0l_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_170435_a0l_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a1l",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170559_a1l_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_170559_a1l_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a1l",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77153558052434,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170708_a1l_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_170708_a1l_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a1l",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170827_a1l_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_170827_a1l_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a2l",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.76876876876877,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170935_a2l_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_170935_a2l_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a2l",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77153558052434,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171048_a2l_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_171048_a2l_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a2l",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171220_a2l_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_171220_a2l_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a3l",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171338_a3l_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_171338_a3l_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a3l",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77392344497608,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171509_a3l_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_171509_a3l_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a3l",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171656_a3l_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_171656_a3l_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a4l",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171811_a4l_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_171811_a4l_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a4l",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 98.78048780487805,
+      "macro_f1": 98.77153558052434,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171938_a4l_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_171938_a4l_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a4l",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.39024390243902,
+      "macro_f1": 99.38638829647921,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172049_a4l_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_172049_a4l_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "fedavg",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 86.58536585365853,
+      "macro_f1": 86.65633304815732,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172141_fedavg_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_172141_fedavg_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "fedavg",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 83.53658536585365,
+      "macro_f1": 83.50921051434781,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172243_fedavg_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_172243_fedavg_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "fedavg",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 82.3170731707317,
+      "macro_f1": 82.61815290554293,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172336_fedavg_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_172336_fedavg_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "tinycfl_full",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 83.53658536585365,
+      "macro_f1": 83.38163574357756,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_173800_tinycfl_full_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_173800_tinycfl_full_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "tinycfl_full",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 84.7560975609756,
+      "macro_f1": 84.8248445096064,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_175243_tinycfl_full_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_175243_tinycfl_full_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "tinycfl_full",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 85.0609756097561,
+      "macro_f1": 84.90033081249257,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_180855_tinycfl_full_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_180855_tinycfl_full_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a0l",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 90.85365853658537,
+      "macro_f1": 90.85230005684551,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_180947_a0l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_180947_a0l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a0l",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 89.02439024390245,
+      "macro_f1": 88.93284481311582,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_181244_a0l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_181244_a0l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a0l",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 86.58536585365853,
+      "macro_f1": 86.43827370050953,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_181909_a0l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_181909_a0l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a1l",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 92.07317073170732,
+      "macro_f1": 91.97443407537956,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182020_a1l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_182020_a1l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a1l",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 88.41463414634147,
+      "macro_f1": 88.27684761166407,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182130_a1l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_182130_a1l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a1l",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 89.02439024390245,
+      "macro_f1": 88.80813720610465,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182328_a1l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_182328_a1l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a2l",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 92.07317073170732,
+      "macro_f1": 91.96823163035621,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182443_a2l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_182443_a2l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a2l",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 88.41463414634147,
+      "macro_f1": 88.3465643872632,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182628_a2l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_182628_a2l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a2l",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 89.02439024390245,
+      "macro_f1": 88.73956688472818,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182813_a2l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_182813_a2l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a3l",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 92.07317073170732,
+      "macro_f1": 91.99861165770258,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182940_a3l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_182940_a3l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a3l",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 89.02439024390245,
+      "macro_f1": 88.90098279329777,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183102_a3l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_183102_a3l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a3l",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 89.02439024390245,
+      "macro_f1": 89.02416323210673,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183249_a3l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_183249_a3l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "a4l",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 90.85365853658537,
+      "macro_f1": 90.89733542319749,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183420_a4l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_183420_a4l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "a4l",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 93.90243902439023,
+      "macro_f1": 93.87277951933125,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183533_a4l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_183533_a4l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "a4l",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 90.2439024390244,
+      "macro_f1": 89.95777123896605,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183646_a4l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_183646_a4l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_tcnte",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 99.37888198757764,
+      "macro_f1": 99.37541218916088,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183716_tcnte_tcnte_binary_s42_r50lin_v2fp",
+      "name": "20260707_183716_tcnte_tcnte_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_tcnte",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 98.75776397515527,
+      "macro_f1": 98.75193798449612,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183747_tcnte_tcnte_binary_s43_r50lin_v2fp",
+      "name": "20260707_183747_tcnte_tcnte_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_tcnte",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.37888198757764,
+      "macro_f1": 99.37541218916088,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183817_tcnte_tcnte_binary_s44_r50lin_v2fp",
+      "name": "20260707_183817_tcnte_tcnte_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_tcnte",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 70.80745341614907,
+      "macro_f1": 68.37599719996695,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183847_tcnte_tcnte_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_183847_tcnte_tcnte_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_tcnte",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 70.80745341614907,
+      "macro_f1": 70.88057874210253,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183918_tcnte_tcnte_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_183918_tcnte_tcnte_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_tcnte",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 73.91304347826086,
+      "macro_f1": 72.63959327426309,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183944_tcnte_tcnte_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_183944_tcnte_tcnte_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_imu_concat",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184020_tcnte_imu_concat_participating_v2fp_binary_s42_r50lin_v2fp",
+      "name": "20260707_184020_tcnte_imu_concat_participating_v2fp_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_imu_concat",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 99.37888198757764,
+      "macro_f1": 99.37541218916088,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184101_tcnte_imu_concat_participating_v2fp_binary_s43_r50lin_v2fp",
+      "name": "20260707_184101_tcnte_imu_concat_participating_v2fp_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_imu_concat",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 99.37888198757764,
+      "macro_f1": 99.37541218916088,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184141_tcnte_imu_concat_participating_v2fp_binary_s44_r50lin_v2fp",
+      "name": "20260707_184141_tcnte_imu_concat_participating_v2fp_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_imu_concat",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 86.33540372670807,
+      "macro_f1": 86.51153012109631,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184221_tcnte_imu_concat_participating_v2fp_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_184221_tcnte_imu_concat_participating_v2fp_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_imu_concat",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 84.472049689441,
+      "macro_f1": 84.36448026626728,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184302_tcnte_imu_concat_participating_v2fp_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_184302_tcnte_imu_concat_participating_v2fp_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "tcnte_imu_concat",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 86.95652173913044,
+      "macro_f1": 87.10365392183573,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184342_tcnte_imu_concat_participating_v2fp_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_184342_tcnte_imu_concat_participating_v2fp_multiclass_s44_r50lin_v2fp"
+    },
+    {
+      "method": "flfd_ts_c1",
+      "task": "binary",
+      "seed": 42,
+      "accuracy": 93.29268292682927,
+      "macro_f1": 93.29268292682927,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184343_phase7_unified_fedavg_TS+C1_binary_s42_r50lin_v2fp",
+      "name": "20260707_184343_phase7_unified_fedavg_TS+C1_binary_s42_r50lin_v2fp"
+    },
+    {
+      "method": "flfd_ts_c1",
+      "task": "binary",
+      "seed": 43,
+      "accuracy": 90.85365853658537,
+      "macro_f1": 90.85365853658537,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184412_phase7_unified_fedavg_TS+C1_binary_s43_r50lin_v2fp",
+      "name": "20260707_184412_phase7_unified_fedavg_TS+C1_binary_s43_r50lin_v2fp"
+    },
+    {
+      "method": "flfd_ts_c1",
+      "task": "binary",
+      "seed": 44,
+      "accuracy": 94.51219512195122,
+      "macro_f1": 94.51219512195122,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184437_phase7_unified_fedavg_TS+C1_binary_s44_r50lin_v2fp",
+      "name": "20260707_184437_phase7_unified_fedavg_TS+C1_binary_s44_r50lin_v2fp"
+    },
+    {
+      "method": "flfd_ts_c1",
+      "task": "multiclass",
+      "seed": 42,
+      "accuracy": 49.390243902439025,
+      "macro_f1": null,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184507_phase7_unified_fedavg_TS+C1_multiclass_s42_r50lin_v2fp",
+      "name": "20260707_184507_phase7_unified_fedavg_TS+C1_multiclass_s42_r50lin_v2fp"
+    },
+    {
+      "method": "flfd_ts_c1",
+      "task": "multiclass",
+      "seed": 43,
+      "accuracy": 40.853658536585364,
+      "macro_f1": null,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184537_phase7_unified_fedavg_TS+C1_multiclass_s43_r50lin_v2fp",
+      "name": "20260707_184537_phase7_unified_fedavg_TS+C1_multiclass_s43_r50lin_v2fp"
+    },
+    {
+      "method": "flfd_ts_c1",
+      "task": "multiclass",
+      "seed": 44,
+      "accuracy": 32.926829268292686,
+      "macro_f1": null,
+      "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184607_phase7_unified_fedavg_TS+C1_multiclass_s44_r50lin_v2fp",
+      "name": "20260707_184607_phase7_unified_fedavg_TS+C1_multiclass_s44_r50lin_v2fp"
+    }
+  ],
+  "aggregate": {
+    "a0l|binary": {
+      "method": "a0l",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 99.1869918699187,
+      "accuracy_std": 0.3520428470668448,
+      "macro_f1_mean": 99.1818038875727,
+      "macro_f1_std": 0.3532354123913447,
+      "per_seed": {
+        "42": {
+          "method": "a0l",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170203_a0l_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_170203_a0l_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a0l",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77392344497608,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170306_a0l_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_170306_a0l_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a0l",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38509992126279,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170435_a0l_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_170435_a0l_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a0l|multiclass": {
+      "method": "a0l",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 88.82113821138212,
+      "accuracy_std": 2.1413930391977174,
+      "macro_f1_mean": 88.74113952349029,
+      "macro_f1_std": 2.2132488240502877,
+      "per_seed": {
+        "42": {
+          "method": "a0l",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 90.85365853658537,
+          "macro_f1": 90.85230005684551,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_180947_a0l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_180947_a0l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a0l",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 89.02439024390245,
+          "macro_f1": 88.93284481311582,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_181244_a0l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_181244_a0l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a0l",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 86.58536585365853,
+          "macro_f1": 86.43827370050953,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_181909_a0l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_181909_a0l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a1l|binary": {
+      "method": "a1l",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 99.1869918699187,
+      "accuracy_std": 0.3520428470668448,
+      "macro_f1_mean": 99.18143739116093,
+      "macro_f1_std": 0.3549853810685154,
+      "per_seed": {
+        "42": {
+          "method": "a1l",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170559_a1l_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_170559_a1l_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a1l",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77153558052434,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170708_a1l_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_170708_a1l_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a1l",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170827_a1l_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_170827_a1l_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a1l|multiclass": {
+      "method": "a1l",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 89.83739837398375,
+      "accuracy_std": 1.960091618087998,
+      "macro_f1_mean": 89.68647296438276,
+      "macro_f1_std": 1.9991602467950151,
+      "per_seed": {
+        "42": {
+          "method": "a1l",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 92.07317073170732,
+          "macro_f1": 91.97443407537956,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182020_a1l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_182020_a1l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a1l",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 88.41463414634147,
+          "macro_f1": 88.27684761166407,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182130_a1l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_182130_a1l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a1l",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 89.02439024390245,
+          "macro_f1": 88.80813720610465,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182328_a1l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_182328_a1l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a2l|binary": {
+      "method": "a2l",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 98.98373983739837,
+      "accuracy_std": 0.3520428470668448,
+      "macro_f1_mean": 98.97556421525744,
+      "macro_f1_std": 0.3557867803834299,
+      "per_seed": {
+        "42": {
+          "method": "a2l",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.76876876876877,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170935_a2l_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_170935_a2l_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a2l",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77153558052434,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171048_a2l_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_171048_a2l_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a2l",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171220_a2l_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_171220_a2l_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a2l|multiclass": {
+      "method": "a2l",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 89.83739837398375,
+      "accuracy_std": 1.960091618087998,
+      "macro_f1_mean": 89.68478763411586,
+      "macro_f1_std": 1.9872594454997576,
+      "per_seed": {
+        "42": {
+          "method": "a2l",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 92.07317073170732,
+          "macro_f1": 91.96823163035621,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182443_a2l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_182443_a2l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a2l",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 88.41463414634147,
+          "macro_f1": 88.3465643872632,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182628_a2l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_182628_a2l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a2l",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 89.02439024390245,
+          "macro_f1": 88.73956688472818,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182813_a2l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_182813_a2l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a3l|binary": {
+      "method": "a3l",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 99.1869918699187,
+      "accuracy_std": 0.3520428470668448,
+      "macro_f1_mean": 99.18223334597816,
+      "macro_f1_std": 0.35360674688451854,
+      "per_seed": {
+        "42": {
+          "method": "a3l",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171338_a3l_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_171338_a3l_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a3l",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77392344497608,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171509_a3l_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_171509_a3l_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a3l",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171656_a3l_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_171656_a3l_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a3l|multiclass": {
+      "method": "a3l",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 90.04065040650407,
+      "accuracy_std": 1.7602142353342238,
+      "macro_f1_mean": 89.97458589436903,
+      "macro_f1_std": 1.7539394439674294,
+      "per_seed": {
+        "42": {
+          "method": "a3l",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 92.07317073170732,
+          "macro_f1": 91.99861165770258,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_182940_a3l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_182940_a3l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a3l",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 89.02439024390245,
+          "macro_f1": 88.90098279329777,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183102_a3l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_183102_a3l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a3l",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 89.02439024390245,
+          "macro_f1": 89.02416323210673,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183249_a3l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_183249_a3l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a4l|binary": {
+      "method": "a4l",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 99.1869918699187,
+      "accuracy_std": 0.3520428470668448,
+      "macro_f1_mean": 99.18143739116093,
+      "macro_f1_std": 0.3549853810685154,
+      "per_seed": {
+        "42": {
+          "method": "a4l",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171811_a4l_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_171811_a4l_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a4l",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77153558052434,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_171938_a4l_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_171938_a4l_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a4l",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172049_a4l_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_172049_a4l_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "a4l|multiclass": {
+      "method": "a4l",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 91.66666666666667,
+      "accuracy_std": 1.9600916180879897,
+      "macro_f1_mean": 91.57596206049826,
+      "macro_f1_std": 2.0438255902773683,
+      "per_seed": {
+        "42": {
+          "method": "a4l",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 90.85365853658537,
+          "macro_f1": 90.89733542319749,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183420_a4l_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_183420_a4l_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "a4l",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 93.90243902439023,
+          "macro_f1": 93.87277951933125,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183533_a4l_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_183533_a4l_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "a4l",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 90.2439024390244,
+          "macro_f1": 89.95777123896605,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183646_a4l_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_183646_a4l_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "fedavg|binary": {
+      "method": "fedavg",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 98.78048780487805,
+      "accuracy_std": 0.6097560975609753,
+      "macro_f1_mean": 98.77236292214707,
+      "macro_f1_std": 0.61361212183943,
+      "per_seed": {
+        "42": {
+          "method": "fedavg",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77153558052434,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_161335_fedavg_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_161335_fedavg_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "fedavg",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38638829647921,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_161427_fedavg_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_161427_fedavg_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "fedavg",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 98.17073170731707,
+          "macro_f1": 98.15916488943766,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_161530_fedavg_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_161530_fedavg_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "fedavg|multiclass": {
+      "method": "fedavg",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 84.14634146341463,
+      "accuracy_std": 2.198506875282919,
+      "macro_f1_mean": 84.26123215601602,
+      "macro_f1_std": 2.1215270745866786,
+      "per_seed": {
+        "42": {
+          "method": "fedavg",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 86.58536585365853,
+          "macro_f1": 86.65633304815732,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172141_fedavg_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_172141_fedavg_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "fedavg",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 83.53658536585365,
+          "macro_f1": 83.50921051434781,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172243_fedavg_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_172243_fedavg_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "fedavg",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 82.3170731707317,
+          "macro_f1": 82.61815290554293,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_172336_fedavg_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_172336_fedavg_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "flfd_ts_c1|binary": {
+      "method": "flfd_ts_c1",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 92.88617886178862,
+      "accuracy_std": 1.8628356483560315,
+      "macro_f1_mean": 92.88617886178862,
+      "macro_f1_std": 1.8628356483560315,
+      "per_seed": {
+        "42": {
+          "method": "flfd_ts_c1",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 93.29268292682927,
+          "macro_f1": 93.29268292682927,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184343_phase7_unified_fedavg_TS+C1_binary_s42_r50lin_v2fp",
+          "name": "20260707_184343_phase7_unified_fedavg_TS+C1_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "flfd_ts_c1",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 90.85365853658537,
+          "macro_f1": 90.85365853658537,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184412_phase7_unified_fedavg_TS+C1_binary_s43_r50lin_v2fp",
+          "name": "20260707_184412_phase7_unified_fedavg_TS+C1_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "flfd_ts_c1",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 94.51219512195122,
+          "macro_f1": 94.51219512195122,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184437_phase7_unified_fedavg_TS+C1_binary_s44_r50lin_v2fp",
+          "name": "20260707_184437_phase7_unified_fedavg_TS+C1_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "flfd_ts_c1|multiclass": {
+      "method": "flfd_ts_c1",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 41.05691056910569,
+      "accuracy_std": 8.233589065255728,
+      "macro_f1_mean": null,
+      "macro_f1_std": 0.0,
+      "per_seed": {
+        "42": {
+          "method": "flfd_ts_c1",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 49.390243902439025,
+          "macro_f1": null,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184507_phase7_unified_fedavg_TS+C1_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_184507_phase7_unified_fedavg_TS+C1_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "flfd_ts_c1",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 40.853658536585364,
+          "macro_f1": null,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184537_phase7_unified_fedavg_TS+C1_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_184537_phase7_unified_fedavg_TS+C1_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "flfd_ts_c1",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 32.926829268292686,
+          "macro_f1": null,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/flfd/20260707_184607_phase7_unified_fedavg_TS+C1_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_184607_phase7_unified_fedavg_TS+C1_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "tcnte_imu_concat|binary": {
+      "method": "tcnte_imu_concat",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 99.58592132505176,
+      "accuracy_std": 0.35860265167057337,
+      "macro_f1_mean": 99.58360812610725,
+      "macro_f1_std": 0.3606059407205231,
+      "per_seed": {
+        "42": {
+          "method": "tcnte_imu_concat",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 100.0,
+          "macro_f1": 100.0,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184020_tcnte_imu_concat_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_184020_tcnte_imu_concat_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "tcnte_imu_concat",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 99.37888198757764,
+          "macro_f1": 99.37541218916088,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184101_tcnte_imu_concat_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_184101_tcnte_imu_concat_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "tcnte_imu_concat",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.37888198757764,
+          "macro_f1": 99.37541218916088,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184141_tcnte_imu_concat_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_184141_tcnte_imu_concat_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "tcnte_imu_concat|multiclass": {
+      "method": "tcnte_imu_concat",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 85.92132505175984,
+      "accuracy_std": 1.2929602481156102,
+      "macro_f1_mean": 85.99322143639978,
+      "macro_f1_std": 1.4412671502237016,
+      "per_seed": {
+        "42": {
+          "method": "tcnte_imu_concat",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 86.33540372670807,
+          "macro_f1": 86.51153012109631,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184221_tcnte_imu_concat_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_184221_tcnte_imu_concat_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "tcnte_imu_concat",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 84.472049689441,
+          "macro_f1": 84.36448026626728,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184302_tcnte_imu_concat_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_184302_tcnte_imu_concat_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "tcnte_imu_concat",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 86.95652173913044,
+          "macro_f1": 87.10365392183573,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_184342_tcnte_imu_concat_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_184342_tcnte_imu_concat_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "tcnte_tcnte|binary": {
+      "method": "tcnte_tcnte",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 99.17184265010351,
+      "accuracy_std": 0.3586026516705816,
+      "macro_f1_mean": 99.16758745427263,
+      "macro_f1_std": 0.35996299989598685,
+      "per_seed": {
+        "42": {
+          "method": "tcnte_tcnte",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 99.37888198757764,
+          "macro_f1": 99.37541218916088,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183716_tcnte_tcnte_binary_s42_r50lin_v2fp",
+          "name": "20260707_183716_tcnte_tcnte_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "tcnte_tcnte",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 98.75776397515527,
+          "macro_f1": 98.75193798449612,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183747_tcnte_tcnte_binary_s43_r50lin_v2fp",
+          "name": "20260707_183747_tcnte_tcnte_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "tcnte_tcnte",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 99.37888198757764,
+          "macro_f1": 99.37541218916088,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183817_tcnte_tcnte_binary_s44_r50lin_v2fp",
+          "name": "20260707_183817_tcnte_tcnte_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "tcnte_tcnte|multiclass": {
+      "method": "tcnte_tcnte",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 71.84265010351967,
+      "accuracy_std": 1.7930132583528668,
+      "macro_f1_mean": 70.63205640544419,
+      "macro_f1_std": 2.1426351497751472,
+      "per_seed": {
+        "42": {
+          "method": "tcnte_tcnte",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 70.80745341614907,
+          "macro_f1": 68.37599719996695,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183847_tcnte_tcnte_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_183847_tcnte_tcnte_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "tcnte_tcnte",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 70.80745341614907,
+          "macro_f1": 70.88057874210253,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183918_tcnte_tcnte_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_183918_tcnte_tcnte_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "tcnte_tcnte",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 73.91304347826086,
+          "macro_f1": 72.63959327426309,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_183944_tcnte_tcnte_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_183944_tcnte_tcnte_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "tinycfl_full|binary": {
+      "method": "tinycfl_full",
+      "task": "binary",
+      "n_seeds": 3,
+      "accuracy_mean": 98.8821138211382,
+      "accuracy_std": 0.46570891208901094,
+      "macro_f1_mean": 98.87482268140347,
+      "macro_f1_std": 0.4691026175693189,
+      "per_seed": {
+        "42": {
+          "method": "tinycfl_full",
+          "task": "binary",
+          "seed": 42,
+          "accuracy": 98.78048780487805,
+          "macro_f1": 98.77153558052434,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_163015_tinycfl_full_participating_v2fp_binary_s42_r50lin_v2fp",
+          "name": "20260707_163015_tinycfl_full_participating_v2fp_binary_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "tinycfl_full",
+          "task": "binary",
+          "seed": 43,
+          "accuracy": 99.39024390243902,
+          "macro_f1": 99.38696172248804,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_164508_tinycfl_full_participating_v2fp_binary_s43_r50lin_v2fp",
+          "name": "20260707_164508_tinycfl_full_participating_v2fp_binary_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "tinycfl_full",
+          "task": "binary",
+          "seed": 44,
+          "accuracy": 98.47560975609755,
+          "macro_f1": 98.46597074119805,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_170059_tinycfl_full_participating_v2fp_binary_s44_r50lin_v2fp",
+          "name": "20260707_170059_tinycfl_full_participating_v2fp_binary_s44_r50lin_v2fp"
+        }
+      }
+    },
+    "tinycfl_full|multiclass": {
+      "method": "tinycfl_full",
+      "task": "multiclass",
+      "n_seeds": 3,
+      "accuracy_mean": 84.45121951219512,
+      "accuracy_std": 0.8066314972757921,
+      "macro_f1_mean": 84.36893702189218,
+      "macro_f1_std": 0.8558606230585141,
+      "per_seed": {
+        "42": {
+          "method": "tinycfl_full",
+          "task": "multiclass",
+          "seed": 42,
+          "accuracy": 83.53658536585365,
+          "macro_f1": 83.38163574357756,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_173800_tinycfl_full_participating_v2fp_multiclass_s42_r50lin_v2fp",
+          "name": "20260707_173800_tinycfl_full_participating_v2fp_multiclass_s42_r50lin_v2fp"
+        },
+        "43": {
+          "method": "tinycfl_full",
+          "task": "multiclass",
+          "seed": 43,
+          "accuracy": 84.7560975609756,
+          "macro_f1": 84.8248445096064,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_175243_tinycfl_full_participating_v2fp_multiclass_s43_r50lin_v2fp",
+          "name": "20260707_175243_tinycfl_full_participating_v2fp_multiclass_s43_r50lin_v2fp"
+        },
+        "44": {
+          "method": "tinycfl_full",
+          "task": "multiclass",
+          "seed": 44,
+          "accuracy": 85.0609756097561,
+          "macro_f1": 84.90033081249257,
+          "run_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase7_unified/runs/20260707_180855_tinycfl_full_participating_v2fp_multiclass_s44_r50lin_v2fp",
+          "name": "20260707_180855_tinycfl_full_participating_v2fp_multiclass_s44_r50lin_v2fp"
+        }
+      }
+    }
+  },
+  "n_runs": 60
+}

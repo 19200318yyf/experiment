@@ -1,0 +1,8 @@
+# E6 修正完整方法 A4L · 11类 · Trial3 Test（末轮模型）
+a4l multiclass 42 -
+a4l multiclass 43 -
+a4l multiclass 44 -
+# E5 修正完整方法 A4L · 二分类 · Trial3 Test
+a4l binary 42 -
+a4l binary 43 -
+a4l binary 44 -

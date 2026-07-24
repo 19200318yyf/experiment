@@ -1,0 +1,2 @@
+zeroshot  qwen2vl_zeroshot      binary
+zeroshot  minicpm_v26_zeroshot  binary

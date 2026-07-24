@@ -1,0 +1,7 @@
+# final_v2 held-out（Trial3 test · 50轮固定 · 末轮模型）
+a4l multiclass 42 -
+a4l multiclass 43 -
+a4l multiclass 44 -
+a4l binary 42 -
+a4l binary 43 -
+a4l binary 44 -

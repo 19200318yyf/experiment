@@ -1,0 +1,8 @@
+# phase1 TCNTE 开发队列（3 seeds）
+tcnte  participating  binary  42
+tcn  participating  binary  42
+transformer  participating  binary  42
+tcnte  participating  binary  43
+tcnte  participating  binary  44
+tcnte_imu_concat  participating  binary  42
+tcnte_imu_gate  participating  binary  42

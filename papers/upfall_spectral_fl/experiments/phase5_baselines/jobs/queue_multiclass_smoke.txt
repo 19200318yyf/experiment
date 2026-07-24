@@ -1,0 +1,6 @@
+# 11 类多分类冒烟（seed=42，5 轮/20 epoch）
+fedavg  participating  multiclass  42
+fedper  participating  multiclass  42
+tcnte  participating  multiclass  42
+mfedmc_nn  participating  multiclass  42
+fdarn  participating  multiclass  42

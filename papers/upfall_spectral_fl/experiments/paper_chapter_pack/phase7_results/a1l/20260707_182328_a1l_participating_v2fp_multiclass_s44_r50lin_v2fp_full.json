@@ -1,0 +1,3977 @@
+{
+  "task": "multiclass",
+  "label_schema": "activity_11",
+  "label_key": "multiclass_label",
+  "method": "a1l",
+  "variant": "A1L",
+  "best_val_acc": 89.02439024390245,
+  "best_val_primary_score": 89.02439024390245,
+  "best_round": 47,
+  "val_metrics": {
+    "task": "multiclass",
+    "label_schema": "activity_11",
+    "label_key": "multiclass_label",
+    "accuracy": 89.02439024390245,
+    "macro_precision": 88.97583625524803,
+    "macro_recall": 89.0909090909091,
+    "macro_f1": 88.80813720610465,
+    "confusion_matrix": [
+      [
+        14,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        9,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        1,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14
+      ]
+    ],
+    "n": 164,
+    "fall_recall": null,
+    "specificity": null,
+    "auc": null
+  },
+  "robustness_metrics": {},
+  "comm_summary": {
+    "cumulative_upload_bytes": 1196647200,
+    "cumulative_download_bytes": 99720600,
+    "cumulative_total_bytes": 1296367800,
+    "num_rounds": 50
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "selected_clients": [
+        6,
+        8,
+        13,
+        11,
+        1,
+        2,
+        14,
+        3,
+        9,
+        0,
+        10,
+        5
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "6": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 3.740144979674369,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 46.95121951219512,
+      "val_macro_f1": 37.45106750830466,
+      "val_primary_score": 46.95121951219512
+    },
+    {
+      "round": 2,
+      "selected_clients": [
+        9,
+        0,
+        1,
+        2,
+        8,
+        4,
+        6,
+        10,
+        7,
+        5,
+        11,
+        14
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "9": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.61825899919495,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 33.53658536585366,
+      "val_macro_f1": 28.377549366854186,
+      "val_primary_score": 33.53658536585366
+    },
+    {
+      "round": 3,
+      "selected_clients": [
+        1,
+        5,
+        4,
+        9,
+        2,
+        14,
+        8,
+        11,
+        12,
+        0,
+        10,
+        6
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.8626091592013836,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 67.07317073170732,
+      "val_macro_f1": 62.7307548043203,
+      "val_primary_score": 67.07317073170732
+    },
+    {
+      "round": 4,
+      "selected_clients": [
+        1,
+        10,
+        4,
+        0,
+        5,
+        6,
+        14,
+        7,
+        3,
+        8,
+        13,
+        12
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.877882751636207,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 61.58536585365854,
+      "val_macro_f1": 59.108855428040485,
+      "val_primary_score": 61.58536585365854
+    },
+    {
+      "round": 5,
+      "selected_clients": [
+        4,
+        11,
+        3,
+        0,
+        13,
+        6,
+        10,
+        5,
+        2,
+        12,
+        7,
+        1
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.7482255562208593,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 67.6829268292683,
+      "val_macro_f1": 63.979948542121846,
+      "val_primary_score": 67.6829268292683
+    },
+    {
+      "round": 6,
+      "selected_clients": [
+        3,
+        7,
+        13,
+        11,
+        10,
+        5,
+        0,
+        4,
+        1,
+        8,
+        6,
+        9
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "3": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.4095877772197127,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 68.90243902439023,
+      "val_macro_f1": 65.50984846525643,
+      "val_primary_score": 68.90243902439023
+    },
+    {
+      "round": 7,
+      "selected_clients": [
+        9,
+        12,
+        14,
+        10,
+        8,
+        11,
+        4,
+        5,
+        13,
+        1,
+        3,
+        0
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "9": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.689872075803578,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 75.0,
+      "val_macro_f1": 73.58906193493642,
+      "val_primary_score": 75.0
+    },
+    {
+      "round": 8,
+      "selected_clients": [
+        5,
+        14,
+        1,
+        3,
+        9,
+        0,
+        6,
+        10,
+        13,
+        4,
+        11,
+        7
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "5": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.594636786263436,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 72.5609756097561,
+      "val_macro_f1": 69.67926440232172,
+      "val_primary_score": 72.5609756097561
+    },
+    {
+      "round": 9,
+      "selected_clients": [
+        2,
+        14,
+        10,
+        11,
+        0,
+        9,
+        4,
+        1,
+        13,
+        12,
+        5,
+        3
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "2": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.267232724931091,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 73.78048780487805,
+      "val_macro_f1": 71.29853931949843,
+      "val_primary_score": 73.78048780487805
+    },
+    {
+      "round": 10,
+      "selected_clients": [
+        4,
+        2,
+        11,
+        8,
+        10,
+        3,
+        0,
+        14,
+        9,
+        13,
+        12,
+        5
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.5782661349512637,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 75.0,
+      "val_macro_f1": 73.48247815711665,
+      "val_primary_score": 75.0
+    },
+    {
+      "round": 11,
+      "selected_clients": [
+        8,
+        12,
+        7,
+        1,
+        4,
+        13,
+        10,
+        6,
+        3,
+        2,
+        14,
+        9
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "8": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.111290984787047,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 76.21951219512195,
+      "val_macro_f1": 76.28214766398608,
+      "val_primary_score": 76.21951219512195
+    },
+    {
+      "round": 12,
+      "selected_clients": [
+        1,
+        5,
+        4,
+        2,
+        11,
+        10,
+        14,
+        7,
+        3,
+        13,
+        9,
+        6
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.832700879778713,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 78.04878048780488,
+      "val_macro_f1": 76.4063920970585,
+      "val_primary_score": 78.04878048780488
+    },
+    {
+      "round": 13,
+      "selected_clients": [
+        1,
+        4,
+        9,
+        2,
+        13,
+        8,
+        12,
+        5,
+        14,
+        0,
+        6,
+        3
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.2689202819019556,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 78.04878048780488,
+      "val_macro_f1": 76.62870940206604,
+      "val_primary_score": 78.04878048780488
+    },
+    {
+      "round": 14,
+      "selected_clients": [
+        1,
+        8,
+        4,
+        6,
+        2,
+        7,
+        12,
+        10,
+        14,
+        13,
+        9,
+        0
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 4.516414843033999,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 78.04878048780488,
+      "val_macro_f1": 76.83077374724661,
+      "val_primary_score": 78.04878048780488
+    },
+    {
+      "round": 15,
+      "selected_clients": [
+        5,
+        14,
+        7,
+        2,
+        0,
+        1,
+        6,
+        8,
+        3,
+        4,
+        13,
+        12
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "5": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.4562374739907682,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 76.82926829268293,
+      "val_macro_f1": 72.49193305688044,
+      "val_primary_score": 76.82926829268293
+    },
+    {
+      "round": 16,
+      "selected_clients": [
+        3,
+        14,
+        2,
+        11,
+        12,
+        0,
+        5,
+        4,
+        9,
+        7,
+        1,
+        8
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "3": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.6124927382916212,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 78.65853658536585,
+      "val_macro_f1": 77.41314924958257,
+      "val_primary_score": 78.65853658536585
+    },
+    {
+      "round": 17,
+      "selected_clients": [
+        2,
+        3,
+        8,
+        0,
+        1,
+        10,
+        9,
+        6,
+        4,
+        7,
+        11,
+        14
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "2": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 0.4678960358723998,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 80.48780487804879,
+      "val_macro_f1": 80.31449808361025,
+      "val_primary_score": 80.48780487804879
+    },
+    {
+      "round": 18,
+      "selected_clients": [
+        6,
+        2,
+        4,
+        10,
+        13,
+        9,
+        1,
+        5,
+        12,
+        14,
+        11,
+        7
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "6": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.9135452308692038,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 77.4390243902439,
+      "val_macro_f1": 75.85456978898523,
+      "val_primary_score": 77.4390243902439
+    },
+    {
+      "round": 19,
+      "selected_clients": [
+        0,
+        14,
+        12,
+        3,
+        1,
+        11,
+        13,
+        2,
+        8,
+        10,
+        4,
+        6
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "0": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.47448750725016,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 79.26829268292683,
+      "val_macro_f1": 78.3670325837845,
+      "val_primary_score": 79.26829268292683
+    },
+    {
+      "round": 20,
+      "selected_clients": [
+        13,
+        12,
+        2,
+        6,
+        4,
+        11,
+        5,
+        3,
+        10,
+        14,
+        1,
+        8
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "13": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.154739250894636,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 82.92682926829268,
+      "val_macro_f1": 82.7072052816567,
+      "val_primary_score": 82.92682926829268
+    },
+    {
+      "round": 21,
+      "selected_clients": [
+        4,
+        12,
+        6,
+        2,
+        10,
+        11,
+        7,
+        9,
+        8,
+        3,
+        5,
+        14
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.1745548490434885,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 81.70731707317073,
+      "val_macro_f1": 81.4930214687848,
+      "val_primary_score": 81.70731707317073
+    },
+    {
+      "round": 22,
+      "selected_clients": [
+        4,
+        12,
+        14,
+        11,
+        9,
+        7,
+        10,
+        6,
+        3,
+        8,
+        0,
+        2
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.7800338482484221,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.14634146341463,
+      "val_macro_f1": 84.1441609002788,
+      "val_primary_score": 84.14634146341463
+    },
+    {
+      "round": 23,
+      "selected_clients": [
+        9,
+        3,
+        4,
+        13,
+        7,
+        2,
+        5,
+        0,
+        14,
+        1,
+        11,
+        12
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "9": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.0348188946954906,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 83.53658536585365,
+      "val_macro_f1": 83.28295622020676,
+      "val_primary_score": 83.53658536585365
+    },
+    {
+      "round": 24,
+      "selected_clients": [
+        4,
+        0,
+        14,
+        8,
+        6,
+        1,
+        13,
+        3,
+        10,
+        12,
+        2,
+        11
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.6470239707268775,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 83.53658536585365,
+      "val_macro_f1": 83.25422781105566,
+      "val_primary_score": 83.53658536585365
+    },
+    {
+      "round": 25,
+      "selected_clients": [
+        2,
+        12,
+        10,
+        3,
+        13,
+        5,
+        9,
+        7,
+        11,
+        0,
+        4,
+        8
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "2": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.161281167063862,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.14634146341463,
+      "val_macro_f1": 83.95804761832373,
+      "val_primary_score": 84.14634146341463
+    },
+    {
+      "round": 26,
+      "selected_clients": [
+        4,
+        2,
+        10,
+        3,
+        9,
+        5,
+        0,
+        12,
+        1,
+        8,
+        11,
+        7
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.0505327400751412,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 83.53658536585365,
+      "val_macro_f1": 83.26804635834871,
+      "val_primary_score": 83.53658536585365
+    },
+    {
+      "round": 27,
+      "selected_clients": [
+        11,
+        1,
+        4,
+        6,
+        13,
+        2,
+        7,
+        12,
+        0,
+        10,
+        8,
+        14
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "11": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.8486168109811842,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.7560975609756,
+      "val_macro_f1": 84.63853941379476,
+      "val_primary_score": 84.7560975609756
+    },
+    {
+      "round": 28,
+      "selected_clients": [
+        5,
+        1,
+        12,
+        0,
+        11,
+        10,
+        8,
+        14,
+        6,
+        7,
+        3,
+        9
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "5": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.1115888520143926,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 83.53658536585365,
+      "val_macro_f1": 83.3968863205106,
+      "val_primary_score": 83.53658536585365
+    },
+    {
+      "round": 29,
+      "selected_clients": [
+        8,
+        5,
+        7,
+        3,
+        14,
+        12,
+        0,
+        10,
+        9,
+        11,
+        6,
+        4
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "8": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.3403434338979423,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.7560975609756,
+      "val_macro_f1": 84.78296494425528,
+      "val_primary_score": 84.7560975609756
+    },
+    {
+      "round": 30,
+      "selected_clients": [
+        1,
+        12,
+        9,
+        3,
+        10,
+        13,
+        8,
+        6,
+        4,
+        5,
+        0,
+        11
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.071276281028986,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.14634146341463,
+      "val_macro_f1": 84.04293698018752,
+      "val_primary_score": 84.14634146341463
+    },
+    {
+      "round": 31,
+      "selected_clients": [
+        7,
+        13,
+        9,
+        8,
+        10,
+        3,
+        1,
+        6,
+        0,
+        5,
+        4,
+        11
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "7": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.5859594559296966,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 82.92682926829268,
+      "val_macro_f1": 82.46001488141879,
+      "val_primary_score": 82.92682926829268
+    },
+    {
+      "round": 32,
+      "selected_clients": [
+        3,
+        1,
+        4,
+        12,
+        11,
+        14,
+        8,
+        5,
+        0,
+        10,
+        7,
+        9
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "3": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.795188706833869,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.14634146341463,
+      "val_macro_f1": 84.03576872785085,
+      "val_primary_score": 84.14634146341463
+    },
+    {
+      "round": 33,
+      "selected_clients": [
+        11,
+        8,
+        0,
+        5,
+        3,
+        6,
+        12,
+        7,
+        10,
+        1,
+        13,
+        9
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "11": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.9206388629972935,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 86.58536585365853,
+      "val_macro_f1": 86.57072728060695,
+      "val_primary_score": 86.58536585365853
+    },
+    {
+      "round": 34,
+      "selected_clients": [
+        3,
+        14,
+        13,
+        9,
+        5,
+        6,
+        10,
+        11,
+        7,
+        2,
+        0,
+        12
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "3": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.032638584729284,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 86.58536585365853,
+      "val_macro_f1": 86.63688281920663,
+      "val_primary_score": 86.58536585365853
+    },
+    {
+      "round": 35,
+      "selected_clients": [
+        5,
+        7,
+        10,
+        8,
+        11,
+        4,
+        14,
+        2,
+        6,
+        0,
+        3,
+        9
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "5": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.64792664302513,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.14634146341463,
+      "val_macro_f1": 83.7530823515251,
+      "val_primary_score": 84.14634146341463
+    },
+    {
+      "round": 36,
+      "selected_clients": [
+        11,
+        9,
+        10,
+        1,
+        4,
+        12,
+        3,
+        13,
+        7,
+        6,
+        5,
+        14
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "11": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 0.9683774709701538,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.7560975609756,
+      "val_macro_f1": 84.66505844103057,
+      "val_primary_score": 84.7560975609756
+    },
+    {
+      "round": 37,
+      "selected_clients": [
+        7,
+        0,
+        9,
+        1,
+        3,
+        14,
+        4,
+        10,
+        8,
+        5,
+        11,
+        2
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "7": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.4792404170148075,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 86.58536585365853,
+      "val_macro_f1": 86.52882012726283,
+      "val_primary_score": 86.58536585365853
+    },
+    {
+      "round": 38,
+      "selected_clients": [
+        2,
+        4,
+        0,
+        12,
+        8,
+        1,
+        6,
+        7,
+        13,
+        10,
+        9,
+        5
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "2": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 2.054269033949822,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 88.41463414634147,
+      "val_macro_f1": 88.64664247412756,
+      "val_primary_score": 88.41463414634147
+    },
+    {
+      "round": 39,
+      "selected_clients": [
+        11,
+        8,
+        3,
+        7,
+        4,
+        9,
+        5,
+        2,
+        12,
+        14,
+        10,
+        6
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "11": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.6903106346726418,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 86.58536585365853,
+      "val_macro_f1": 86.57489213258249,
+      "val_primary_score": 86.58536585365853
+    },
+    {
+      "round": 40,
+      "selected_clients": [
+        5,
+        8,
+        0,
+        14,
+        4,
+        1,
+        12,
+        9,
+        10,
+        2,
+        6,
+        13
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "5": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.563845241907984,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 85.97560975609755,
+      "val_macro_f1": 85.80867324269083,
+      "val_primary_score": 85.97560975609755
+    },
+    {
+      "round": 41,
+      "selected_clients": [
+        12,
+        6,
+        8,
+        10,
+        11,
+        7,
+        5,
+        2,
+        0,
+        1,
+        9,
+        3
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "12": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.5504469629377127,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 87.1951219512195,
+      "val_macro_f1": 87.18103610003702,
+      "val_primary_score": 87.1951219512195
+    },
+    {
+      "round": 42,
+      "selected_clients": [
+        11,
+        10,
+        6,
+        0,
+        4,
+        8,
+        1,
+        14,
+        2,
+        3,
+        12,
+        7
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "11": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.2980110300704837,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.7560975609756,
+      "val_macro_f1": 84.24225640899138,
+      "val_primary_score": 84.7560975609756
+    },
+    {
+      "round": 43,
+      "selected_clients": [
+        2,
+        1,
+        10,
+        11,
+        7,
+        4,
+        3,
+        9,
+        0,
+        6,
+        13,
+        14
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "2": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.4837490641511977,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 85.97560975609755,
+      "val_macro_f1": 85.59626590593858,
+      "val_primary_score": 85.97560975609755
+    },
+    {
+      "round": 44,
+      "selected_clients": [
+        6,
+        13,
+        14,
+        4,
+        12,
+        8,
+        1,
+        11,
+        0,
+        3,
+        9,
+        10
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "6": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.723637846764177,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 87.8048780487805,
+      "val_macro_f1": 87.826627195861,
+      "val_primary_score": 87.8048780487805
+    },
+    {
+      "round": 45,
+      "selected_clients": [
+        10,
+        7,
+        6,
+        13,
+        8,
+        3,
+        9,
+        5,
+        11,
+        2,
+        14,
+        0
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "10": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.0228822217322886,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 85.36585365853658,
+      "val_macro_f1": 85.43302810275918,
+      "val_primary_score": 85.36585365853658
+    },
+    {
+      "round": 46,
+      "selected_clients": [
+        2,
+        5,
+        11,
+        8,
+        7,
+        4,
+        12,
+        6,
+        0,
+        9,
+        1,
+        3
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "2": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.0342983743175864,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 86.58536585365853,
+      "val_macro_f1": 86.49831623055637,
+      "val_primary_score": 86.58536585365853
+    },
+    {
+      "round": 47,
+      "selected_clients": [
+        4,
+        0,
+        11,
+        8,
+        6,
+        1,
+        5,
+        2,
+        14,
+        3,
+        13,
+        7
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 0.979648504871875,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 89.02439024390245,
+      "val_macro_f1": 88.80813720610465,
+      "val_primary_score": 89.02439024390245
+    },
+    {
+      "round": 48,
+      "selected_clients": [
+        1,
+        8,
+        0,
+        2,
+        9,
+        14,
+        12,
+        10,
+        13,
+        7,
+        5,
+        4
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.016219757962972,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 85.36585365853658,
+      "val_macro_f1": 85.09489122682527,
+      "val_primary_score": 85.36585365853658
+    },
+    {
+      "round": 49,
+      "selected_clients": [
+        4,
+        10,
+        0,
+        6,
+        5,
+        12,
+        3,
+        9,
+        13,
+        14,
+        1,
+        8
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "4": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "12": [
+          "imu",
+          "video"
+        ],
+        "3": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "14": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "8": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.0282179340720177,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 87.8048780487805,
+      "val_macro_f1": 87.78466476464253,
+      "val_primary_score": 87.8048780487805
+    },
+    {
+      "round": 50,
+      "selected_clients": [
+        14,
+        0,
+        13,
+        2,
+        1,
+        7,
+        5,
+        9,
+        6,
+        4,
+        10,
+        11
+      ],
+      "download_bytes": 1994412,
+      "upload_bytes": 23932944,
+      "total_bytes": 25927356,
+      "client_modalities": {
+        "14": [
+          "imu",
+          "video"
+        ],
+        "0": [
+          "imu",
+          "video"
+        ],
+        "13": [
+          "imu",
+          "video"
+        ],
+        "2": [
+          "imu",
+          "video"
+        ],
+        "1": [
+          "imu",
+          "video"
+        ],
+        "7": [
+          "imu",
+          "video"
+        ],
+        "5": [
+          "imu",
+          "video"
+        ],
+        "9": [
+          "imu",
+          "video"
+        ],
+        "6": [
+          "imu",
+          "video"
+        ],
+        "4": [
+          "imu",
+          "video"
+        ],
+        "10": [
+          "imu",
+          "video"
+        ],
+        "11": [
+          "imu",
+          "video"
+        ]
+      },
+      "selection_time_sec": 0.0,
+      "train_time_sec": 1.0678118057549,
+      "aggregation_time_sec": 0.0,
+      "val_accuracy": 84.7560975609756,
+      "val_macro_f1": 84.7005901644389,
+      "val_primary_score": 84.7560975609756
+    }
+  ]
+}

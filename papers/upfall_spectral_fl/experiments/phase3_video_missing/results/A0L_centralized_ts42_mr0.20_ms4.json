@@ -1,0 +1,16 @@
+{
+  "variant": "A0L",
+  "algorithm": "centralized",
+  "train_seed": 42,
+  "missing_rate": 0.2,
+  "mask_seed": 4,
+  "checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase3_linear_fair_table/runs/20260614_170051_phase3_linear_fair_table_A0L_centralized_s42/best_model.pt",
+  "n_missing": 33,
+  "n_available": 131,
+  "overall_accuracy": 84.14634146341463,
+  "overall_macro_f1": 84.09002676218775,
+  "missing_accuracy": 51.515151515151516,
+  "missing_macro_f1": 45.295815295815295,
+  "available_accuracy": 92.36641221374046,
+  "available_macro_f1": 92.38208168642952
+}

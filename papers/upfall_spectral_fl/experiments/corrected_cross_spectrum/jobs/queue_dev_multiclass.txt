@@ -1,0 +1,12 @@
+# E2 修正完整方法 A4L · 11类 · dev_v2 Val
+a4l multiclass 42 -
+a4l multiclass 43 -
+a4l multiclass 44 -
+# E3 普通频域注入 A4PL · 11类
+a4pl multiclass 42 -
+a4pl multiclass 43 -
+a4pl multiclass 44 -
+# E4 去除 RMS 对齐 A4NR · 11类
+a4nr multiclass 42 -
+a4nr multiclass 43 -
+a4nr multiclass 44 -

@@ -1,0 +1,14 @@
+# 11 类多分类全方法队列（协议 A dev，seed=42，串行后台）
+# 格式：METHOD EVAL_PROTOCOL TASK SEED
+fedavg  participating  multiclass  42
+fedper  participating  multiclass  42
+mfedmc_nn  participating  multiclass  42
+mfedmc_rf  participating  multiclass  42
+fdarn  participating  multiclass  42
+mcarn  participating  multiclass  42
+tcn  participating  multiclass  42
+transformer  participating  multiclass  42
+tcnte  participating  multiclass  42
+tcnte_focal  participating  multiclass  42
+tcnte_imu_concat  participating  multiclass  42
+tcnte_imu_gate  participating  multiclass  42
