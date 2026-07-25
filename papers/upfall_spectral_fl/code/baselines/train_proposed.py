@@ -25,15 +25,22 @@ from baselines.train_federated import (
     V2Dataset,
 )
 from fusion_models import build_fusion_model
+from spectral_config import (
+    SPECTRAL_ALIGN_STEPS,
+    SPECTRAL_DESCRIPTOR_DIM,
+    SPECTRAL_NUM_SEGMENTS,
+    SPECTRAL_RFFT_BINS,
+    SPECTRAL_SEGMENT_LENGTH,
+)
 
 PROPOSED_VARIANTS = frozenset({
     "A0", "A0L", "A1", "A1V", "A1I", "A1L", "A1LI", "A2", "A2L", "A3", "A3L",
-    "A4", "A4L", "A4PL", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
+    "A4", "A4L", "A4PL", "A4PLU", "A4PLR", "A4LN", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
     "IMU", "IMUL", "VIDEO", "VIDEOL",
 })
 
 A4_FUSION_STATS_VARIANTS = frozenset({
-    "A4", "A4L", "A4PL", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
+    "A4", "A4L", "A4PL", "A4PLU", "A4PLR", "A4LN", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
 })
 
 ROBUSTNESS_MISSING_RATES = (0.0, 0.2, 0.5, 1.0)
@@ -290,6 +297,16 @@ def run_proposed_experiment(
     round_history = []
 
     model = build_fusion_model(variant, num_classes).to(device)
+    descriptor_mode = getattr(model, "descriptor_mode", None)
+    residual_mode = getattr(model, "residual_mode", None)
+    descriptor_tag = {
+        "normalized_complex": "qcvnorm",
+        "unnormalized_complex": "qcvraw",
+        "normalized_real": "qcvreal",
+    }.get(descriptor_mode)
+    model_version = (
+        f"{variant.lower()}_{descriptor_tag}_v2" if descriptor_tag else variant
+    )
     best_score, best_state, best_round = -1.0, None, 0
 
     for r in range(rounds):
@@ -411,7 +428,15 @@ def run_proposed_experiment(
         "run_profile": run_profile,
         "primary_metric": primary_metric,
         "eval_protocol": eval_protocol_tag,
-        "model_version": "a4_v2_qcvnorm" if variant in A4_FUSION_STATS_VARIANTS else variant,
+        "model_version": model_version,
+        "descriptor_mode": descriptor_mode,
+        "residual_mode": residual_mode,
+        "spectral_enabled": descriptor_mode is not None,
+        "spectral_align_steps": SPECTRAL_ALIGN_STEPS if descriptor_mode else None,
+        "spectral_num_segments": SPECTRAL_NUM_SEGMENTS if descriptor_mode else None,
+        "spectral_segment_length": SPECTRAL_SEGMENT_LENGTH if descriptor_mode else None,
+        "spectral_rfft_bins": SPECTRAL_RFFT_BINS if descriptor_mode else None,
+        "spectral_descriptor_dim": SPECTRAL_DESCRIPTOR_DIM if descriptor_mode else None,
         **label_meta,
     }
     with open(run_dir / "run_config.json", "w", encoding="utf-8") as f:

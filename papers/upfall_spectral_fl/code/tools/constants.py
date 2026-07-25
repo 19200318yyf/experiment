@@ -11,7 +11,8 @@ INPUT_MODES = ["TS", "C1", "TS+C1"]
 TIME_STEPS = 140
 ALIGN_STEPS = 32
 IMAGE_SIZE = 70
-NUM_SEGMENTS = 8
+# 频域分段参数的唯一来源：code/proposed/spectral_config.py。
+# 不要在数据管线常量中再定义含义不清的 NUM_SEGMENTS。
 
 NUM_CLASSES_MULTICLASS = 11
 NUM_CLASSES_BINARY = 2

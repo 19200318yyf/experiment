@@ -47,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description="phase5 基线训练")
     proposed_methods = [
         "a0", "a0l", "a1", "a1l", "a1li", "a2", "a2l", "a3", "a3l", "a4", "a4l",
-        "a4fc", "a4nd", "a4nc", "a4nh", "a4ho", "a4pl", "a4nr",
+        "a4fc", "a4nd", "a4nc", "a4nh", "a4ho", "a4pl", "a4plu", "a4plr", "a4ln", "a4nr",
         "imu", "imul", "video", "viol",
     ]
     parser.add_argument("--method", required=True, choices=[
@@ -77,9 +77,9 @@ def main():
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--input-mode", choices=["xy", "xyv"], default="xyv")
     parser.add_argument("--eval-robustness", action="store_true",
-                        help="Proposed：在 val 上评估 video missing 0/20/50/100%")
+                        help="Proposed：在 val 上评估 video missing 0/20/50/100%%")
     parser.add_argument("--eval-imu-missing", action="store_true",
-                        help="Proposed：在 val 上评估 IMU missing 0/20/50/100%")
+                        help="Proposed：在 val 上评估 IMU missing 0/20/50/100%%")
     parser.add_argument("--client-modality-ratio", action="store_true",
                         help="启用客户端级模态异构（40/30/30）")
     parser.add_argument("--sample-visual-missing-rate", type=float, default=0.0)

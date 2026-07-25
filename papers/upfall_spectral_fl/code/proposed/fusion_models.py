@@ -13,6 +13,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from spectral_config import (
+    SPECTRAL_ALIGN_STEPS,
+    SPECTRAL_DESCRIPTOR_DIM,
+    SPECTRAL_NUM_SEGMENTS,
+)
+
 
 class Conv1dEncoder(nn.Module):
     def __init__(self, input_dim: int, n_filters: int = 32, dropout: float = 0.1):
@@ -32,7 +38,7 @@ class Conv1dEncoder(nn.Module):
         return x.permute(0, 2, 1)
 
 
-def align_to_steps(x: torch.Tensor, target_steps: int = 32) -> torch.Tensor:
+def align_to_steps(x: torch.Tensor, target_steps: int = SPECTRAL_ALIGN_STEPS) -> torch.Tensor:
     if x.shape[1] == target_steps:
         return x
     x = x.permute(0, 2, 1)
@@ -40,7 +46,7 @@ def align_to_steps(x: torch.Tensor, target_steps: int = 32) -> torch.Tensor:
     return x.permute(0, 2, 1)
 
 
-def split_segments(x: torch.Tensor, num_segments: int = 4) -> torch.Tensor:
+def split_segments(x: torch.Tensor, num_segments: int = SPECTRAL_NUM_SEGMENTS) -> torch.Tensor:
     """[B,T,D] → [B,N,L,D]，要求 T 可被 N 整除。"""
     b, t, d = x.shape
     assert t % num_segments == 0, f"T={t} 无法均分为 {num_segments} 段"
@@ -89,24 +95,37 @@ def video_motion_energy(camera: torch.Tensor) -> torch.Tensor:
 
 
 def segment_frequency_coherence(
-    e_a: torch.Tensor, e_b: torch.Tensor, num_segments: int = 4, eps: float = 1e-6
+    e_a: torch.Tensor,
+    e_b: torch.Tensor,
+    num_segments: int = SPECTRAL_NUM_SEGMENTS,
+    eps: float = 1e-6,
+    descriptor_mode: str = "normalized_complex",
 ) -> torch.Tensor:
-    """段内归一化复交叉频谱：concat(real(S_norm), imag(S_norm)) → [B,N,10]。
+    """段内交叉频谱描述，所有消融均保持输出为 [B,N,10]。
 
     S_norm = (F_a * conj(F_b)) / (||F_a||_2 * ||F_b||_2 + eps)，沿段内频率维聚合。
     每段 8 步 rFFT → 5 个频率 bin，实部+虚部共 10 维。
     """
-    e_a = align_to_steps(e_a.unsqueeze(-1), 32).squeeze(-1)
-    e_b = align_to_steps(e_b.unsqueeze(-1), 32).squeeze(-1)
+    valid_modes = {"normalized_complex", "unnormalized_complex", "normalized_real"}
+    if descriptor_mode not in valid_modes:
+        raise ValueError(f"未知交叉频谱描述模式: {descriptor_mode}")
+    e_a = align_to_steps(e_a.unsqueeze(-1), SPECTRAL_ALIGN_STEPS).squeeze(-1)
+    e_b = align_to_steps(e_b.unsqueeze(-1), SPECTRAL_ALIGN_STEPS).squeeze(-1)
     seg_a = split_segments(e_a.unsqueeze(-1), num_segments).squeeze(-1)
     seg_b = split_segments(e_b.unsqueeze(-1), num_segments).squeeze(-1)
     fa = torch.fft.rfft(seg_a.float(), dim=2)
     fb = torch.fft.rfft(seg_b.float(), dim=2)
     cross = fa * fb.conj()
-    norm_a = fa.abs().pow(2).sum(dim=2, keepdim=True).sqrt()
-    norm_b = fb.abs().pow(2).sum(dim=2, keepdim=True).sqrt()
-    s_norm = cross / (norm_a * norm_b + eps)
-    return torch.cat([s_norm.real, s_norm.imag], dim=-1).to(dtype=e_a.dtype)
+    if descriptor_mode == "unnormalized_complex":
+        descriptor = cross
+    else:
+        norm_a = fa.abs().pow(2).sum(dim=2, keepdim=True).sqrt()
+        norm_b = fb.abs().pow(2).sum(dim=2, keepdim=True).sqrt()
+        descriptor = cross / (norm_a * norm_b + eps)
+    imag = descriptor.imag
+    if descriptor_mode == "normalized_real":
+        imag = torch.zeros_like(imag)
+    return torch.cat([descriptor.real, imag], dim=-1).to(dtype=e_a.dtype)
 
 
 def video_static_energy(camera: torch.Tensor) -> torch.Tensor:
@@ -117,10 +136,11 @@ def video_static_energy(camera: torch.Tensor) -> torch.Tensor:
 def build_motion_cross_descriptor(
     imu: torch.Tensor,
     camera: torch.Tensor,
-    num_segments: int = 4,
+    num_segments: int = SPECTRAL_NUM_SEGMENTS,
     *,
     use_video_diff: bool = True,
     use_cross_spectrum: bool = True,
+    descriptor_mode: str = "normalized_complex",
     video_mask: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """IMU 运动能量 + 视频运动变化 → 跨模态频域一致性描述 q_cv → [B,N,10]。"""
@@ -132,7 +152,9 @@ def build_motion_cross_descriptor(
     if not use_cross_spectrum:
         b = e_imu.shape[0]
         return torch.zeros(b, num_segments, 10, device=imu.device, dtype=imu.dtype)
-    return segment_frequency_coherence(e_imu, e_video, num_segments)
+    return segment_frequency_coherence(
+        e_imu, e_video, num_segments, descriptor_mode=descriptor_mode,
+    )
 
 
 def _segment_rfft_magnitude(e_seg: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
@@ -163,9 +185,11 @@ def _spectral_entropy(mag: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
     return -(p * (p + eps).log()).sum(dim=-1)
 
 
-def _motion_energy_spectral_stats(e: torch.Tensor, num_segments: int = 4) -> dict[str, torch.Tensor]:
+def _motion_energy_spectral_stats(
+    e: torch.Tensor, num_segments: int = SPECTRAL_NUM_SEGMENTS,
+) -> dict[str, torch.Tensor]:
     """单模态运动强度序列的段内局部频谱统计。"""
-    e = align_to_steps(e.unsqueeze(-1), 32).squeeze(-1)
+    e = align_to_steps(e.unsqueeze(-1), SPECTRAL_ALIGN_STEPS).squeeze(-1)
     seg = split_segments(e.unsqueeze(-1), num_segments).squeeze(-1)
     mag = _segment_rfft_magnitude(seg)
     low, mid, high = _band_energy_ratios(mag)
@@ -183,7 +207,7 @@ def _motion_energy_spectral_stats(e: torch.Tensor, num_segments: int = 4) -> dic
 def build_freq_reliability_features(
     imu: torch.Tensor,
     camera: torch.Tensor,
-    num_segments: int = 4,
+    num_segments: int = SPECTRAL_NUM_SEGMENTS,
     video_mask: torch.Tensor | None = None,
     eps: float = 1e-6,
 ) -> torch.Tensor:
@@ -248,8 +272,8 @@ class IMUPrimaryFreqReliabilityFusion(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "linear",
     ):
         super().__init__()
@@ -335,7 +359,10 @@ def apply_video_feature_mask(r: torch.Tensor, video_mask: torch.Tensor | None) -
 
 
 class SharedEncoder(nn.Module):
-    def __init__(self, d_hid: int = 128, align_steps: int = 32, n_filters: int = 32):
+    def __init__(
+        self, d_hid: int = 128, align_steps: int = SPECTRAL_ALIGN_STEPS,
+        n_filters: int = 32,
+    ):
         super().__init__()
         self.align_steps = align_steps
         self.imu_conv = Conv1dEncoder(6, n_filters)
@@ -488,9 +515,9 @@ class MACSHighOrderGateCore(nn.Module):
 
 
 class MACSResidualGateCore(nn.Module):
-    """A4-v2：z = A1_gate + 频域残差；支持 full / plain / no_rms 消融。"""
+    """A4-v2 frequency residual with controlled and direct-injection variants."""
 
-    FREQ_DIM = 10
+    FREQ_DIM = SPECTRAL_DESCRIPTOR_DIM
     BETA_MAX = 0.1
 
     def __init__(
@@ -500,16 +527,21 @@ class MACSResidualGateCore(nn.Module):
         residual_mode: str = "full",
     ):
         super().__init__()
-        if residual_mode not in ("full", "plain", "no_rms"):
+        if residual_mode not in ("full", "plain", "layernorm_direct", "no_rms"):
             raise ValueError(f"未知 residual_mode: {residual_mode}")
         self.use_high_order = use_high_order
         self.residual_mode = residual_mode
         self.a1_gate = A1GateCore(d_hid, primary="video")
         self.spectral_proj = nn.Linear(self.FREQ_DIM, d_hid)
         self.spectral_norm = nn.LayerNorm(d_hid)
-        self.raw_beta = nn.Parameter(torch.tensor(0.0))
+        if residual_mode == "layernorm_direct":
+            self.register_parameter("raw_beta", None)
+        else:
+            self.raw_beta = nn.Parameter(torch.tensor(0.0))
 
     def bounded_beta(self) -> torch.Tensor:
+        if self.raw_beta is None:
+            return self.spectral_proj.weight.new_zeros(())
         return self.BETA_MAX * torch.tanh(self.raw_beta)
 
     def forward(
@@ -538,6 +570,12 @@ class MACSResidualGateCore(nn.Module):
             if not collect_stats:
                 return out
             residual = spectral
+        elif self.residual_mode == "layernorm_direct":
+            spectral = self.spectral_norm(self.spectral_proj(q_det))
+            out = base + spectral
+            if not collect_stats:
+                return out
+            residual = spectral
         else:
             spectral = self.spectral_norm(self.spectral_proj(q_det))
             beta = self.bounded_beta()
@@ -560,8 +598,9 @@ class MACSResidualGateCore(nn.Module):
         stats = {
             **gate_stats,
             "gate_mode": self.residual_mode,
-            "beta": self.bounded_beta().item() if self.residual_mode != "plain" else 0.0,
-            "raw_beta": self.raw_beta.item() if self.residual_mode != "plain" else 0.0,
+            "beta": self.bounded_beta().item()
+            if self.residual_mode not in ("plain", "layernorm_direct") else 0.0,
+            "raw_beta": self.raw_beta.item() if self.raw_beta is not None else 0.0,
             "residual_ratio": spec_norm / max(base_norm, 1e-6),
             "q_cv_norm": q_cv.norm(dim=-1).mean().item(),
         }
@@ -577,8 +616,8 @@ class TemporalGateBase(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
         primary: str = "video",
     ):
@@ -636,7 +675,7 @@ class LateConcatFusion(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        align_steps: int = 32,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
     ):
         super().__init__()
@@ -676,8 +715,8 @@ class IMUOnlyFusion(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
         n_filters: int = 32,
     ):
@@ -703,8 +742,8 @@ class VideoOnlyFusion(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
     ):
         super().__init__()
@@ -730,8 +769,8 @@ class TemporalGateFusion(TemporalGateBase):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
         primary: str = "video",
     ):
@@ -753,8 +792,8 @@ class IndependentSpectralFusion(TemporalGateBase):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
     ):
         super().__init__(num_classes, d_hid, num_segments, align_steps, head_type=head_type)
@@ -811,8 +850,8 @@ class CrossModalSpectralFusion(TemporalGateBase):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
     ):
         super().__init__(num_classes, d_hid, num_segments, align_steps, head_type=head_type)
@@ -883,14 +922,15 @@ class MotionAlignedCrossModalSpectralGateFusion(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
         use_video_diff: bool = True,
         use_cross_spectrum: bool = True,
         use_high_order: bool = True,
         gate_mode: str = "residual",
         residual_mode: str = "full",
+        descriptor_mode: str = "normalized_complex",
     ):
         super().__init__()
         self.num_segments = num_segments
@@ -901,6 +941,7 @@ class MotionAlignedCrossModalSpectralGateFusion(nn.Module):
         self.use_high_order = use_high_order
         self.gate_mode = gate_mode
         self.residual_mode = residual_mode
+        self.descriptor_mode = descriptor_mode
         self.encoder = SharedEncoder(d_hid, align_steps)
         if gate_mode == "replace":
             self.gate_core = MACSHighOrderGateCore(d_hid)
@@ -937,6 +978,7 @@ class MotionAlignedCrossModalSpectralGateFusion(nn.Module):
             self.num_segments,
             use_video_diff=self.use_video_diff,
             use_cross_spectrum=self.use_cross_spectrum,
+            descriptor_mode=self.descriptor_mode,
             video_mask=video_mask,
         )
 
@@ -956,14 +998,16 @@ class FrequencyConditionedGateFusion(nn.Module):
         self,
         num_classes: int,
         d_hid: int = 128,
-        num_segments: int = 4,
-        align_steps: int = 32,
+        num_segments: int = SPECTRAL_NUM_SEGMENTS,
+        align_steps: int = SPECTRAL_ALIGN_STEPS,
         head_type: str = "mlp",
     ):
         super().__init__()
         self.num_segments = num_segments
         self.align_steps = align_steps
         self.d_hid = d_hid
+        self.descriptor_mode = "normalized_complex"
+        self.residual_mode = "frequency_conditioned_gate"
         self.encoder = SharedEncoder(d_hid, align_steps)
         self.gate_core = A4GateCore(d_hid)
         if head_type == "linear":
@@ -1046,6 +1090,23 @@ def build_fusion_model(variant: str, num_classes: int) -> nn.Module:
         return MotionAlignedCrossModalSpectralGateFusion(
             num_classes, head_type="linear",
             **_a4_ablation_flags("A4"), residual_mode="plain",
+        )
+    if variant == "A4PLU":
+        return MotionAlignedCrossModalSpectralGateFusion(
+            num_classes, head_type="linear",
+            **_a4_ablation_flags("A4"), residual_mode="plain",
+            descriptor_mode="unnormalized_complex",
+        )
+    if variant == "A4PLR":
+        return MotionAlignedCrossModalSpectralGateFusion(
+            num_classes, head_type="linear",
+            **_a4_ablation_flags("A4"), residual_mode="plain",
+            descriptor_mode="normalized_real",
+        )
+    if variant == "A4LN":
+        return MotionAlignedCrossModalSpectralGateFusion(
+            num_classes, head_type="linear",
+            **_a4_ablation_flags("A4"), residual_mode="layernorm_direct",
         )
     if variant == "A4NR":
         return MotionAlignedCrossModalSpectralGateFusion(

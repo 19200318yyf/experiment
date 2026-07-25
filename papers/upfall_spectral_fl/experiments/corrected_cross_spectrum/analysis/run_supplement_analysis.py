@@ -506,7 +506,7 @@ def patch_report(
         f"| {a4.get('latency_ms_cpu', '—')} | {a4.get('latency_ms_cuda', '—')} |\n"
     )
     supplement += f"""
-注：时延为 batch=1、200 次前向均值；MACs 未单独统计（结构与 A1L 相比仅多 Linear(40→128)+LN）。
+注：时延为 batch=1、200 次前向均值；MACs 未单独统计（结构与 A1L 相比仅多 Linear(10→128)+LN）。
 
 ### 20.2 联邦通信（A4L，50 轮）
 

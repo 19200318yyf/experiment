@@ -16,9 +16,18 @@ if str(PROPOSED) not in sys.path:
 from fusion_models import (
     CrossModalSpectralFusion,
     TemporalGateBase,
+    build_motion_cross_descriptor,
     build_fusion_model,
     segment_cross_spectrum,
+    segment_frequency_coherence,
     split_segments,
+)
+from spectral_config import (
+    SPECTRAL_ALIGN_STEPS,
+    SPECTRAL_DESCRIPTOR_DIM,
+    SPECTRAL_NUM_SEGMENTS,
+    SPECTRAL_RFFT_BINS,
+    SPECTRAL_SEGMENT_LENGTH,
 )
 
 
@@ -107,10 +116,93 @@ def test_a3_forward_uses_segment_internal_fft():
     assert seen[0] == ((2, 4, 8, 128), (2, 4, 8, 128))
 
 
+def test_canonical_motion_descriptor_dimensions():
+    assert SPECTRAL_ALIGN_STEPS == 32
+    assert SPECTRAL_NUM_SEGMENTS == 4
+    assert SPECTRAL_SEGMENT_LENGTH == 8
+    assert SPECTRAL_RFFT_BINS == 5
+    assert SPECTRAL_DESCRIPTOR_DIM == 10
+    q_cv = build_motion_cross_descriptor(
+        torch.randn(2, 140, 6),
+        torch.randn(2, 32, 1280),
+    )
+    assert q_cv.shape == (2, 4, 10)
+
+
+def test_descriptor_ablation_modes_keep_shape_and_isolate_factors():
+    e_imu = torch.randn(2, 32)
+    e_video = torch.randn(2, 32)
+    normalized = segment_frequency_coherence(
+        e_imu, e_video, descriptor_mode="normalized_complex",
+    )
+    raw = segment_frequency_coherence(
+        e_imu, e_video, descriptor_mode="unnormalized_complex",
+    )
+    real_only = segment_frequency_coherence(
+        e_imu, e_video, descriptor_mode="normalized_real",
+    )
+    assert normalized.shape == raw.shape == real_only.shape == (2, 4, 10)
+    assert not torch.allclose(normalized, raw)
+    assert torch.allclose(real_only[..., :5], normalized[..., :5], atol=1e-6)
+    assert torch.count_nonzero(real_only[..., 5:]) == 0
+
+
+def test_descriptor_ablation_variants_use_plain_injection_and_fair_initialization():
+    seed = 42
+    models = {}
+    for variant in ("A4PL", "A4PLU", "A4PLR"):
+        set_seed(seed)
+        models[variant] = build_fusion_model(variant, 11)
+        assert models[variant].residual_mode == "plain"
+    assert models["A4PL"].descriptor_mode == "normalized_complex"
+    assert models["A4PLU"].descriptor_mode == "unnormalized_complex"
+    assert models["A4PLR"].descriptor_mode == "normalized_real"
+    for key in ("encoder.imu_conv.conv1.weight", "gate_core.spectral_proj.weight", "classifier.weight"):
+        assert torch.equal(models["A4PL"].state_dict()[key], models["A4PLU"].state_dict()[key])
+        assert torch.equal(models["A4PL"].state_dict()[key], models["A4PLR"].state_dict()[key])
+
+
+def test_a4ln_is_layernorm_direct_injection_without_beta():
+    model = build_fusion_model("A4LN", 11)
+    core = model.gate_core
+    assert core.residual_mode == "layernorm_direct"
+    assert core.raw_beta is None
+    assert "gate_core.raw_beta" not in dict(model.named_parameters())
+
+    h_v = torch.randn(2, 4, 128)
+    h_i = torch.randn(2, 4, 128)
+    q_cv = torch.randn(2, 4, 10)
+    core.eval()
+    with torch.no_grad():
+        base = core.a1_gate(h_v, h_i)
+        expected = base + core.spectral_norm(core.spectral_proj(q_cv))
+        actual = core(h_v, h_i, q_cv)
+    assert torch.allclose(actual, expected, atol=1e-6)
+
+
+def test_a4_direct_variants_share_stochastic_initialization():
+    seed = 42
+    set_seed(seed)
+    plain = build_fusion_model("A4PL", 11)
+    set_seed(seed)
+    normalized = build_fusion_model("A4LN", 11)
+    set_seed(seed)
+    controlled = build_fusion_model("A4L", 11)
+
+    for key in ("encoder.imu_conv.conv1.weight", "gate_core.spectral_proj.weight", "classifier.weight"):
+        assert torch.equal(plain.state_dict()[key], normalized.state_dict()[key])
+        assert torch.equal(plain.state_dict()[key], controlled.state_dict()[key])
+
+
 if __name__ == "__main__":
     test_same_seed_a1_a2_a3_base_identical()
     test_a3_beta_zero_matches_a1_output()
     test_a3_beta_bounded()
     test_segment_fft_axis_is_eight_steps_not_four_segments()
     test_a3_forward_uses_segment_internal_fft()
+    test_canonical_motion_descriptor_dimensions()
+    test_descriptor_ablation_modes_keep_shape_and_isolate_factors()
+    test_descriptor_ablation_variants_use_plain_injection_and_fair_initialization()
+    test_a4ln_is_layernorm_direct_injection_without_beta()
+    test_a4_direct_variants_share_stochastic_initialization()
     print("融合模型结构校验全部通过")

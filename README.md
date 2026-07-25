@@ -1,4 +1,25 @@
-# FL-FD: Federated learning-based fall detection with multimodal data fusion
+# FL-FD experiment repository
+
+## 本论文实验主工作区
+
+本仓库包含多套历史复现与探索代码。当前论文唯一主工作区为
+[`papers/upfall_spectral_fl/`](papers/upfall_spectral_fl/)，新实验、协议清单、结果分析和论文作图均以该目录为准。
+
+- 实验与作图规划：[`docs/RESEARCH_AND_EXPERIMENT_PLAN.md`](papers/upfall_spectral_fl/docs/RESEARCH_AND_EXPERIMENT_PLAN.md)
+- 代码结构与命名规范：[`docs/CODE_STRUCTURE.md`](papers/upfall_spectral_fl/docs/CODE_STRUCTURE.md)
+- 协议说明：[`docs/PROTOCOL.md`](papers/upfall_spectral_fl/docs/PROTOCOL.md)
+- 当前新增实验阶段：[`experiments/phase9_method_refinement/`](papers/upfall_spectral_fl/experiments/phase9_method_refinement/)
+
+无需数据即可运行的仓库自检：
+
+```bash
+python papers/upfall_spectral_fl/scripts/validate_repository.py
+```
+
+根目录下的 `data_processing.py`、`run_experiment.py`、`model.py` 等文件属于下述
+FL-FD 历史复现管线，不作为当前论文所提方法的实现入口。
+
+## FL-FD 历史复现
 
 PyTorch reproduction of:
 

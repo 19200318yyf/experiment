@@ -22,6 +22,17 @@ python papers/upfall_spectral_fl/code/tools/verify_protocol.py --check-final-loa
 bash papers/upfall_spectral_fl/experiments/phase0_protocol/scripts/run_smoke.sh
 ```
 
+纯代码克隆（尚未生成 `data/`）可先运行：
+
+```bash
+python papers/upfall_spectral_fl/scripts/validate_repository.py
+```
+
+当前方法凝练阶段已准备完整的 15 次开发实验、自动开发集选型、3 次 final v2 独立测试、
+复杂度统计和论文绘图；执行与后台管理命令见
+[`experiments/phase9_method_refinement/README.md`](experiments/phase9_method_refinement/README.md)。完整实验优先级、选择规则与作图清单见
+[`docs/RESEARCH_AND_EXPERIMENT_PLAN.md`](docs/RESEARCH_AND_EXPERIMENT_PLAN.md)。
+
 ## 目录
 
 | 目录 | 用途 |
@@ -29,10 +40,11 @@ bash papers/upfall_spectral_fl/experiments/phase0_protocol/scripts/run_smoke.sh
 | `manifest/` | 权威事件清单 |
 | `data/` | flfd / proposed 分轨 pkl |
 | `code/flfd/` | 图像 CNN 基线 |
-| `code/proposed/` | A0–A3 时序频域融合 |
+| `code/proposed/` | 时域主干、频域描述与融合变体 |
 | `code/tools/` | 数据构建与验收 |
 | `experiments/` | 分阶段实验 runs |
-| `docs/` | PROTOCOL.md、EXPERIMENT_MAP.md |
+| `scripts/` | 不依赖训练数据的仓库级自检 |
+| `docs/` | 协议、代码结构、实验与作图规划 |
 
 ## 历史基线说明
 

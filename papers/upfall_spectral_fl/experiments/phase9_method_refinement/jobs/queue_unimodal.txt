@@ -1,0 +1,7 @@
+# R3：真正单模态基线
+imul multiclass 42 participating
+imul multiclass 43 participating
+imul multiclass 44 participating
+viol multiclass 42 participating
+viol multiclass 43 participating
+viol multiclass 44 participating

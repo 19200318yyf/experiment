@@ -1,0 +1,4 @@
+# R1：归一化直接频域注入，11 类开发验证
+a4ln multiclass 42 participating
+a4ln multiclass 43 participating
+a4ln multiclass 44 participating

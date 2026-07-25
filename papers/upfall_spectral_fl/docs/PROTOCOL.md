@@ -49,8 +49,8 @@
 IMU: Belt [140,6] → Conv1D → GRU → 线性插值 → [32, D]
 Video: 均匀采样 32 帧 RGB → 冻结 MobileNetV2 → [32, 1280] → GRU → [32, D]
 对齐: IMU 位置 i ↔ 视频帧 i，i=1..32
-Segment: 32 步对齐后均分 8 段
-FFT: 每个 segment 内部（A1–A3 统一）
+Segment: 32 步对齐后均分 4 段，每段 8 步
+FFT: 每个 segment 内部执行 rFFT，得到 5 个频点
 IMU 不足 140：末尾零填充
 视频不足 32 帧：repeat 末帧
 ```

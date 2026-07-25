@@ -1,0 +1,19 @@
+# 完整开发实验队列：共 15 次，按队列顺序串行执行
+# R1：归一化直接频域注入
+a4ln multiclass 42 participating
+a4ln multiclass 43 participating
+a4ln multiclass 44 participating
+# R2：频域描述消融
+a4plu multiclass 42 participating
+a4plu multiclass 43 participating
+a4plu multiclass 44 participating
+a4plr multiclass 42 participating
+a4plr multiclass 43 participating
+a4plr multiclass 44 participating
+# R3：真实单模态基线
+imul multiclass 42 participating
+imul multiclass 43 participating
+imul multiclass 44 participating
+viol multiclass 42 participating
+viol multiclass 43 participating
+viol multiclass 44 participating
