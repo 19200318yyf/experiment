@@ -1,0 +1,21 @@
+# method	task	seed
+tinycfl_full	binary	42
+tinycfl_full	binary	43
+tinycfl_full	binary	44
+tinycfl_full	binary	45
+tinycfl_full	binary	46
+tinycfl_full	multiclass	42
+tinycfl_full	multiclass	43
+tinycfl_full	multiclass	44
+tinycfl_full	multiclass	45
+tinycfl_full	multiclass	46
+flfd_ts_c1	binary	42
+flfd_ts_c1	binary	43
+flfd_ts_c1	binary	44
+flfd_ts_c1	binary	45
+flfd_ts_c1	binary	46
+flfd_ts_c1	multiclass	42
+flfd_ts_c1	multiclass	43
+flfd_ts_c1	multiclass	44
+flfd_ts_c1	multiclass	45
+flfd_ts_c1	multiclass	46

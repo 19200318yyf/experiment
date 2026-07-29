@@ -1,0 +1,132 @@
+{
+  "fold_0": {
+    "train_subjects": [
+      2,
+      3,
+      4,
+      7,
+      8,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "test_subjects": [
+      1,
+      6,
+      11
+    ],
+    "n_train_subjects": 12,
+    "n_test_subjects": 3,
+    "n_events": 493,
+    "n_train_events": 394,
+    "n_test_events": 99
+  },
+  "fold_1": {
+    "train_subjects": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "test_subjects": [
+      2,
+      7,
+      12
+    ],
+    "n_train_subjects": 12,
+    "n_test_subjects": 3,
+    "n_events": 493,
+    "n_train_events": 394,
+    "n_test_events": 99
+  },
+  "fold_2": {
+    "train_subjects": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17
+    ],
+    "test_subjects": [
+      3,
+      8,
+      13
+    ],
+    "n_train_subjects": 12,
+    "n_test_subjects": 3,
+    "n_events": 493,
+    "n_train_events": 396,
+    "n_test_events": 97
+  },
+  "fold_3": {
+    "train_subjects": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17
+    ],
+    "test_subjects": [
+      4,
+      10,
+      14
+    ],
+    "n_train_subjects": 12,
+    "n_test_subjects": 3,
+    "n_events": 493,
+    "n_train_events": 394,
+    "n_test_events": 99
+  },
+  "fold_4": {
+    "train_subjects": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "test_subjects": [
+      15,
+      16,
+      17
+    ],
+    "n_train_subjects": 12,
+    "n_test_subjects": 3,
+    "n_events": 493,
+    "n_train_events": 394,
+    "n_test_events": 99
+  }
+}

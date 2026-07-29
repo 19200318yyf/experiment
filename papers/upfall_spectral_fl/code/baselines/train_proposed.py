@@ -240,6 +240,10 @@ def run_proposed_experiment(
     primary_metric: str = "auto",
     eval_protocol_tag: str = "participating",
     held_out_eval: bool = False,
+    spectral_num_segments: int = SPECTRAL_NUM_SEGMENTS,
+    spectral_fft_length: int | None = None,
+    spectral_window: str = "rectangular",
+    spectral_keep_dc: bool = True,
 ) -> dict[str, Any]:
     if variant not in PROPOSED_VARIANTS:
         raise ValueError(f"未知 proposed 变体: {variant}")
@@ -296,7 +300,13 @@ def run_proposed_experiment(
     profiler = ComputeProfiler()
     round_history = []
 
-    model = build_fusion_model(variant, num_classes).to(device)
+    spectral_options = {
+        "num_segments": spectral_num_segments,
+        "spectral_fft_length": spectral_fft_length,
+        "spectral_window": spectral_window,
+        "spectral_keep_dc": spectral_keep_dc,
+    }
+    model = build_fusion_model(variant, num_classes, spectral_options=spectral_options).to(device)
     descriptor_mode = getattr(model, "descriptor_mode", None)
     residual_mode = getattr(model, "residual_mode", None)
     descriptor_tag = {
@@ -433,10 +443,17 @@ def run_proposed_experiment(
         "residual_mode": residual_mode,
         "spectral_enabled": descriptor_mode is not None,
         "spectral_align_steps": SPECTRAL_ALIGN_STEPS if descriptor_mode else None,
-        "spectral_num_segments": SPECTRAL_NUM_SEGMENTS if descriptor_mode else None,
-        "spectral_segment_length": SPECTRAL_SEGMENT_LENGTH if descriptor_mode else None,
-        "spectral_rfft_bins": SPECTRAL_RFFT_BINS if descriptor_mode else None,
-        "spectral_descriptor_dim": SPECTRAL_DESCRIPTOR_DIM if descriptor_mode else None,
+        "spectral_num_segments": getattr(model, "num_segments", None) if descriptor_mode else None,
+        "spectral_segment_length": (
+            SPECTRAL_ALIGN_STEPS // getattr(model, "num_segments", SPECTRAL_NUM_SEGMENTS)
+        ) if descriptor_mode else None,
+        "spectral_fft_length": getattr(model, "spectral_fft_length", None) if descriptor_mode else None,
+        "spectral_window": getattr(model, "spectral_window", None) if descriptor_mode else None,
+        "spectral_keep_dc": getattr(model, "spectral_keep_dc", None) if descriptor_mode else None,
+        "spectral_rfft_bins": (
+            getattr(model, "spectral_fft_length", SPECTRAL_SEGMENT_LENGTH) // 2 + 1
+        ) if descriptor_mode else None,
+        "spectral_descriptor_dim": getattr(model, "spectral_descriptor_dim", None) if descriptor_mode else None,
         **label_meta,
     }
     with open(run_dir / "run_config.json", "w", encoding="utf-8") as f:

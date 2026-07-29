@@ -85,6 +85,10 @@ def main():
     parser.add_argument("--sample-visual-missing-rate", type=float, default=0.0)
     parser.add_argument("--optimizer", choices=["adam", "sgd"], default="adam")
     parser.add_argument("--frontend-ckpt-dir", default=None)
+    parser.add_argument("--spectral-num-segments", type=int, default=4)
+    parser.add_argument("--spectral-fft-length", type=int, default=None)
+    parser.add_argument("--spectral-window", choices=["rectangular", "hann", "hamming"], default="rectangular")
+    parser.add_argument("--spectral-drop-dc", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
 
@@ -198,6 +202,10 @@ def main():
             primary_metric=args.primary_metric,
             eval_protocol_tag=eval_protocol_tag,
             held_out_eval=held_out_eval,
+            spectral_num_segments=args.spectral_num_segments,
+            spectral_fft_length=args.spectral_fft_length,
+            spectral_window=args.spectral_window,
+            spectral_keep_dc=not args.spectral_drop_dc,
         )
     elif args.method in ("tcn", "transformer", "tcnte", "tcnte_focal"):
         from baselines.tcnte.train_central import run_tcnte_train

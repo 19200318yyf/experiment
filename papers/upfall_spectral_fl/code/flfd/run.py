@@ -9,13 +9,15 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
 CODE_DIR = Path(__file__).resolve().parent
+CODE_ROOT = CODE_DIR.parent
 TOOLS_DIR = CODE_DIR.parent / "tools"
-for p in (str(CODE_DIR), str(TOOLS_DIR)):
+for p in (str(CODE_ROOT), str(CODE_DIR), str(TOOLS_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
+
+from revision.clinical_metrics import compute_classification_metrics
 
 from paths import (
     DATA_DIR,
@@ -70,34 +72,20 @@ def is_dev_protocol(protocol: str) -> bool:
 
 
 def compute_binary_metrics(y_true: list[int], y_pred: list[int], y_prob) -> dict:
-    from sklearn.metrics import confusion_matrix, roc_auc_score
-
-    labels = [0, 1]
-    cm = confusion_matrix(y_true, y_pred, labels=labels)
-    tn, fp, fn, tp = cm.ravel().tolist()
-    total = max(len(y_true), 1)
-    acc = 100.0 * sum(int(t == p) for t, p in zip(y_true, y_pred)) / total
-    fall_recall = 100.0 * tp / max(tp + fn, 1)
-    specificity = 100.0 * tn / max(tn + fp, 1)
-    try:
-        auc = float(roc_auc_score(y_true, y_prob[:, 1]))
-    except ValueError:
-        auc = 0.0
+    metrics = compute_classification_metrics(
+        y_true,
+        y_pred,
+        np.asarray(y_prob),
+        num_classes=2,
+        positive_label=POSITIVE_LABEL_V2,
+    )
     return {
         "task": "binary",
         "label_schema": LABEL_SCHEMA_V2,
         "positive_class": "fall",
         "positive_label": POSITIVE_LABEL_V2,
         "label_key": "binary_label",
-        "accuracy": acc,
-        "macro_precision": acc,
-        "macro_recall": acc,
-        "macro_f1": acc,
-        "confusion_matrix": cm.tolist(),
-        "n": len(y_true),
-        "fall_recall": fall_recall,
-        "specificity": specificity,
-        "auc": auc,
+        **metrics,
     }
 
 
@@ -148,11 +136,13 @@ def save_run(run_dir: Path, config: dict, result: dict):
 
 
 def compute_metrics(y_true, y_pred, average="macro"):
+    del average
+    metrics = compute_classification_metrics(y_true, y_pred, num_classes=NUM_CLASSES_MULTICLASS)
     return {
-        "accuracy": accuracy_score(y_true, y_pred) * 100.0,
-        "precision": precision_score(y_true, y_pred, average=average, zero_division=0) * 100.0,
-        "recall": recall_score(y_true, y_pred, average=average, zero_division=0) * 100.0,
-        "f1": f1_score(y_true, y_pred, average=average, zero_division=0) * 100.0,
+        **metrics,
+        "precision": metrics["macro_precision"],
+        "recall": metrics["macro_recall"],
+        "f1": metrics["macro_f1"],
     }
 
 

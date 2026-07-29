@@ -85,3 +85,9 @@ def heldout_protocol_dir(eval_protocol: str, fold: int) -> str:
     if eval_protocol == "heldout_b1":
         return f"protocol_heldout_b1_fold{fold}_v2_fallpos"
     raise ValueError(f"未知 held-out 协议: {eval_protocol}")
+
+
+def strict_heldout_protocol_dir(fold: int) -> str:
+    if fold not in range(5):
+        raise ValueError("strict held-out fold must be in 0..4")
+    return f"protocol_subject_heldout_strict_fold{fold}_v1_fallpos"

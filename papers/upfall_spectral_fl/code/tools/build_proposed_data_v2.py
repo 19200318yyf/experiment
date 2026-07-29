@@ -15,6 +15,7 @@ from paths import (
     PROTOCOL_DEV_V2,
     PROTOCOL_FINAL_V2,
     heldout_protocol_dir,
+    strict_heldout_protocol_dir,
 )
 from sensor_io import binary_label_v2, extract_belt_imu, load_sensor_dataframe, norm_key
 
@@ -68,7 +69,11 @@ def save_splits(splits: dict[str, list], out_dir: Path, allowed_splits: set[str]
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--protocol", choices=["dev_v2", "final_v2", "heldout", "all"], default="all")
+    parser.add_argument(
+        "--protocol",
+        choices=["dev_v2", "final_v2", "heldout", "strict_heldout", "all"],
+        default="all",
+    )
     parser.add_argument("--feature-path", default=str(DATA_DIR / "features" / "camera_mobilenet_v2" / "camera_features.pkl"))
     parser.add_argument("--output-dir", default=str(DATA_DIR))
     parser.add_argument("--fold", type=int, default=None)
@@ -95,6 +100,14 @@ def main():
                 else:
                     allowed = {"train", "adapt", "val", "test"}
                 tasks.append((proto_dir, manifest, allowed))
+    if args.protocol in ("strict_heldout", "all"):
+        folds = [args.fold] if args.fold is not None else list(range(5))
+        for fold in folds:
+            tasks.append((
+                strict_heldout_protocol_dir(fold),
+                f"events_subject_heldout_strict_fold{fold}_v1.jsonl",
+                {"train", "test"},
+            ))
 
     for proto_dir, manifest_name, allowed in tasks:
         manifest_path = MANIFEST_DIR / manifest_name

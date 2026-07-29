@@ -1,0 +1,26 @@
+# method	task	seed	fold	run_profile
+fedper	multiclass	42	0	heldout_b1_head_only_v1
+fedper	multiclass	43	0	heldout_b1_head_only_v1
+fedper	multiclass	44	0	heldout_b1_head_only_v1
+fedper	multiclass	45	0	heldout_b1_head_only_v1
+fedper	multiclass	46	0	heldout_b1_head_only_v1
+fedper	multiclass	42	1	heldout_b1_head_only_v1
+fedper	multiclass	43	1	heldout_b1_head_only_v1
+fedper	multiclass	44	1	heldout_b1_head_only_v1
+fedper	multiclass	45	1	heldout_b1_head_only_v1
+fedper	multiclass	46	1	heldout_b1_head_only_v1
+fedper	multiclass	42	2	heldout_b1_head_only_v1
+fedper	multiclass	43	2	heldout_b1_head_only_v1
+fedper	multiclass	44	2	heldout_b1_head_only_v1
+fedper	multiclass	45	2	heldout_b1_head_only_v1
+fedper	multiclass	46	2	heldout_b1_head_only_v1
+fedper	multiclass	42	3	heldout_b1_head_only_v1
+fedper	multiclass	43	3	heldout_b1_head_only_v1
+fedper	multiclass	44	3	heldout_b1_head_only_v1
+fedper	multiclass	45	3	heldout_b1_head_only_v1
+fedper	multiclass	46	3	heldout_b1_head_only_v1
+fedper	multiclass	42	4	heldout_b1_head_only_v1
+fedper	multiclass	43	4	heldout_b1_head_only_v1
+fedper	multiclass	44	4	heldout_b1_head_only_v1
+fedper	multiclass	45	4	heldout_b1_head_only_v1
+fedper	multiclass	46	4	heldout_b1_head_only_v1
