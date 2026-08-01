@@ -16,7 +16,7 @@ for path in (CODE, CODE / "tools", CODE / "baselines", CODE / "proposed"):
 from revision.robustness_runner import run_robustness_suite
 
 
-def find_run(runs: Path, task: str, seed: int) -> Path:
+def find_run(runs: Path, task: str, seed: int, run_profile: str) -> Path:
     candidates = []
     for config_path in runs.glob("*/run_config.json"):
         try:
@@ -28,7 +28,7 @@ def find_run(runs: Path, task: str, seed: int) -> Path:
             and config.get("variant") == "A4L"
             and config.get("task") == task
             and int(config.get("seed", -1)) == seed
-            and config.get("run_profile") == "phase10_participating_v1"
+            and config.get("run_profile") == run_profile
             and (config_path.parent / "result.json").exists()
             and ((config_path.parent / "model.pt").exists() or (config_path.parent / "best_model.pt").exists())
         ):
@@ -42,6 +42,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=Path, default=PHASE / "runs")
     parser.add_argument("--output-dir", type=Path, default=PHASE / "generated" / "robustness")
+    parser.add_argument("--run-profile", default="phase10_participating_v1")
     args = parser.parse_args()
     protocol = WORKSPACE / "data" / "protocol_dev_v2_fallpos"
     for task in ("binary", "multiclass"):
@@ -56,11 +57,10 @@ def main() -> None:
                         continue
                 except (OSError, ValueError):
                     pass
-            source = find_run(args.runs, task, seed)
+            source = find_run(args.runs, task, seed, args.run_profile)
             print(f"robustness: task={task} seed={seed} source={source.name}")
             run_robustness_suite(source, protocol, "val", output)
 
 
 if __name__ == "__main__":
     main()
-

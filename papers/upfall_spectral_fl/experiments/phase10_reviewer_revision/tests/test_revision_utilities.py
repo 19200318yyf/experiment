@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import json
+import os
 import pickle
 import sys
 import tempfile
@@ -33,7 +34,11 @@ from revision.subject_protocol import build_strict_fold, load_jsonl, unique_even
 from revision.unified_runner import RunnerConfig, run_unified_experiment
 from fusion_models import build_fusion_model, segment_frequency_coherence
 from aggregate_results import collect, summarize
+from aggregate_adam_aligned_results import is_aligned, is_reused_legacy
 from audit_thesis import extract_bib_keys
+from check_completed import is_complete
+from generate_adam_aligned_jobs import build_flfd_metrics, build_participating, build_sensitivity, build_strict
+from plot_phase10_results import resolve_cjk_font_path
 
 
 class ThesisAuditTests(unittest.TestCase):
@@ -230,6 +235,99 @@ class ResultAggregationTests(unittest.TestCase):
             groups = summarize(records)
             self.assertEqual(groups[0]["runs"], 1)
             self.assertEqual(groups[0]["accuracy_std"], 0.0)
+
+    def test_adam_merge_keeps_only_aligned_and_required_legacy_records(self) -> None:
+        aligned = {
+            "experiment": "participating",
+            "method": "fedavg",
+            "optimizer": "adam",
+            "run_profile": "phase10_adam_aligned_participating_v1",
+        }
+        legacy_fedavg = {
+            "experiment": "participating",
+            "method": "fedavg",
+            "optimizer": "sgd",
+            "run_profile": "phase10_participating_v1",
+        }
+        legacy_scaffold = {
+            "experiment": "participating",
+            "method": "scaffold",
+            "optimizer": "sgd",
+            "run_profile": "phase10_participating_v1",
+        }
+        personalization = {
+            "experiment": "personalization",
+            "method": "fedper",
+            "optimizer": None,
+            "run_profile": None,
+        }
+        self.assertTrue(is_aligned(aligned))
+        self.assertFalse(is_reused_legacy(legacy_fedavg))
+        self.assertTrue(is_reused_legacy(legacy_scaffold))
+        self.assertTrue(is_reused_legacy(personalization))
+
+
+class AdamAlignedWorkflowTests(unittest.TestCase):
+    def test_job_matrix_has_expected_size_and_protocol(self) -> None:
+        queues = (build_participating(), build_strict(), build_sensitivity())
+        self.assertEqual([len(rows) for rows in queues], [60, 200, 40])
+        rows = [row.split("\t") for queue in queues for row in queue]
+        self.assertEqual(len(rows), len({tuple(row) for row in rows}))
+        self.assertTrue(all(len(row) == 13 for row in rows))
+        self.assertTrue(all(row[11:] == ["adam", "0.001"] for row in rows))
+        self.assertNotIn("scaffold", {row[0] for row in rows})
+        self.assertEqual(len(build_flfd_metrics()), 10)
+
+    def test_completion_check_rejects_optimizer_or_learning_rate_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary) / "run"
+            run_dir.mkdir()
+            config = {
+                "method": "fedavg",
+                "variant": "A4L",
+                "task": "multiclass",
+                "seed": 42,
+                "protocol_dir": "/tmp/protocol_dev_v2_fallpos",
+                "eval_split": "val",
+                "run_profile": "phase10_adam_aligned_participating_v1",
+                "spectral_num_segments": 4,
+                "spectral_fft_length": None,
+                "spectral_window": "rectangular",
+                "spectral_keep_dc": True,
+                "optimizer": "adam",
+                "learning_rate": 0.001,
+                "rounds": 50,
+                "batch_size": 4,
+                "local_epochs": 3,
+                "clients_per_round": 12,
+                "fedprox_mu": 0.01,
+            }
+            expected = dict(config)
+            expected["protocol_dir"] = "protocol_dev_v2_fallpos"
+            (run_dir / "run_config.json").write_text(json.dumps(config), encoding="utf-8")
+            (run_dir / "result.json").write_text(
+                json.dumps({"val_metrics": {"n": 10, "accuracy": 90.0}}), encoding="utf-8"
+            )
+            self.assertTrue(is_complete(run_dir, expected))
+            expected["optimizer"] = "sgd"
+            self.assertFalse(is_complete(run_dir, expected))
+            expected["optimizer"] = "adam"
+            expected["learning_rate"] = 0.01
+            self.assertFalse(is_complete(run_dir, expected))
+
+    def test_explicit_cjk_font_path_is_honored(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            font = Path(temporary) / "font.ttf"
+            font.write_bytes(b"placeholder")
+            previous = os.environ.get("CJK_FONT_PATH")
+            try:
+                os.environ["CJK_FONT_PATH"] = str(font)
+                self.assertEqual(resolve_cjk_font_path(), font)
+            finally:
+                if previous is None:
+                    os.environ.pop("CJK_FONT_PATH", None)
+                else:
+                    os.environ["CJK_FONT_PATH"] = previous
 
 
 class UnifiedRunnerTests(unittest.TestCase):

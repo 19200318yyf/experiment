@@ -19,6 +19,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from activity_labels import ACTIVITY_NAMES_ZH
+from plot_phase10_results import resolve_cjk_font_path
 
 
 def load_predictions(paths: list[Path]) -> tuple[np.ndarray, np.ndarray]:
@@ -60,25 +61,14 @@ def blue_color(value: float) -> tuple[int, int, int]:
     return COLOR_STOPS[-1][1]
 
 
-def font_path() -> Path:
-    candidates = (
-        Path("C:/Windows/Fonts/msyh.ttc"),
-        Path("C:/Windows/Fonts/simhei.ttf"),
-        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
-        Path("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
-    )
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate
-    raise FileNotFoundError("no Chinese font found; install Microsoft YaHei, SimHei, Noto CJK, or WenQuanYi")
-
-
 def _rotated_text(image: Image.Image, position: tuple[int, int], text: str, font: ImageFont.FreeTypeFont) -> None:
     box = font.getbbox(text)
     width = box[2] - box[0] + 30
     height = box[3] - box[1] + 30
     layer = Image.new("RGBA", (width, height), (255, 255, 255, 0))
-    ImageDraw.Draw(layer).text((width // 2, height // 2), text, font=font, fill=(23, 36, 59, 255), anchor="mm")
+    ImageDraw.Draw(layer).text(
+        (width // 2, height // 2), text, font=font, fill=(23, 36, 59, 255), anchor="mm"
+    )
     layer = layer.rotate(38, expand=True, resample=Image.Resampling.BICUBIC)
     image.paste(layer, (position[0] - layer.width // 2, position[1] - layer.height // 2), layer)
 
@@ -90,7 +80,7 @@ def _render_svg(matrix: np.ndarray, output: Path) -> None:
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="white"/>',
-        '<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17243b}</style>',
+        '<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;fill:#17243b}</style>',
     ]
     for row in range(11):
         for column in range(11):
@@ -98,16 +88,28 @@ def _render_svg(matrix: np.ndarray, output: Path) -> None:
             y = top + row * cell
             color = "#%02x%02x%02x" % blue_color(matrix[row, column])
             text_color = "white" if matrix[row, column] >= 52.0 else "#17243b"
-            elements.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{color}" stroke="white" stroke-width="2"/>')
-            elements.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 6}" font-size="17" text-anchor="middle" fill="{text_color}" style="fill:{text_color}">{matrix[row, column]:.1f}</text>')
+            elements.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" '
+                f'fill="{color}" stroke="white" stroke-width="2"/>'
+            )
+            elements.append(
+                f'<text x="{x + cell / 2}" y="{y + cell / 2 + 6}" font-size="17" '
+                f'text-anchor="middle" style="fill:{text_color}">{matrix[row, column]:.1f}</text>'
+            )
     for index, label in enumerate(ACTIVITY_NAMES_ZH):
         y = top + index * cell + cell / 2 + 6
         x = left + index * cell + cell / 2
         elements.append(f'<text x="{left - 18}" y="{y}" font-size="19" text-anchor="end">{html.escape(label)}</text>')
-        elements.append(f'<text x="{x}" y="{top + grid + 32}" font-size="18" text-anchor="end" transform="rotate(-38 {x} {top + grid + 32})">{html.escape(label)}</text>')
+        elements.append(
+            f'<text x="{x}" y="{top + grid + 32}" font-size="18" text-anchor="end" '
+            f'transform="rotate(-38 {x} {top + grid + 32})">{html.escape(label)}</text>'
+        )
     elements.append(f'<text x="{left + grid / 2}" y="{height - 25}" font-size="28" text-anchor="middle">预测类别</text>')
-    elements.append(f'<text x="42" y="{top + grid / 2}" font-size="28" text-anchor="middle" transform="rotate(-90 42 {top + grid / 2})">真实类别</text>')
-    elements.append('</svg>')
+    elements.append(
+        f'<text x="42" y="{top + grid / 2}" font-size="28" text-anchor="middle" '
+        f'transform="rotate(-90 42 {top + grid / 2})">真实类别</text>'
+    )
+    elements.append("</svg>")
     output.write_text("\n".join(elements) + "\n", encoding="utf-8")
 
 
@@ -119,7 +121,7 @@ def render(matrix: np.ndarray, output_prefix: Path) -> None:
     grid = 11 * cell
     image = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(image)
-    path = font_path()
+    path = resolve_cjk_font_path()
     number_font = ImageFont.truetype(str(path), 78)
     label_font = ImageFont.truetype(str(path), 82)
     axis_font = ImageFont.truetype(str(path), 116)
@@ -133,7 +135,13 @@ def render(matrix: np.ndarray, output_prefix: Path) -> None:
             value = float(matrix[row, column])
             draw.rectangle((x0, y0, x1, y1), fill=blue_color(value), outline="white", width=7)
             text_color = "white" if value >= 52.0 else "#17243b"
-            draw.text(((x0 + x1) // 2, (y0 + y1) // 2), f"{value:.1f}", font=number_font, fill=text_color, anchor="mm")
+            draw.text(
+                ((x0 + x1) // 2, (y0 + y1) // 2),
+                f"{value:.1f}",
+                font=number_font,
+                fill=text_color,
+                anchor="mm",
+            )
 
     for index, label in enumerate(ACTIVITY_NAMES_ZH):
         center = top + index * cell + cell // 2
@@ -143,7 +151,9 @@ def render(matrix: np.ndarray, output_prefix: Path) -> None:
 
     draw.text((left + grid // 2, height - 130), "预测类别", font=axis_font, fill="#17243b", anchor="mm")
     vertical_layer = Image.new("RGBA", (400, 1300), (255, 255, 255, 0))
-    ImageDraw.Draw(vertical_layer).text((200, 650), "真实类别", font=axis_font, fill="#17243b", anchor="mm")
+    ImageDraw.Draw(vertical_layer).text(
+        (200, 650), "真实类别", font=axis_font, fill="#17243b", anchor="mm"
+    )
     vertical_layer = vertical_layer.rotate(90, expand=True)
     image.paste(vertical_layer, (45, top + grid // 2 - vertical_layer.height // 2), vertical_layer)
 
@@ -163,7 +173,11 @@ def render(matrix: np.ndarray, output_prefix: Path) -> None:
     image.save(output_prefix.with_suffix(".pdf"), "PDF", resolution=600.0)
     _render_svg(matrix, output_prefix.with_suffix(".svg"))
     output_prefix.with_suffix(".json").write_text(
-        json.dumps({"labels": list(ACTIVITY_NAMES_ZH), "row_normalized_percent": matrix.tolist()}, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(
+            {"labels": list(ACTIVITY_NAMES_ZH), "row_normalized_percent": matrix.tolist()},
+            indent=2,
+            ensure_ascii=False,
+        ) + "\n",
         encoding="utf-8",
     )
 

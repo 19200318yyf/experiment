@@ -34,6 +34,15 @@ def matches(config: dict, method: str, task: str, seed: int) -> bool:
     return method_ok and config.get("task") == task and int(config.get("seed", -1)) == seed
 
 
+def has_required_metrics(result: dict, method: str, task: str) -> bool:
+    if metric_count(result) <= 0:
+        return False
+    if method == "flfd_ts_c1" and task == "multiclass":
+        metrics = result.get("classification")
+        return isinstance(metrics, dict) and isinstance(metrics.get("macro_f1", metrics.get("f1")), (int, float))
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=Path, required=True)
@@ -48,7 +57,7 @@ def main() -> None:
             result = json.loads(result_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if matches(config, args.method, args.task, args.seed) and metric_count(result) > 0:
+        if matches(config, args.method, args.task, args.seed) and has_required_metrics(result, args.method, args.task):
             print(config_path.parent)
             return
     raise SystemExit(1)

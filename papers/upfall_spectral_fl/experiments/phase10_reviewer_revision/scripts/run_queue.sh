@@ -36,6 +36,8 @@ while IFS=$'\t' read -r METHOD VARIANT TASK SEED PROTOCOL EVAL_SPLIT PROFILE SEG
     --protocol-dir "$PROTOCOL" --eval-split "$EVAL_SPLIT" --run-profile "$PROFILE"
     --spectral-num-segments "$SEGMENTS" --spectral-fft-length "$FFT_LENGTH"
     --spectral-window "$WINDOW" --spectral-keep-dc "$KEEP_DC"
+    --optimizer sgd --learning-rate 0.01 --rounds 50 --batch-size 4
+    --local-epochs 3 --clients-per-round 12 --fedprox-mu 0.01
   )
   if "$PYTHON" "$SCRIPT_DIR/check_completed.py" "${CHECK_ARGS[@]}" >/dev/null 2>&1; then
     echo "[$(date '+%F %T')] [$INDEX/$TOTAL] complete; skipped"
@@ -55,4 +57,3 @@ while IFS=$'\t' read -r METHOD VARIANT TASK SEED PROTOCOL EVAL_SPLIT PROFILE SEG
 done < "$QUEUE"
 
 echo "[$(date '+%F %T')] queue complete: $QUEUE"
-

@@ -48,6 +48,8 @@ id_ed25519
 **/pids/
 papers/upfall_spectral_fl/experiments/phase9_method_refinement/generated/
 papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/generated/
+papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/generated_adam_aligned/
+papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/runs_adam_aligned/
 **/wandb/
 **/tensorboard/
 **/hf_cache/

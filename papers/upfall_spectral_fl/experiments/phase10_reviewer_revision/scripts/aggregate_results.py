@@ -55,15 +55,21 @@ def metric_payload(config: dict, result: dict) -> dict | None:
 def classify(config: dict) -> tuple[str, str, str, str, int | None] | None:
     profile = str(config.get("run_profile", ""))
     task = str(config.get("task", ""))
-    if profile == "phase10_participating_v1":
+    if profile in ("phase10_participating_v1", "phase10_adam_aligned_participating_v1"):
         method = str(config["method"])
         variant = str(config.get("variant", ""))
         return "participating", method, variant, task, None
-    if profile.startswith("phase10_subject_heldout_strict_v1_f"):
+    if profile.startswith((
+        "phase10_subject_heldout_strict_v1_f",
+        "phase10_adam_aligned_subject_heldout_strict_v1_f",
+    )):
         fold = int(re.search(r"_f(\d+)$", profile).group(1))
         return "strict_heldout", str(config["method"]), str(config.get("variant", "")), task, fold
     if profile.startswith("phase10_sensitivity_"):
         setting = profile.removeprefix("phase10_sensitivity_")
+        return "spectral_sensitivity", "fedavg", setting, task, None
+    if profile.startswith("phase10_adam_aligned_sensitivity_") and profile.endswith("_v1"):
+        setting = profile.removeprefix("phase10_adam_aligned_sensitivity_").removesuffix("_v1")
         return "spectral_sensitivity", "fedavg", setting, task, None
     if config.get("eval_protocol") == "heldout_b1" and config.get("method") == "fedper":
         return "personalization", "fedper", "head_only", task, int(config["fold"])
@@ -108,6 +114,9 @@ def collect(runs: Path) -> list[dict]:
             "fold": fold,
             "seed": seed,
             "n": n,
+            "optimizer": config.get("optimizer"),
+            "learning_rate": config.get("learning_rate"),
+            "run_profile": config.get("run_profile"),
             "run_dir": str(config_path.parent),
         }
         record.update({key: normalized_metric(metrics, key) for key in METRICS})

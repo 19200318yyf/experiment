@@ -10,6 +10,10 @@ MATCH_FIELDS = (
     "method", "variant", "task", "seed", "protocol_dir", "eval_split", "run_profile",
     "spectral_num_segments", "spectral_fft_length", "spectral_window", "spectral_keep_dc",
 )
+OPTIONAL_MATCH_FIELDS = (
+    "optimizer", "learning_rate", "rounds", "batch_size", "local_epochs",
+    "clients_per_round", "fedprox_mu",
+)
 
 
 def normalize(config: dict) -> dict:
@@ -30,6 +34,11 @@ def is_complete(run_dir: Path, expected: dict) -> bool:
         return False
     if any(config.get(field) != expected.get(field) for field in MATCH_FIELDS):
         return False
+    if any(
+        expected.get(field) is not None and config.get(field) != expected[field]
+        for field in OPTIONAL_MATCH_FIELDS
+    ):
+        return False
     metrics = result.get(f"{expected['eval_split']}_metrics")
     return isinstance(metrics, dict) and int(metrics.get("n", 0)) > 0
 
@@ -39,6 +48,13 @@ def main() -> None:
     parser.add_argument("--runs", type=Path, required=True)
     for field in MATCH_FIELDS:
         parser.add_argument(f"--{field.replace('_', '-')}", required=True)
+    parser.add_argument("--optimizer", choices=("adam", "sgd"))
+    parser.add_argument("--learning-rate", type=float)
+    parser.add_argument("--rounds", type=int)
+    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--local-epochs", type=int)
+    parser.add_argument("--clients-per-round", type=int)
+    parser.add_argument("--fedprox-mu", type=float)
     args = parser.parse_args()
     expected = vars(args)
     expected["seed"] = int(expected["seed"])
@@ -56,4 +72,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
