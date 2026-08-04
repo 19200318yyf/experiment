@@ -77,3 +77,15 @@ export CJK_FONT_PATH=/absolute/path/to/NotoSansCJKsc-Regular.otf
 ```
 
 最终输出同时包含 600 dpi PNG、PDF 和 SVG。图内使用真实活动名称和中文坐标，不使用 A1L、A4L 等内部编号。
+
+## 严格未见受试者补充评估
+
+训练任务完成后，可独立运行不重新训练的补充评估。该阶段在 50 个严格未见受试者检查点上评估模态缺失、噪声和时间错位，并从 30 个二分类预测文件生成 Fall-F1、阈值敏感性和逐受试者汇总。完整设计见 [SUPPLEMENTAL_EVALUATION_PLAN.md](SUPPLEMENTAL_EVALUATION_PLAN.md)。
+
+```bash
+cd /home/shaokun/FL-FD
+bash papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/scripts/launch_supplemental_background.sh
+bash papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/scripts/status_supplemental.sh
+```
+
+该入口只读取 `runs_adam_aligned/` 中已有的检查点和预测文件，输出到 `generated_adam_aligned/supplemental/`，不会覆盖训练结果。

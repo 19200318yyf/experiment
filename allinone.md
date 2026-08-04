@@ -1,3 +1,104 @@
+# 论文检索记录：联邦多模态跌倒检测实验组织
+
+检索式：`federated multimodal fall detection human activity recognition experimental evaluation ablation`
+
+时间范围：2020--2026；每个来源最多返回 3 条。
+
+## Semantic Scholar（3 条）
+
+| # | Title | Date | Venue | Citations |
+|---|---|---|---|---:|
+| [1](https://www.semanticscholar.org/paper/cdf4cf94f2d2dda25c742beb8a1d5cc20118d265) | Federated Learning for Hierarchical Fall Detection and Human Activity Recognition | 2024 | World Forum on Internet of Things | 4 |
+| [2](https://www.semanticscholar.org/paper/aff2558c3d62c3c50077f547f88183b09dd281ac) | Recent Advances in Human Activity Recognition for Healthcare (2019--2025) | 2026 | 2026 6th International Symposium on Intelligent Robotics and Systems | 0 |
+| [3](https://www.semanticscholar.org/paper/ac3ca6aed036423321c772c67b59c5a3cf987b4f) | Enhanced Human Activity Recognition Using Mixture of Swin Transformers With Recurrence Plots of Triaxial Sensor Data | 2025 | IEEE Access | 2 |
+
+## OpenAlex（0 条）
+
+未返回结果。错误：`504 Server Error: Gateway Timeout for url: https://api.openalex.org/works?search.semantic=federated+multimodal+fall+detection+human+activity+recognition+experimental+evaluation+ablation&filter=publication_year%3A2020-2026&sort=relevance_score%3Adesc&page=1&per-page=3`
+
+## arXiv（未检索）
+
+本轮按论文正式出版与表格组织核查的需要，未将 arXiv 纳入脚本检索源。
+
+## OpenReview（未检索）
+
+本轮主题以跌倒检测和联邦感知期刊、会议论文为主，未将 OpenReview 纳入脚本检索源。
+
+## Crossref（3 条）
+
+| # | Title | Date | Venue | Citations |
+|---|---|---|---|---:|
+| [1](https://doi.org/10.1109/wf-iot62078.2024.10811273) | Federated Learning for Hierarchical Fall Detection and Human Activity Recognition | 2024 | 2024 IEEE 10th World Forum on Internet of Things (WF-IoT) | 4 |
+| [2](https://doi.org/10.31234/osf.io/h6evz) | A systematic survey on the application of federated learning in mental state detection and human activity recognition | 未提供 | 未提供 | 0 |
+| [3](https://doi.org/10.21203/rs.3.rs-9419666/v1) | Explainable Fall Detection for Elderly Care via Temporally Stable SHAP in Skeleton-Based Human Activity Recognition | 未提供 | 未提供 | 0 |
+
+## DBLP（0 条）
+
+未返回结果。错误：`503 Server Error: Service Unavailable for url: https://dblp.org/search/publ/api?q=federated+multimodal+fall+detection+human+activity+recognition+experimental+evaluation+ablation&format=json&h=3&f=0`
+
+## Model Knowledge（0 条）
+
+未使用未经数据库或正式出版页面复核的模型记忆条目，以避免把不确定题名加入论文检索记录。
+
+## Summary of all searched results
+
+### 1. Overview
+
+脚本检索共返回 6 条记录，去除跨来源重复后为 5 个不同题名。结果覆盖分层联邦跌倒检测、医疗人体活动识别综述、传感器时序表征和可解释跌倒识别，但精确命中多模态联邦跌倒检测的结果较少，因此又结合本地正式论文和出版商页面核查实验表组织方式。
+
+### 2. Trends
+
+结果主要集中在 2024--2026 年，主题由基础联邦人体活动识别逐步延伸至分层跌倒识别、医疗场景综述和更复杂的传感器时序模型。检索结果规模较小，不能据此判断整个领域的年度增长速度或作者群分布。
+
+### 3. Key themes
+
+1. 联邦跌倒检测与细粒度活动识别：以 Afandy 等的分层识别工作为代表（Semantic Scholar 1；Crossref 1）。
+2. 医疗人体活动识别综述：关注联邦学习在健康感知中的应用边界（Semantic Scholar 2；Crossref 2）。
+3. 传感器时序表征：使用 recurrence plot 和 Swin Transformer 强化三轴传感器活动识别（Semantic Scholar 3）。
+4. 类别级解释：通过稳定 SHAP 分析骨架活动识别中的跌倒判断（Crossref 3）。
+
+### 4. Keywords frequency
+
+| Keyword | Count |
+|---|---:|
+| Human activity recognition | 5 |
+| Federated learning | 3 |
+| Fall detection | 3 |
+| Healthcare / elderly care | 3 |
+| Sensor representation / explainability | 2 |
+
+### 5. Most cited by accepted paper
+
+| Rank | Title | Year | Citations |
+|---:|---|---:|---:|
+| 1 | Federated Learning for Hierarchical Fall Detection and Human Activity Recognition | 2024 | 4 |
+| 2 | Enhanced Human Activity Recognition Using Mixture of Swin Transformers With Recurrence Plots of Triaxial Sensor Data | 2025 | 2 |
+| 3 | Recent Advances in Human Activity Recognition for Healthcare (2019--2025) | 2026 | 0 |
+
+预印本和研究平台条目未计入 accepted paper 排名。
+
+### 6. Most cited by first author
+
+| Rank | Author | Papers in set | Total citations |
+|---:|---|---:|---:|
+| 1 | Peter Febrianto Afandy | 1 | 4 |
+| 2 | Mohammed Ayub | 1 | 2 |
+| 3 | Hongnian Yu | 1 | 0 |
+| 4 | Albin Grataloup | 1 | 0 |
+| 5 | Mohammad Saleh | 1 | 0 |
+
+跨来源重复记录按一个论文计数。
+
+### 7. Recommendations for reading
+
+1. Afandy et al. (2024)：直接对应联邦跌倒检测与细粒度活动识别，可用于检查任务分层和结果表口径。
+2. Ayub and El-Alfy (2025)：适合补充传感器频域/二维表示与现代时序模型的对照背景。
+3. Yu et al. (2026)：可用于检查近期医疗 HAR 研究覆盖范围，但引用前需通过正式出版页面进一步核对卷期页码。
+
+针对本文表格重排，另外重点核查了 FL-FD、TinyCFL 和 IEEE TPAMI 2024 跨模态联邦人体活动识别论文：三者都将主结果、联邦基线、消融、鲁棒性或资源开销分表呈现，而不是把训练组织方式、模型结构和不同实现协议放进同一排行榜。
+
+---
+
 # 2025--2026 年联邦多模态跌倒检测相关论文检索记录
 
 检索日期：2026-07-29  
@@ -94,3 +195,13 @@
 - 2026 年新论文优先选正式 DOI 和出版社版本；arXiv 只用于查引用链，不作为用户要求的“顶刊最新对比”证据。
 - 本轮检索没有发现可以无条件替代 TinyCFL 和 FL-FD 的 2026 同协议顶刊基线；更稳妥的补强仍是 FedProx/SCAFFOLD、Local-only、Centralized、个性化联邦以及严格未见受试者测试。
 
+## 2026-08-04 跌倒检测评价指标文献核对
+
+检索主题：跌倒检测系统的真实场景评价指标，包括敏感度、报警精确率、F1、单位时间误报和检测延迟。
+
+| 文献 | 年份 | 期刊 | 与本文指标设计的关系 |
+|---|---:|---|---|
+| Broadley et al., *Methods for the Real-World Evaluation of Fall Detection Technology: A Scoping Review* | 2018 | Sensors | 建议以敏感度、精确率和 F-measure 作为跌倒检测的核心评价组合，并讨论单位时间误报率。 |
+| Palmerini et al., *Accelerometer-Based Fall Detection Using Machine Learning: Training and Testing on Real-World Falls* | 2020 | Sensors | 同时报告敏感度、特异度、单位小时误报率、PPV 和 F-measure，强调 AUC 不能替代固定阈值下的实际报警指标。 |
+
+结论：当前论文可直接报告样本级敏感度、特异度、PPV、NPV、平衡准确率、MCC、AUROC、AUPRC 以及每 100 个样本的误报和漏检负担。单位时间误报率和检测延迟属于连续事件流指标，需要监护时长、跌倒起始时刻和报警时刻，不能由现有固定窗口汇总直接换算。

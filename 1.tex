@@ -1,71 +1,3 @@
-\documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
-\usepackage[T1]{fontenc}
-%\usepackage{ulem}
-\ifCLASSINFOpdf
-\else
-\fi
-\usepackage{helvet,amsmath,array,textcomp,stfloats,verbatim,xcolor, cases,amsfonts,amssymb,color,url,bm,multirow,booktabs,epstopdf,epsfig,algorithm,algorithmic,indentfirst,picinpar,graphicx,cite,subfigure,caption,float,fancyhdr,hyperref,soul,makecell} 
-\usepackage{CJKutf8}
-\usepackage{graphicx}
-\usepackage[subfigure]{tocloft}
-\usepackage[font=small]{caption} 
-\usepackage{url}
-\usepackage{enumerate}
-\usepackage{threeparttable}
-\usepackage[section]{placeins}%确保图不会跑到参考文献后
-
-\usepackage[author={Nian Xia},color=red,icon=Comment,open=true]{pdfcomment}
-\urlstyle{rm}  
-\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
-\definecolor{mygray}{gray}{.9}
-\definecolor{mypink}{rgb}{.99,.91,.95}
-\definecolor{mycyan}{cmyk}{.3,0,0,0}
-\newtheorem{theorem}{Theorem}
-\newtheorem{definition}{Definition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{proof}{Proof}
-\newtheorem{remark}{Remark}
-\newcounter{MYtempeqncnt}
-\hypersetup{colorlinks=true,allcolors=black,pdfstartview=Fit,breaklinks=true}
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
-
-\usepackage{array}
-
-\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\renewcommand{\algorithmicrequire}{\textbf{Input:}} %改require成input
-\renewcommand{\algorithmicensure}{\textbf{Output:}} %改ensure成output
-
-\begin{document}
-\begin{CJK*}{UTF8}{gbsn}
-\title{Motion-Aligned Cross-Spectral Fusion for Federated Multimodal Fall Detection}
-
-\author{IEEE Publication Technology,~\IEEEmembership{Staff,~IEEE,}
-        % <-this % stops a space
-\thanks{This paper was produced by the IEEE Publication Technology Group. They are in Piscataway, NJ.}% <-this % stops a space
-\thanks{Manuscript received April 19, 2021; revised August 16, 2021.}}
-
-% The paper headers
-\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2021}%
-{Shell \MakeLowercase{\textit{et al.}}: A Sample Article Using IEEEtran.cls for IEEE Journals}
-
-%\IEEEpubid{0000--0000/00\$00.00~\copyright~2021 IEEE}
-% Remember, if you use this you must call \IEEEpubidadjcol in the second
-% column for its text to clear the IEEEpubid mark.
-
-\maketitle
-
-\begin{abstract}
-This document describes the most common article elements and how to use the IEEEtran class with \LaTeX \ to produce files that are suitable for submission to the IEEE.  IEEEtran can produce conference, journal, and technical note (correspondence) papers with a suitable choice of class options.
-\end{abstract}
-
-\begin{IEEEkeywords}
-Article submission, IEEE, IEEEtran, journal, \LaTeX, paper, template, typesetting.
-\end{IEEEkeywords}
-
 \section{引言}
 
 \subsection{大背景}
@@ -92,7 +24,7 @@ Article submission, IEEE, IEEEtran, journal, \LaTeX, paper, template, typesettin
 
 本文同时设置二分类跌倒检测与 11 类活动识别任务。二分类任务将样本划分为跌倒与日常活动两类，用于衡量模型对风险事件的基本识别能力；11 类任务进一步区分 5 类跌倒动作和 6 类日常活动，用于分析模型对相似动作的细粒度判别能力。两类任务从不同层面刻画模型性能：前者反映跌倒识别的整体效果，后者反映多模态表示对跌倒子类和日常活动类别的区分能力。
 
-为组织多用户协同训练，本文将 15 名受试者分别划分为 15 个逻辑客户端，每个客户端保存对应受试者的本地 IMU 序列、视频特征和活动标签。开发阶段以 Trial1 构建客户端本地训练集，以 Trial2 进行验证；最终评价阶段以 Trial1 与 Trial2 联合训练，并在 Trial3 上进行独立测试。服务器在各通信轮次下发全局模型，参与客户端在本地完成参数更新，再由服务器按照 FedAvg 规则进行聚合~\cite{mcmahan2017communication}。由受试者级划分形成的客户端数据保留了个体动作习惯、传感器响应和样本分布差异，为研究用户级联邦多模态学习提供了实验条件。
+为组织多用户协同训练，本文将 15 名可用受试者分别划分为 15 个逻辑客户端，每个客户端保存对应受试者的本地 IMU 序列、视频特征和活动标签。参与客户端协议用于开发验证，严格未见受试者协议则采用 5 折外层划分，每折使用 12 名受试者训练、3 名完全未见受试者测试。服务器在各通信轮次下发全局模型，参与客户端在本地完成参数更新，再由服务器按照 FedAvg 规则进行聚合~\cite{mcmahan2017communication}。由受试者级划分形成的客户端数据保留了个体动作习惯、传感器响应和样本分布差异，为研究用户级联邦多模态学习提供了实验条件。
 
 围绕多模态跌倒检测和联邦训练，已有研究形成了多条具有代表性的技术路线。FL-FD 将可穿戴时间序列和摄像机视觉数据融合到联邦跌倒检测框架中~\cite{qi2023flfd}；分层联邦跌倒检测与活动识别研究将跌倒判别与细粒度活动分类结合起来~\cite{afandy2024hierarchical}；跨模态联邦人体活动识别、多模态客户端选择和端侧跨模态 TinyML 等工作则进一步拓展了多模态联邦学习在模态异构、通信效率和资源受限设备上的应用~\cite{yang2024crossmodal,yuan2024mmfedmc,ibrar2026tinycfl}。这些研究构成了本文从用户级联邦训练、时域融合和跨模态频域建模三个方面展开工作的直接技术背景。
 
@@ -104,7 +36,7 @@ Article submission, IEEE, IEEEtran, journal, \LaTeX, paper, template, typesettin
 
 本文进一步关注频域信息与基础时域表示之间的融合方式。时域分支已经能够从 IMU 和视觉序列中学习主要判别信息，频域分支则提供围绕运动关系的补充线索。为使两类信息形成协调的联合表示，本文采用归一化、幅值对齐和有界残差注入机制：先构造基础时域表示，再将频域投影作为受控残差加入。该结构保留了时域主干对活动过程的连续建模能力，同时使频域分支能够根据训练数据学习合适的参与幅度。
 
-另一项动机来自用户级联邦训练下的模型协同需求。不同受试者的动作习惯、传感器响应和本地样本分布存在差异，模型需要在多客户端本地更新与服务器聚合的过程中学习具有共性的活动表征。现有联邦 HAR 研究已经将客户端异构、模态缺失、资源受限和个性化建模作为重要议题~\cite{aouedi2024federatedhar,gobbetti2024fedmmahar,dahal2025felmar}。因此，本文将跨模态频域残差融合纳入用户级联邦协议，并从总体性能、融合方式、核心模块消融、随机种子稳定性、参数规模、推理时延、通信量、独立测试和类别级结果等多个角度开展评估。
+另一项动机来自用户级联邦训练下的模型协同需求。不同受试者的动作习惯、传感器响应和本地样本分布存在差异，模型需要在多客户端本地更新与服务器聚合的过程中学习具有共性的活动表征。现有联邦 HAR 研究已经将客户端异构、模态缺失、资源受限和个性化建模作为重要议题~\cite{aouedi2024federatedhar,gobbetti2024fedmmahar,dahal2025felmar}。因此，本文将跨模态频域残差融合纳入用户级联邦协议，并从总体性能、联邦基线、核心模块消融、五随机种子稳定性、严格未见受试者泛化、频域敏感性、参数规模、推理时延和通信量等多个角度开展评估。
 
 综上，本文的研究动机可以概括为：以 IMU 与视频特征的运动变化协同为切入点，构建服务于时域主干的跨模态频域辅助表示；在用户级联邦训练中，通过受控残差融合增强多模态活动识别；并以多维实验分析该机制在跌倒检测与细粒度活动识别任务中的作用。
 
@@ -121,7 +53,7 @@ Article submission, IEEE, IEEEtran, journal, \LaTeX, paper, template, typesettin
 
   \item \textbf{研究问题四：所提融合结构在多随机种子联邦训练下是否具有稳定表现？} 客户端参与、局部优化与数据分布差异会共同影响联邦训练过程。本文记录不同随机种子下的验证曲线、最优轮次、Accuracy 和 Macro-F1，比较基础时域模型、普通频域注入和完整融合结构的训练波动与收敛特征。
 
-  \item \textbf{研究问题五：模型效率、通信量和独立测试表现如何？} 本文统计可学习参数量、FP32 参数存储量、CPU/GPU 单样本推理时间和 50 轮联邦通信量；同时在 Trial3 上进行独立测试，并结合 11 类混淆矩阵和类别级指标分析模型对不同跌倒动作和日常活动的识别特点。
+  \item \textbf{研究问题五：模型效率、通信量和跨受试者泛化表现如何？} 本文统计可学习参数量、FP32 参数存储量、CPU/GPU 单样本推理时间和 50 轮联邦通信量；同时通过 5 折严格未见受试者测试评价模型对新用户的泛化能力，并结合 11 类结果分析不同跌倒动作和日常活动的识别特点。
 \end{enumerate}
 
 \subsection{本文贡献}
@@ -133,9 +65,9 @@ Article submission, IEEE, IEEEtran, journal, \LaTeX, paper, template, typesettin
 
   \item \textbf{提出运动变化对齐的跨模态频域描述方法。} 从惯性与视觉特征中提取运动变化序列，依据时间对齐的短片段计算归一化复交叉频谱，并通过低维频域投影将跨模态运动关系映射为可与时域表示协同使用的辅助特征。该方法将频域建模的对象由单一模态信号扩展为两种模态之间的运动关联。
 
-  \item \textbf{设计受控频域残差融合结构并揭示不同融合方式的作用。} 在时域门控主干上，引入归一化、幅值对齐和有界残差系数，实现频域辅助信息的自适应注入。消融结果表明，普通频域注入在 11 类开发验证上取得最高平均 Accuracy（$91.26\%\pm0.76\%$），完整融合结构取得 $91.06\%\pm0.29\%$ 的 Accuracy，并表现出最低的随机种子波动，从而体现出稳定的小幅频域修正特征。
+  \item \textbf{设计并最终采用受控频域残差融合结构。} 在时域门控主干上，引入归一化、幅值对齐和有界残差系数，实现频域辅助信息的受控注入。方法精炼阶段的消融表明，普通频域直接注入取得略高的平均性能，完整受控残差结构则表现出更小的随机种子波动和更高的最低种子结果。综合平均性能、结果波动和频域分支的幅值可控性，本文最终选择受控残差作为所提方案，同时不将其表述为平均性能优于直接注入。
 
-  \item \textbf{开展覆盖性能、稳定性、开销与泛化能力的系统评估。} 从总体性能、融合方式、模块消融、训练曲线、参数量、FP32 参数存储量、CPU/GPU 推理时间、联邦通信量、独立测试及类别级混淆等角度进行分析。所提完整方法在 11 类开发验证中取得 $91.06\%\pm0.29\%$ 的 Accuracy 和 $91.08\%\pm0.21\%$ 的 Macro-F1，在 Trial3 独立测试中取得 $93.50\%\pm1.52\%$ 的 Accuracy 和 $93.61\%\pm1.51\%$ 的 Macro-F1。
+  \item \textbf{开展覆盖性能、稳定性、开销与泛化能力的系统评估。} 从总体性能、联邦基线、严格未见受试者测试、频域敏感性、个性化、参数量、FP32 参数存储量、CPU/GPU 推理时间、联邦通信量及类别级结果等角度进行分析。在最新五随机种子复跑中，采用 FedAvg 训练的受控频域残差模型在参与客户端 11 类验证任务上取得 $91.34\%\pm1.09\%$ 的 Accuracy 和 $91.31\%\pm1.10\%$ 的 Macro-F1；严格未见受试者测试中取得 $79.11\%\pm4.31\%$ 的 Accuracy 和 $78.92\%\pm4.31\%$ 的 Macro-F1。
 \end{enumerate}
 
 \subsection{本文组织结构}
@@ -1107,7 +1039,7 @@ p{0.29\textwidth}
 
 验证过程使用统一的数据划分和评价指标。每个通信轮次完成后，可以将当前全局模型部署至验证客户端或在预先设定的验证数据上进行评价，并记录 Accuracy、Macro-F1 等指标。
 
-需要避免使用最终独立测试集参与模型选择。本文在开发阶段使用训练划分完成模型更新，使用验证划分确定最佳检查点，最终独立测试划分仅用于模型定型后的性能评价。
+需要避免使用严格未见受试者测试折参与模型选择。本文在训练受试者数据上完成模型更新和验证检查点选择，外层测试受试者仅用于模型定型后的性能评价。
 
 训练结束后，服务器保存最终选定的全局模型，并将其下发至各用户客户端用于后续在线推理。若系统后续获得新的本地数据，可以重新启动联邦训练过程，对全局模型进行周期性更新。
 
@@ -1407,8 +1339,8 @@ e_i(t)
 &=\mathcal{M}_i\!\left(x_i(t)\right)
 =\left\|a(t)\right\|_2+\lambda_g\left\|\omega(t)\right\|_2,\\
 e_v(t)
-&=\mathcal{M}_v\!\left(x_v(t),x_v(t-1)\right)
-=
+&=\mathcal{M}_v[x_v](t)\\
+&=
 \begin{cases}
 0, & t=1,\\
 \left\|x_v(t)-x_v(t-1)\right\|_2, & t\geq 2,
@@ -1417,7 +1349,7 @@ e_v(t)
 \label{eq:motion_change_sequences}
 \end{equation}
 
-其中，$\|\cdot\|_2$ 表示欧氏范数，陀螺仪权重在本文实现中固定为 $\lambda_g=1$。$\mathcal{M}_i$ 将六通道惯性观测转换为加速度幅值与角速度幅值之和；$\mathcal{M}_v$ 计算相邻视频特征向量的欧氏距离，并在序列首个时间步补零。由此得到 IMU 运动变化序列 $e_i$ 和视频帧间运动变化序列 $e_v$。
+其中，$\|\cdot\|_2$ 表示欧氏范数，陀螺仪权重在本文实现中固定为 $\lambda_g=1$。$\mathcal{M}_i$ 将六通道惯性观测转换为加速度幅值与角速度幅值之和；$\mathcal{M}_v[x_v](t)$ 计算视频序列在时间步 $t$ 的相邻特征向量欧氏距离，并在序列首个时间步补零。由此得到 IMU 运动变化序列 $e_i$ 和视频帧间运动变化序列 $e_v$。
 
 IMU 运动变化序列主要保留身体运动幅度、方向改变和接触冲击等物理响应。当人体保持相对稳定时，传感器信号的整体变化通常较小；当发生快速失衡、下落或碰撞时，相应的运动能量会出现明显变化。因此，该序列能够以较低维形式概括跌倒过程中的关键动力学特征。
 
@@ -1434,12 +1366,14 @@ IMU 运动变化序列与视频帧间运动变化序列具有不同的原始长�
 该对齐过程并不假设 IMU 与视频在原始采样点上严格同步，而是对每条序列沿时间维执行一维线性插值。对长度为 $T$ 的输入序列 $e$，目标位置 $j\in\{0,\ldots,31\}$ 对应的源坐标定义为
 
 \begin{equation}
-u_j=\left(j+\frac{1}{2}\right)\frac{T}{32}-\frac{1}{2},
-\qquad
-\bar u_j=\min\!\left(\max(u_j,0),T-1\right),
-\qquad
+\begin{aligned}
+u_j
+&=\left(j+\frac{1}{2}\right)\frac{T}{32}-\frac{1}{2},\\
+\bar u_j
+&=\min\!\left\{\max(u_j,0),\,T-1\right\},\\
 \mathcal{A}_{32}(e)[j]
-=(1-\alpha_j)e[\ell_j]+\alpha_j e[r_j],
+&=(1-\alpha_j)e[\ell_j]+\alpha_j e[r_j].
+\end{aligned}
 \label{eq:a32_linear_interpolation}
 \end{equation}
 
@@ -1474,37 +1408,27 @@ F_v^{(n)}
 
 在获得两类运动变化序列的局部频谱后，本文通过归一化复交叉频谱描述 IMU 与视频在相同频率成分上的联合响应。为减弱运动强度与样本尺度差异，利用两个模态在当前片段内的总频谱能量对交叉频谱进行归一化，并拼接其实部与虚部：
 
-\begin{equation}
-\begin{aligned}
-S_{iv}^{(n)}
-&=
-F_i^{(n)}
-\odot
-\operatorname{conj}\!\left(F_v^{(n)}\right),\\
-\widetilde{S}_{iv}^{(n)}
-&=
-\frac{
-S_{iv}^{(n)}
-}{
-\sqrt{\sum_{k}\left|F_{i,k}^{(n)}\right|^2}
-\sqrt{\sum_{k}\left|F_{v,k}^{(n)}\right|^2}
-+\epsilon
-},\\
-q_{cv}^{(n)}
-&=
-\left[
-\operatorname{Re}
-\left(
-\widetilde{S}_{iv}^{(n)}
-\right),
-\operatorname{Im}
-\left(
-\widetilde{S}_{iv}^{(n)}
-\right)
-\right],
-\end{aligned}
+\begin{subequations}
 \label{eq:normalized_complex_cross_spectrum}
+\begin{equation}
+S_{iv}^{(n)}=
+F_i^{(n)}\odot
+\operatorname{conj}\!\left(F_v^{(n)}\right),
 \end{equation}
+\begin{equation}
+\widetilde{S}_{iv}^{(n)}=
+\frac{S_{iv}^{(n)}}{
+\sqrt{\sum_{k}\left|F_{i,k}^{(n)}\right|^2}
+\sqrt{\sum_{k}\left|F_{v,k}^{(n)}\right|^2}+\epsilon},
+\end{equation}
+\begin{equation}
+q_{cv}^{(n)}=
+\bigl[
+\operatorname{Re}\!\left(\widetilde{S}_{iv}^{(n)}\right),
+\operatorname{Im}\!\left(\widetilde{S}_{iv}^{(n)}\right)
+\bigr].
+\end{equation}
+\end{subequations}
 
 其中，$\epsilon$ 为防止分母为零的数值稳定项，$\operatorname{conj}(\cdot)$ 表示复共轭。归一化操作以整个片段的频谱能量作为尺度参照，保留各频率成分在当前片段中的相对贡献。
 
@@ -1604,7 +1528,7 @@ z^{(n)},\\
 4 & \quad $g \leftarrow \sigma\!\left(W_g[\,h_i,h_v,h_i\odot h_v,|h_i-h_v|\,]+b_g\right)$；\\
 5 & \quad $z_{\mathrm{base}} \leftarrow h_v+g\odot h_i$；\\
 6 & \quad $\bar z_{\mathrm{base}} \leftarrow \operatorname{MeanPool}(z_{\mathrm{base}})$；\\
-7 & \quad $\widehat{\mathbf{P}}_{\mathrm{base}}\leftarrow \operatorname{Softmax}(W_c\bar z_{\mathrm{base}}+b_c)$；\\
+7 & \quad $\widehat{\mathbf{P}}_{\mathrm{base}}\leftarrow \operatorname{Softmax}(\bar z_{\mathrm{base}}W_c^{\top}+b_c)$；\\
 8 & \quad $\mathcal{L}_{\mathrm{base}}\leftarrow \operatorname{CE}(y,\widehat{\mathbf{P}}_{\mathrm{base}})$；\\
 9 & \quad 使用 $\nabla_{\theta_{\mathrm{base}}}\mathcal{L}_{\mathrm{base}}$ 更新 $\theta_{\mathrm{base}}$；\\
 10 & \textbf{end for}\\
@@ -1629,18 +1553,18 @@ z^{(n)},\\
 1 & \textbf{for} 每个本地训练批次 $(X_i,X_v,y)\in\mathcal{B}_k$ \textbf{do}\\
 2 & \quad 通过算法1的第2--5行计算基础时域表示 $z_{\mathrm{base}}$；\\
 3 & \quad $e_i\leftarrow \mathcal{M}_i(X_i)$，$e_v\leftarrow \mathcal{M}_v(X_v)$，其中 $\mathcal{M}_i$ 与 $\mathcal{M}_v$ 按式~\eqref{eq:motion_change_sequences} 逐时间步计算；\\
-4 & \quad $\tilde e_i,\tilde e_v\leftarrow \mathcal{A}_{32}(e_i,e_v)$；\\
-5 & \quad $\{s_i^{(n)}\}_{n=1}^{4},\{s_v^{(n)}\}_{n=1}^{4}\leftarrow \mathcal{S}_{4}(\tilde e_i,\tilde e_v)$；\\
+4 & \quad $\widetilde e_i\leftarrow \mathcal{A}_{32}(e_i)$，$\widetilde e_v\leftarrow \mathcal{A}_{32}(e_v)$；\\
+5 & \quad $\{\widetilde e_i^{(n)}\}_{n=1}^{4},\{\widetilde e_v^{(n)}\}_{n=1}^{4}\leftarrow \mathcal{S}_{4}(\widetilde e_i,\widetilde e_v)$；\\
 6 & \quad \textbf{for} 片段 $n=1,\ldots,4$ \textbf{do}\\
-7 & \quad\quad $F_i^{(n)}\leftarrow \operatorname{rFFT}(s_i^{(n)})$，$F_v^{(n)}\leftarrow \operatorname{rFFT}(s_v^{(n)})$；\\
-8 & \quad\quad $S_{iv}^{(n)}\leftarrow F_i^{(n)}\odot\operatorname{conj}(F_v^{(n)})$，$\widetilde S_{iv}^{(n)}\leftarrow S_{iv}^{(n)}/\!\left(\|F_i^{(n)}\|_2\|F_v^{(n)}\|_2+\varepsilon\right)$；\\
+7 & \quad\quad $F_i^{(n)}\leftarrow \operatorname{rFFT}(\widetilde e_i^{(n)})$，$F_v^{(n)}\leftarrow \operatorname{rFFT}(\widetilde e_v^{(n)})$；\\
+8 & \quad\quad $S_{iv}^{(n)}\leftarrow F_i^{(n)}\odot\operatorname{conj}(F_v^{(n)})$，$\widetilde S_{iv}^{(n)}\leftarrow S_{iv}^{(n)}/\!\left(\|F_i^{(n)}\|_2\|F_v^{(n)}\|_2+\epsilon\right)$；\\
 9 & \quad\quad $q_{cv}^{(n)}\leftarrow [\operatorname{Re}(\widetilde S_{iv}^{(n)}),\operatorname{Im}(\widetilde S_{iv}^{(n)})]$；\\
 10 & \quad \textbf{end for}\\
 11 & \quad $q_{cv}\leftarrow \operatorname{Stack}_{n=1}^{4}(q_{cv}^{(n)})\in\mathbb{R}^{B\times4\times10}$；\\
 12 & \quad $r_{\mathrm{spec}}\leftarrow \operatorname{LN}(W_s q_{cv}+b_s)$；\\
-13 & \quad $\widetilde r_{\mathrm{spec}}\leftarrow \operatorname{RMSAlign}(r_{\mathrm{spec}},z_{\mathrm{base}})$；\\
+13 & \quad $\widetilde r_{\mathrm{spec}}\leftarrow r_{\mathrm{spec}}\odot\operatorname{RMS}(z_{\mathrm{base}})/(\operatorname{RMS}(r_{\mathrm{spec}})+\epsilon)$；\\
 14 & \quad $\beta\leftarrow 0.1\tanh(\beta_{\mathrm{raw}})$，$z\leftarrow z_{\mathrm{base}}+\beta\widetilde r_{\mathrm{spec}}$；\\
-15 & \quad $\widehat{\mathbf{P}}\leftarrow \operatorname{Softmax}(W_c\operatorname{MeanPool}(z)+b_c)$；\\
+15 & \quad $\bar z\leftarrow\operatorname{MeanPool}(z)$，$\mathbf O\leftarrow\bar zW_c^{\top}+b_c$，$\widehat{\mathbf{P}}\leftarrow\operatorname{Softmax}(\mathbf O)$；\\
 16 & \quad $\mathcal{L}\leftarrow \operatorname{CE}(y,\widehat{\mathbf{P}})$，并使用 $\nabla_{\theta}\mathcal{L}$ 更新 $\theta$；\\
 17 & \textbf{end for}\\
 18 & \textbf{return} $\theta'$。\\
@@ -1732,17 +1656,17 @@ y_{b,c}
 
 \subsubsection{实验问题}
 
-本章实验主要围绕以下四个问题展开：
+本章实验主要围绕以下五个问题展开：
 
-在统一的用户级联邦训练条件下，本文完整方法能否在跌倒检测二分类和 11 类细粒度活动识别任务中取得稳定的识别性能；与单模态频域增强和高维隐空间跨谱相比，在运动变化序列上构造跨模态交叉频谱是否更适合 IMU 与视频的联合建模；将运动交叉频谱直接注入时域表示与采用受控频域残差融合相比，二者在分类性能和训练稳定性方面存在什么差异；本文方法在独立测试划分上能否保持稳定表现，其新增参数量、推理开销和联邦通信增量是否处于可接受范围？
+在用户级联邦训练条件下，不同融合模型能否完成二分类跌倒检测和 11 类细粒度活动识别；运动变化交叉频谱相对于基础时域主干是否提供额外判别信息；普通频域直接注入与受控频域残差融合在平均性能和随机波动方面有何差异；模型在严格未见受试者上的跨用户泛化能力如何；频域离散化、联邦基线、个性化策略以及模型开销会对结果产生怎样的影响？
 
-上述问题分别对应总体性能比较、频域建模方式比较、核心模块消融以及独立测试与复杂度分析。
+其中，方法精炼阶段用于比较融合结构和频域建模对象，最新统一协议复跑用于比较联邦基线、严格未见受试者泛化和频域敏感性。两类实验的训练协议和结果不混合计算。
 
 \subsubsection{数据协议与任务设置}
 
 本文采用 UP-Fall 数据集~\cite{martinez2019upfall} 开展实验。该数据集是一个公共的多模态数据集，包含来自17名健康年轻受试者的IMU序列、视频特征及活动标签，涵盖了11种日常活动与跌倒动作。本文按照受试者划分联邦客户端，每个受试者对应一个独立客户端，仅访问自身的 IMU 序列、视频特征和活动标签。该设置能够模拟不同用户数据分别保存在个人设备或家庭边缘节点中的应用形态，同时使客户端之间自然存在由动作习惯、运动幅度和传感器响应差异造成的数据异质性。
 
-开发阶段使用第一试验划分进行模型训练，第二试验划分用于验证和模型选择。第三试验划分在开发阶段不参与模型训练、超参数调整或模型选择，仅用于最终独立测试。最终测试时，使用第一和第二试验划分训练最终模型，并在第三试验划分上进行一次独立评价。
+方法精炼阶段沿用第一试验划分训练、第二试验划分验证的开发流程；最新统一复跑进一步采用严格未见受试者协议，将 15 名可用受试者划分为 5 个外层折，每折使用 12 名受试者训练、3 名完全未见受试者测试。测试受试者不参与轮次选择、早停或超参数选择。早期 Trial3 划分下的扩展结果已移出当前主实验，不与本次严格未见受试者结果混合。
 
 本文设置二分类跌倒检测和 11 类细粒度活动识别两项任务。二分类任务将原始活动归并为跌倒与非跌倒，用于考察模型的实际预警能力；11 类任务保留数据集中的原始活动类别，用于评价模型对不同跌倒动作和日常活动的细粒度区分能力。
 
@@ -1752,7 +1676,7 @@ y_{b,c}
 
 开发阶段共构建 15 个受试者客户端，每轮联邦训练随机选择其中 12 个客户端参与本地更新。服务器采用 FedAvg 对参与客户端的模型参数进行加权聚合，统一训练 50 个通信轮次。
 
-所有纳入公平比较的融合模型使用相同的模态编码器、段级表示维度、线性分类头、训练轮数和模型选择规则。模型以验证集 Accuracy 作为检查点选择依据，并使用随机种子 42、43 和 44 分别重复实验。最终结果以三个随机种子实验结果的均值和标准差表示。
+最新统一复跑中的主要非 SCAFFOLD 比较使用相同的模态编码器、段级表示维度、线性分类头、训练轮数和模型选择规则，采用 Adam 优化器、初始学习率 $1\times10^{-3}$，并使用随机种子 42--46 重复实验。模型以验证集 Accuracy 作为检查点选择依据，最终结果以五个随机种子或五折乘五种子的均值和标准差表示。SCAFFOLD 及个别外部方法保留其实现所需的协议差异，并在相应表格中注明。代码内部配置标签仅保留在实验档案中，正文和结果表统一使用“时域门控主干”与“受控频域残差模型”等描述性名称。
 
 具体训练设置如表~\ref{tab:experiment_setting} 所示。
 
@@ -1770,13 +1694,12 @@ y_{b,c}
 客户端划分 & 15 个受试者客户端 \\
 每轮参与客户端数 & 12 \\
 联邦聚合算法 & FedAvg \\
-开发阶段训练划分 & 第一试验划分 \\
-开发阶段验证划分 & 第二试验划分 \\
-最终独立测试划分 & 第三试验划分 \\
+参与客户端验证 & 统一开发验证协议 \\
+严格未见受试者测试 & 5 折外层划分，每折 12 名训练受试者、3 名测试受试者 \\
 通信轮数 & 50 \\
 分类头 & 线性分类头 \\
 模型选择依据 & 验证集 Accuracy \\
-随机种子 & 42、43 和 44 \\
+随机种子 & 42、43、44、45 和 46 \\
 评价任务 & 二分类跌倒检测和 11 类活动识别 \\
 优化器 & Adam \\
 初始学习率 & $1\times10^{-3}$ \\
@@ -1785,10 +1708,12 @@ y_{b,c}
 梯度裁剪 & 最大范数为 1.0 \\
 IMU 输入形状 & $[B,140,6]$ \\
 视频特征输入形状 & $[B,32,1280]$ \\
-最终独立测试模型 & 固定使用第 50 轮模型 \\
+结果汇总 & 参与客户端结果 5 次；严格未见受试者结果 5 折 $\times$ 5 次 \\
 \hline
 \end{tabular}
 \end{table}
+
+最新复跑最终汇总 405 组有效结果，其中参与客户端 70 组、严格未见受试者 250 组、频域敏感性 40 组、个性化 25 组、外部方法复现 20 组。上述计数来自同一 `generated\_adam\_aligned` 汇总流程。
 
 实验软硬件环境如表~\ref{tab:experiment_environment} 所示。
 
@@ -1821,9 +1746,22 @@ GPU & NVIDIA L20 \\
 \mathrm{PPV}&=\frac{TP}{TP+FP}, &
 \mathrm{NPV}&=\frac{TN}{TN+FN},\\
 \mathrm{FNR}&=\frac{FN}{TP+FN}, &
-\mathrm{FPR}&=\frac{FP}{TN+FP},\\
-\mathrm{BA}&=\frac{1}{2}\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right), &
-\mathrm{MCC}&=\frac{TP\,TN-FP\,FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.
+\mathrm{FPR}&=\frac{FP}{TN+FP}.
+\end{aligned}
+\end{equation}
+\begin{equation}
+\mathrm{BA}
+=\frac{1}{2}\left(
+\frac{TP}{TP+FN}+\frac{TN}{TN+FP}
+\right).
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\mathrm{MCC}
+&=\frac{TP\,TN-FP\,FN}{D_{\mathrm{MCC}}},\\
+D_{\mathrm{MCC}}
+&=\Bigl[(TP+FP)(TP+FN)\\
+&\qquad\cdot(TN+FP)(TN+FN)\Bigr]^{1/2}.
 \end{aligned}
 \end{equation}
 若分母为零，则相应比率按预先固定的评价程序处理并在结果文件中保留计数项。每 100 个样本的误报数和漏检数分别为 $100FP/(TN+FP)$ 与 $100FN/(TP+FN)$，用于把错误率转换为更直观的样本级错误负担。
@@ -1834,24 +1772,38 @@ GPU & NVIDIA L20 \\
 
 \subsubsection{对比方法与实验分组}
 
-为避免将性质不同的实验方案混合为一条不严格的递进链，本文将对比实验划分为总体基线比较、设计选择比较和核心模块消融三组。各组方法及其验证目标如表~\ref{tab:experiment_groups} 所示。
+为避免把训练组织方式、联邦训练策略、模型结构和外部方法复现混在同一数值排名中，本文按照“控制一个因素、比较一个问题”的原则组织实验。各组方法及其验证目标如表~\ref{tab:experiment_groups} 所示。
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \centering
 \caption{实验分组及其验证目标}
 \label{tab:experiment_groups}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
+\small
+\setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{p{0.17\linewidth}p{0.30\linewidth}p{0.35\linewidth}}
+\begin{tabular}{p{0.16\textwidth}p{0.37\textwidth}p{0.37\textwidth}}
 \hline
 实验分组 & 对比方法 & 验证目标 \\
 \hline
-总体基线比较
+训练组织方式比较
 &
-FedAvg、TinyCFL、FL-FD、本文方法
+集中式训练、仅本地训练、FedAvg；固定受控频域残差模型
 &
-评价本文方法在统一联邦协议下相对于代表性基线的总体性能
+比较数据集中训练、客户端独立训练与联邦协同训练的差异
+\\
+
+联邦训练策略比较
+&
+FedAvg、FedProx、FedPer、SCAFFOLD；固定时域门控主干
+&
+比较聚合、近端约束、个性化分类头与控制变量校正的影响
+\\
+
+外部方法复现
+&
+TinyCFL、FL-FD
+&
+记录外部方法在本文数据划分和训练预算下的复现表现，不与统一结构消融混合排名
 \\
 
 基础融合比较
@@ -1875,17 +1827,19 @@ FedAvg、TinyCFL、FL-FD、本文方法
 分别验证运动交叉频谱描述和受控频域残差融合的作用
 \\
 
-最终模型验证
+严格未见受试者泛化
 &
-本文完整方法
+集中式训练、FedAvg、FedProx、SCAFFOLD；分别固定时域门控主干或受控频域残差模型
 &
-评价模型在独立测试划分上的稳定性以及计算和通信开销
+评价模型跨受试者泛化能力，不参与开发阶段选模
 \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
-在总体基线比较中，FedAvg 用于提供基础联邦训练参照，TinyCFL~\cite{ibrar2026tinycfl} 和 FL-FD~\cite{qi2023flfd} 用于提供跨模态联邦学习及联邦跌倒检测方向的参考结果。为保证比较边界清晰，本文说明各基线在统一数据协议下的适配方式，而不将适配结果直接等同于其原论文报告结果。
+本文将完整的“运动变化交叉频谱描述、层归一化、均方根尺度对齐和有界残差注入”结构简称为\textbf{受控频域残差模型}，该名称在结果表中唯一指代本文最终采用的模型。集中式训练、仅本地训练和 FedAvg 的比较固定该模型不变；FedAvg、FedProx、FedPer 和 SCAFFOLD 的比较则固定时域门控主干不变。SCAFFOLD 是一种利用服务器与客户端控制变量校正本地更新偏移的联邦优化方法~\cite{karimireddy2020scaffold}。表中同时列出各策略的优化器与学习率，以区分统一 Adam 设置和 SCAFFOLD 的实现协议。
+
+TinyCFL~\cite{ibrar2026tinycfl} 和 FL-FD~\cite{qi2023flfd} 保留各自的输入变换和模型结构，并在本文的数据划分与训练预算下重新运行，表中报告本文实验设置下的复现结果。
 
 基础融合比较仅分析直接拼接与时域门控之间的差异。频域建模方式比较则重点回答频域信息应当在单一模态内部、高维隐空间之间，还是在具有共同运动含义的变化序列之间进行构造。
 
@@ -1895,229 +1849,103 @@ FedAvg、TinyCFL、FL-FD、本文方法
 
 \subsection{总体性能比较}
 
-本节在统一实验协议下比较本文方法与不同联邦基线及多模态融合结构的总体性能。二分类跌倒检测实验主要考察模型的跌倒检出能力与误报控制能力，11 类细粒度活动识别实验则用于进一步分析不同方法对动作细节和类别差异的表征能力。
+本节优先报告最新五随机种子复跑结果，并按照被控制的实验因素分表展示。二分类跌倒检测用于考察跌倒检出与误报控制，11 类活动识别用于进一步分析细粒度动作表征。方法精炼阶段的结构消融在后文单独列出，不与本节结果混合平均。
 
-本文方法采用修正后的归一化复交叉频谱描述，表中报告的是补充实验得到的三随机种子真实结果；其余方法保持原有模型结构和统一训练协议。
+\subsubsection{训练组织方式比较}
 
-\subsubsection{二分类跌倒检测结果}
-
-表~\ref{tab:binary_overall_results} 给出了各方法在二分类跌倒检测任务上的实验结果。除 AUC 外，其余指标均以百分比表示。
+表~\ref{tab:training_paradigm_results} 固定受控频域残差模型，仅改变训练组织方式。该表回答集中式数据汇总、客户端独立训练和 FedAvg 联邦协同训练之间的差异，不掺入其他模型结构或联邦策略。
 
 \begin{table*}[htbp]
 \centering
-\caption{开发阶段统一协议下的二分类跌倒检测结果}
-\label{tab:binary_overall_results}
-\scriptsize
-\setlength{\tabcolsep}{5pt}  % 跨栏后适当增加列间距
+\caption{固定受控频域残差模型的参与客户端结果（五个随机种子）}
+\label{tab:training_paradigm_results}
+\small
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{lccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
 \hline
-方法
-&
-Accuracy
-&
-Macro-F1
-&
-Fall Recall
-&
-Specificity
-&
-AUC
-\\
+\multirow{2}{*}{训练组织方式}
+& \multicolumn{4}{c}{二分类跌倒检测（\%）}
+& \multicolumn{2}{c}{11 类活动识别（\%）} \\
+\cline{2-7}
+& Accuracy & Macro-F1 & 跌倒召回率 & 特异度 & Accuracy & Macro-F1 \\
 \hline
+集中式训练
+& 99.39$\pm$0.00 & 99.39$\pm$0.00 & 99.73$\pm$0.60 & 99.10$\pm$0.50
+& 91.46$\pm$1.22 & 91.44$\pm$1.25 \\
+仅本地训练
+& 98.41$\pm$0.55 & 98.40$\pm$0.55 & 98.93$\pm$1.12 & 97.98$\pm$0.94
+& 93.66$\pm$1.81 & 93.65$\pm$1.81 \\
 FedAvg
-&
-98.78$\pm$0.50
-&
-98.77$\pm$0.50
-&
-99.11$\pm$0.63
-&
-98.50$\pm$0.53
-&
-0.999$\pm$0.001
-\\
-
-TinyCFL
-&
-98.88$\pm$0.38
-&
-98.87$\pm$0.38
-&
-99.11$\pm$0.63
-&
-98.69$\pm$0.26
-&
-0.994$\pm$0.001
-\\
-
-FL-FD
-&
-92.89$\pm$1.52
-&
-92.89$\pm$1.52
-&
-98.67$\pm$1.09
-&
-88.01$\pm$2.65
-&
-0.993$\pm$0.005
-\\
+& 99.27$\pm$0.51 & 99.26$\pm$0.51 & 99.20$\pm$1.19 & 99.33$\pm$1.00
+& 91.34$\pm$1.09 & 91.31$\pm$1.10 \\
 \hline
+\end{tabular*}
+\end{table*}
 
-直接拼接
-&
-99.19$\pm$0.29
-&
-99.18$\pm$0.29
-&
-99.56$\pm$0.63
-&
-98.88$\pm$0.92
-&
-1.000$\pm$0.000
-\\
+三种训练方式的二分类结果均较高，说明该任务在参与客户端条件下接近饱和。11 类任务中，仅本地训练的平均值最高，但其测试对象仍来自参与训练的客户端，不能据此推断其对新用户具有更好的泛化能力；跨受试者结论应以严格未见受试者实验为准。采用 FedAvg 训练的受控频域残差模型取得 $91.34\%\pm1.09\%$ 的 Accuracy 和 $91.31\%\pm1.10\%$ 的 Macro-F1。
 
-时域门控
-&
-99.19$\pm$0.29
-&
-99.18$\pm$0.29
-&
-99.56$\pm$0.63
-&
-98.88$\pm$0.00
-&
-0.998$\pm$0.003
-\\
+\subsubsection{联邦训练策略比较}
 
-单模态频域
-&
-98.98$\pm$0.29
-&
-98.98$\pm$0.29
-&
-98.67$\pm$1.09
-&
-99.25$\pm$0.53
-&
-0.999$\pm$0.001
-\\
+表~\ref{tab:federated_strategy_results} 固定时域门控主干，比较不同联邦训练策略。FedProx 通过近端项约束本地模型偏离全局模型，FedPer 保留客户端特定分类头，SCAFFOLD 则使用控制变量校正客户端漂移。由于 SCAFFOLD 的优化器协议不同，表中显式列出优化器与学习率。
 
-隐空间跨谱
-&
-99.19$\pm$0.29
-&
-99.18$\pm$0.29
-&
-100.00$\pm$0.00
-&
-98.50$\pm$0.53
-&
-0.999$\pm$0.000
-\\
+\begin{table*}[htbp]
+\centering
+\caption{固定时域门控主干的参与客户端联邦训练策略比较（五个随机种子）}
+\label{tab:federated_strategy_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+\hline
+\multirow{2}{*}{联邦训练策略} & \multirow{2}{*}{优化器与学习率}
+& \multicolumn{2}{c}{二分类跌倒检测（\%）}
+& \multicolumn{2}{c}{11 类活动识别（\%）} \\
+\cline{3-6}
+& & Accuracy & Macro-F1 & Accuracy & Macro-F1 \\
+\hline
+FedAvg & Adam，$10^{-3}$ & 99.27$\pm$0.51 & 99.26$\pm$0.51 & 90.24$\pm$2.16 & 90.14$\pm$2.14 \\
+FedProx & Adam，$10^{-3}$ & 99.27$\pm$0.51 & 99.26$\pm$0.52 & 90.24$\pm$1.98 & 90.17$\pm$1.99 \\
+FedPer & Adam，$10^{-3}$ & 99.15$\pm$0.33 & 99.14$\pm$0.34 & 92.44$\pm$0.92 & 92.48$\pm$0.90 \\
+SCAFFOLD & SGD，$10^{-2}$ & 90.73$\pm$1.00 & 90.72$\pm$1.00 & 60.98$\pm$2.24 & 58.47$\pm$2.39 \\
+\hline
+\end{tabular*}
+\end{table*}
 
-本文方法
-&
-\textbf{99.39$\pm$0.00}
-&
-\textbf{99.39$\pm$0.00}
-&
-98.67$\pm$0.00
-&
-\textbf{100.00$\pm$0.00}
-&
-0.998$\pm$0.002
-\\
+在相同 Adam 设置下，FedAvg 与 FedProx 的结果接近，FedPer 在参与客户端 11 类验证上取得更高均值。SCAFFOLD 保留其实现采用的 SGD 协议，表中结果作为协议相关参考；联邦策略的同优化器比较主要依据前三行。
+
+\subsubsection{外部方法复现结果}
+
+表~\ref{tab:external_reproduction_results} 单独列出 TinyCFL 和 FL-FD 在本文数据划分与训练预算下的复现结果。该表保留外部方法各自的输入处理和网络结构，因此用途是记录复现状态，而不是与前两表进行严格同结构排名。
+
+\begin{table*}[htbp]
+\centering
+\caption{外部方法在本文实验设置下的复现结果（五个随机种子）}
+\label{tab:external_reproduction_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.12\textwidth}p{0.28\textwidth}cccc}
+\hline
+\multirow{2}{*}{方法} & \multirow{2}{*}{输入表示与模型路线}
+& \multicolumn{2}{c}{二分类跌倒检测（\%）}
+& \multicolumn{2}{c}{11 类活动识别（\%）} \\
+\cline{3-6}
+& & Accuracy & Macro-F1 & Accuracy & Macro-F1 \\
+\hline
+TinyCFL & 跨模态轻量联邦特征融合 & 98.96$\pm$0.35 & 98.96$\pm$0.35 & 84.76$\pm$0.78 & 84.61$\pm$0.78 \\
+FL-FD & GAF 输入级融合与卷积分类器（TS+C1） & 92.93$\pm$1.47 & 92.92$\pm$1.47 & 41.46$\pm$6.67 & -- \\
 \hline
 \end{tabular}
 \end{table*}
 
-本文方法取得 $99.39\%$ 的 Accuracy 和 Macro-F1，Specificity 为 $100.00\%$，但 Fall Recall 为 $98.67\%$，低于隐空间跨谱的 $100.00\%$。因此，本文方法在总体正确率和误报控制方面表现较好，但并非所有指标均为最优。考虑到二分类任务整体接近饱和，该实验主要用于验证跌倒预警能力，而不作为证明复杂频域结构优势的主要依据。
-
-\subsubsection{11 类细粒度活动识别结果}
-
-表~\ref{tab:multiclass_overall_results} 给出了不同方法在 11 类细粒度活动识别任务上的 Accuracy 和 Macro-F1。相比二分类任务，该任务需要进一步区分不同跌倒动作与日常活动，对时序建模和跨模态关系建模提出了更高要求。
-
-\begin{table}[htbp]
-\centering
-\caption{开发阶段统一协议下的 11 类活动识别结果，``--''表示未获得对应指标}
-\label{tab:multiclass_overall_results}
-\footnotesize  % 跨栏后可以适当放大字体
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{lcc}
-\hline
-方法 & Accuracy(\%) & Macro-F1(\%) \\
-\hline
-
-FedAvg
-&
-84.15$\pm$1.80
-&
-84.26$\pm$1.73
-\\
-
-TinyCFL
-&
-84.45$\pm$0.66
-&
-84.37$\pm$0.70
-\\
-
-FL-FD
-&
-41.06$\pm$6.72
-&
---
-\\
-\hline
-
-直接拼接
-&
-88.82$\pm$1.75
-&
-88.74$\pm$1.81
-\\
-
-时域门控
-&
-89.84$\pm$1.60
-&
-89.69$\pm$1.63
-\\
-
-单模态频域
-&
-89.84$\pm$1.60
-&
-89.68$\pm$1.62
-\\
-
-隐空间跨谱
-&
-90.04$\pm$1.44
-&
-89.97$\pm$1.43
-\\
-
-本文方法
-&
-\textbf{91.06$\pm$0.29}
-&
-\textbf{91.08$\pm$0.21}
-\\
-\hline
-\end{tabular}
-\end{table}
-
-本文方法取得 $91.06\%\pm0.29\%$ 的 Accuracy 和 $91.08\%\pm0.21\%$ 的 Macro-F1。相较时域门控，两项指标分别提高 1.22 和 1.39 个百分点；相较隐空间跨谱，分别提高 1.02 和 1.11 个百分点。本文方法取得更高的平均结果，并明显降低了不同随机种子之间的性能波动，但不据此作缺少统计检验支持的显著性结论。
+FL-FD 原论文在其自身的 UP-Fall 处理流程、100 通信轮次和 10 次重复实验下报告了 $99.927\%$ 的二分类 Accuracy 与 $89.769\%$ 的 11 类 Accuracy~\cite{qi2023flfd}。本文复现采用不同的数据处理与训练预算，因此两组数值不作直接比较；最终汇总文件未记录 FL-FD 的 11 类 Macro-F1，表中以“--”表示。
 
 \subsubsection{总体结果讨论}
 
 总体来看，二分类跌倒检测和 11 类活动识别承担不同的验证作用。二分类任务直接对应跌倒预警场景，用于判断模型能否可靠地区分跌倒与非跌倒；11 类任务则通过更细粒度的类别划分，检验模型是否能够学习到更加充分的动作过程和跨模态关系表示。
 
-实验结果表明，完整 IMU 与视频输入使二分类任务接近饱和，而不同融合结构在 11 类任务中的差距更加明显。因此，后续分析主要以 11 类 Accuracy 和 Macro-F1 为依据，并结合三个随机种子下的均值和标准差评价结果波动。
+实验结果表明，完整 IMU 与视频输入使二分类任务接近饱和，而不同融合结构在 11 类任务中的差距更加明显。因此，后续分析主要以 11 类 Accuracy 和 Macro-F1 为依据，并结合五个随机种子及严格未见受试者折叠下的均值和标准差评价结果波动。
 
 为保证主实验结论建立在统一输入、统一数据划分和统一训练预算之上，早期采用不同模态、客户端组织或训练协议的探索性结果不再列入主实验章，也不参与方法间的数值排名。相关实现与原始记录仅作为补充研究材料保留。
 
@@ -2125,32 +1953,24 @@ FL-FD
 
 总体实验结果表明，不同融合结构在二分类任务中的性能较为接近，而在 11 类细粒度活动识别任务中表现出更明显的差异。为进一步分析这些差异的来源，本节分别考察基础融合方式和频域建模对象。
 
-需要说明的是，本节属于设计选择比较，而不是严格的模块递进消融。直接拼接与时域门控用于比较基础融合方式；单模态频域、隐空间跨谱和本文方法则用于比较频域信息在不同表示层面的组织方式。各方法使用相同的输入模态、时序编码器、分类头和联邦训练预算，仅改变待分析的融合结构或频域建模对象。
+需要说明的是，本节属于方法精炼阶段的设计选择比较，而不是最新统一协议基线复跑的一部分，也不是严格的模块递进消融。该阶段使用三种随机种子，直接拼接与时域门控用于比较基础融合方式；单模态频域、隐空间跨谱和本文方法则用于比较频域信息在不同表示层面的组织方式。各方法在该阶段使用相同的输入模态、时序编码器、分类头和联邦训练预算，仅改变待分析的融合结构或频域建模对象。
 
 不同方法的结构差异及其 11 类识别结果如表~\ref{tab:fusion_frequency_comparison} 所示。
 
 \begin{table*}[t]
 \centering
-\caption{不同融合方式与频域建模对象在 11 类任务上的比较}
+\caption{方法精炼阶段不同融合方式与频域建模对象在 11 类任务上的比较}
 \label{tab:fusion_frequency_comparison}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.20}
-\begin{tabular}{
-p{0.10\textwidth}
-p{0.13\textwidth}
-p{0.17\textwidth}
-p{0.20\textwidth}
-cc
-}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcc}
 \hline
 方法
 &
 基础融合方式
 &
 频域建模对象
-&
-主要结构特点
 &
 Accuracy(\%)
 &
@@ -2164,8 +1984,6 @@ Macro-F1(\%)
 &
 无
 &
-将 IMU 与视频段级表示直接组合，不显式建模模态贡献变化
-&
 88.82$\pm$1.75
 &
 88.74$\pm$1.81
@@ -2176,8 +1994,6 @@ Macro-F1(\%)
 动态门控融合
 &
 无
-&
-根据模态自身表示、逐元素交互和绝对差异动态调节 IMU 信息
 &
 89.84$\pm$1.60
 &
@@ -2190,8 +2006,6 @@ Macro-F1(\%)
 &
 各模态内部频域
 &
-分别增强 IMU 和视频模态内部的频域表示，不显式构造跨模态频域关系
-&
 89.84$\pm$1.60
 &
 89.68$\pm$1.62
@@ -2203,27 +2017,23 @@ Macro-F1(\%)
 &
 高维隐特征
 &
-直接在 IMU 与视频隐表示之间计算跨模态频谱关系
-&
 90.04$\pm$1.44
 &
 89.97$\pm$1.43
 \\
 
-本文方法
+受控频域残差
 &
 动态门控融合
 &
 运动变化序列
-&
-在运动变化层面构造归一化复交叉频谱，并通过受控残差注入时域主干
 &
 91.06$\pm$0.29
 &
 91.08$\pm$0.21
 \\
 \hline
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 \subsubsection{基础融合方式比较}
@@ -2232,7 +2042,7 @@ Macro-F1(\%)
 
 直接拼接能够保留两种模态的完整段级表示，但对所有样本和动作片段采用相同的融合形式。当不同模态在某一动作阶段中的判别能力存在差异时，模型只能依赖后续分类层隐式调整各模态信息，缺少明确的动态控制机制。
 
-时域门控进一步利用 IMU 表示、视频表示、两者的逐元素交互及绝对差异生成门控权重。该结构允许模型根据具体样本和动作阶段调节 IMU 信息的注入程度，使不同模态的作用不再保持固定。在当前统一协议下，该动态融合方式相较简单拼接取得了更高的 11 类平均识别结果，因此本文将其作为后续频域建模方案的基础表示结构。
+时域门控进一步利用 IMU 表示、视频表示、两者的逐元素交互及绝对差异生成门控权重。该结构允许模型根据具体样本和动作阶段调节 IMU 信息的注入程度，使不同模态的作用不再保持固定。在方法精炼阶段的统一协议下，该动态融合方式相较简单拼接取得了更高的 11 类平均识别结果，因此本文将其作为后续频域建模方案的基础表示结构。
 
 同时，时域门控的标准差略低于直接拼接，说明动态调节模态贡献在当前实验中表现出相对稳定的趋势。基于这一结果，本文将时域门控作为后续各种频域建模方案的共同基础主干。
 
@@ -2256,7 +2066,7 @@ Macro-F1(\%)
 
 \subsubsection{运动变化交叉频谱分析}
 
-本文方法将频域建模对象由高维隐表示转移到 IMU 运动变化序列和视频帧间运动变化序列，并通过时间对齐、局部片段划分和归一化复交叉频谱描述不同动作阶段中的联合频率响应。相较隐空间跨谱，本文方法的 Accuracy 和 Macro-F1 分别提高 1.02 和 1.11 个百分点，说明在当前统一协议下，运动变化层面的交叉频谱取得了更高的平均细粒度识别性能。
+本文方法将频域建模对象由高维隐表示转移到 IMU 运动变化序列和视频帧间运动变化序列，并通过时间对齐、局部片段划分和归一化复交叉频谱描述不同动作阶段中的联合频率响应。相较隐空间跨谱，本文方法的 Accuracy 和 Macro-F1 分别提高 1.02 和 1.11 个百分点，说明在方法精炼阶段的统一协议下，运动变化层面的交叉频谱取得了更高的平均细粒度识别性能。
 
 基础融合方式比较显示，动态时域门控在当前 11 类任务中优于直接拼接。单模态频域实验进一步说明，单纯增加频域信息不足以稳定改善性能，频域特征需要围绕有效的跨模态关系进行组织。隐空间跨谱取得一定提升，提示跨模态频域交互具有潜在价值，但其高维建模对象可能混合不同来源的语义信息。
 
@@ -2266,7 +2076,7 @@ Macro-F1(\%)
 
 前述实验主要比较不同融合方式和频域建模对象，属于设计选择分析。本节进一步围绕本文完整模型内部的关键组成部分进行严格消融，以区分运动变化交叉频谱描述和受控频域残差融合各自的作用。
 
-本文将时域门控主干作为共同基础，在此基础上依次引入运动变化交叉频谱描述和受控残差机制。所有消融配置使用相同的数据划分、模态编码器、分类头、通信轮数和随机种子，仅调整频域分支的构造与注入方式。考虑到二分类任务已接近性能饱和，本节主要在 11 类细粒度活动识别任务上开展实验。
+本文将时域门控主干作为共同基础，在此基础上依次引入运动变化交叉频谱描述和受控残差机制。以下消融表属于方法精炼阶段，使用三种随机种子；各配置使用相同的数据划分、模态编码器、分类头和通信预算，仅调整频域分支的构造与注入方式。最新五种子复跑的联邦基线和严格未见受试者结果在前文单独报告。考虑到二分类任务已接近性能饱和，本节主要在 11 类细粒度活动识别任务上开展实验。
 
 \subsubsection{消融配置}
 
@@ -2397,17 +2207,50 @@ b_s,
 
 四种配置的平均结果表现为“普通注入约等于完整方法，高于去除 RMS，高于时域主干”。本文方法的主要实验依据来自运动变化交叉频谱本身；受控残差主要承担限制分支幅值和减小随机波动的作用，不作为平均性能显著优于直接注入的依据。
 
+\subsection{频域敏感性、个性化与外部方法复现分析}
+
+最新复跑进一步考察频域离散化设置对 11 类识别结果的影响。以下结果均采用 FedAvg 训练的受控频域残差模型和 5 个随机种子，默认设置为 4 个片段、每段长度 8、矩形窗并保留 DC 分量。
+
+\begin{table*}[t]
+\centering
+\caption{频域离散化设置敏感性分析}
+\label{tab:spectral_sensitivity}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc}
+\hline
+设置 & 变更内容 & Accuracy(\%) & Macro-F1(\%) \\
+\hline
+segments1 & 片段数为 1 & 90.73$\pm$1.64 & 90.67$\pm$1.58 \\
+segments2 & 片段数为 2 & 89.76$\pm$2.13 & 89.77$\pm$2.11 \\
+segments8 & 片段数为 8 & 90.98$\pm$1.00 & 91.01$\pm$0.93 \\
+fft16 & FFT 长度为 16 & 90.37$\pm$2.34 & 90.37$\pm$2.32 \\
+fft32 & FFT 长度为 32 & 90.37$\pm$1.64 & 90.34$\pm$1.68 \\
+hann & Hann 窗 & 91.10$\pm$1.40 & 91.03$\pm$1.31 \\
+hamming & Hamming 窗 & 91.10$\pm$0.92 & 91.07$\pm$0.87 \\
+dropdc & 去除 DC 分量 & 90.98$\pm$1.25 & 90.94$\pm$1.24 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+结果显示，片段数和 FFT 长度会同时影响平均性能和随机波动，但不同窗函数及 DC 分量处理的差异相对有限。因此，默认的四片段、每段长度 8 的设置作为主实验配置，敏感性结果用于说明频域离散化选择对模型的影响范围，不据此宣称某一设置具有普遍最优性。
+
+在个性化实验中，FedPer 仅更新本地分类头的严格未见受试者 11 类结果为 $46.42\%\pm7.46\%$ Accuracy 和 $44.04\%\pm7.19\%$ Macro-F1。该结果与参与客户端验证中的 FedPer 时域门控主干不属于同一评估协议，不能直接混合排名。
+
+TinyCFL 与 FL-FD 的复现数值、输入表示差异和可比性边界已在表~\ref{tab:external_reproduction_results} 中单独报告，本节不再重复排列，也不将其与频域敏感性结果混合作数值排名。
+
 \subsection{训练稳定性与计算开销分析}
 
 前述实验主要从最终分类性能角度评价不同结构。本节进一步从随机种子波动、训练收敛过程、频域残差实际启用程度以及模型计算与通信开销等方面，对本文方法进行补充分析。该部分不用于重复强调分类结果，而是用于判断性能变化是否伴随明显的训练不稳定或部署成本增加。
 
 \subsubsection{随机种子稳定性与收敛特征}
 
-联邦训练同时受到客户端采样、模型初始化和本地数据异质性的影响，仅报告多个随机种子的平均结果可能掩盖个别实验中的性能波动。因此，本文进一步列出核心消融配置在三个随机种子下的 11 类识别结果，如表~\ref{tab:seed_level_results} 所示。
+联邦训练同时受到客户端采样、模型初始化和本地数据异质性的影响，仅报告平均结果可能掩盖个别实验中的性能波动。表~\ref{tab:seed_level_results} 保留方法精炼阶段三个随机种子的逐种子结果；最新统一协议复跑的五种子波动则由前文总体表和严格未见受试者表报告。
 
 \begin{table*}[t]
 \centering
-\caption{核心消融配置在不同随机种子下的 11 类识别结果}
+\caption{方法精炼阶段核心消融配置在三个随机种子下的 11 类识别结果}
 \label{tab:seed_level_results}
 \small
 \setlength{\tabcolsep}{6pt}
@@ -2526,10 +2369,10 @@ z_{\mathrm{base}}
 
 \begin{table}[htbp]
 \centering
-\caption{完整方法中频域残差分支的统计结果}
+\caption{方法精炼阶段完整方法中频域残差分支的统计结果}
 \label{tab:residual_statistics}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
+\small
+\setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lcc}
 \hline
@@ -2548,6 +2391,12 @@ z_{\mathrm{base}}
 
 训练结束后，$\beta$ 和有效残差比例均接近零，说明完整方法中的频域分支被限制为幅值较小的辅助修正项，模型主体仍主要依赖时域门控表示。因此，频域特征有效性的直接证据主要来自普通频域注入配置；完整方法体现的是更保守的残差利用方式，而不是更大的频域贡献。
 
+\subsubsection{最终方案选择}
+
+普通频域注入与完整受控残差结构体现了两种不同的融合取向：前者将频域投影直接加入时域表示，更有利于充分利用交叉频谱信息；后者通过层归一化、RMS 尺度对齐和有界系数限制频域分支对时域主干的扰动。方法精炼阶段中，普通频域注入的 Accuracy 和 Macro-F1 分别为 $91.26\%\pm0.76\%$ 和 $91.19\%\pm0.72\%$，完整受控残差结构分别为 $91.06\%\pm0.29\%$ 和 $91.08\%\pm0.21\%$。完整结构的平均 Accuracy 仅低 0.20 个百分点，但 Accuracy 标准差由 $0.76\%$ 降至 $0.29\%$；其三个随机种子中的最低 Accuracy 为 $90.85\%$，高于普通注入的 $90.24\%$。
+
+基于上述权衡，本文最终选择完整受控残差结构作为所提方案。该选择并非建立在平均性能更高的假设上，而是基于以下考虑：第一，受控残差与本文将交叉频谱定位为“时域主干辅助信息”的方法假设一致；第二，在当前方法精炼实验中，其较小的标准差和较高的最低种子结果表明输出对随机初始化和客户端采样变化更不敏感；第三，显式的尺度对齐和有界系数使频域分支的注入幅度具有清晰约束，便于解释其对基础表示的作用。普通频域注入仍作为证明交叉频谱具有额外判别信息的重要对照，但不作为最终模型。鉴于该比较仅包含三个随机种子，本文将上述结论限定为方案选择依据，不作统计显著性推断。
+
 \subsubsection{模型参数与推理开销}
 
 本文方法相较基础时域门控模型增加了运动变化序列处理、短序列 rFFT、交叉频谱计算、频域投影、层归一化和残差控制。为了评价这些结构对模型部署成本的影响，本文统计各方法的可学习参数量、FP32 参数存储量以及 CPU 和 GPU 上的单样本推理时间。
@@ -2561,7 +2410,7 @@ z_{\mathrm{base}}
 \small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{lccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
 \hline
 方法 & 可训练参数量 & 参数增量 & FP32 参数存储量（MiB） & CPU 时延（ms） & GPU 时延（ms） \\
 \hline
@@ -2570,7 +2419,7 @@ z_{\mathrm{base}}
 去除尺度对齐 & 500268 & +1665（+0.33\%） & 1.908 & 9.837 & 0.944 \\
 完整方法 & 500268 & +1665（+0.33\%） & 1.908 & 8.721 & 1.004 \\
 \hline
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 完整方法只增加 1665 个参数，参数增量约为 $0.33\%$，FP32 参数存储增量很小。频谱与张量运算使单样本推理时延上升，因此不能将其表述为推理开销几乎不变。在 NVIDIA L20 上，完整方法的 GPU 时延约为 1.004~ms；该结果不代表树莓派或真实家庭边缘设备上的运行时延。表中的 1.902 和 1.908 为 FP32 参数存储量，并非实际模型检查点文件大小。
@@ -2588,14 +2437,14 @@ z_{\mathrm{base}}
 \small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{lccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
 \hline
 方法 & 单次模型量（MB） & 每轮上传量（MB） & 每轮下发量（MB） & 每轮总量（MB） & 50 轮总量（MB） \\
 \hline
 时域主干 & 1.994 & 23.933 & 1.994 & 25.927 & 1296.37 \\
 完整方法 & 2.001 & 24.013 & 2.001 & 26.014 & 1300.70 \\
 \hline
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
 本文按照每轮全局模型逻辑广播一次、12 个客户端分别上传一次进行统计。若将服务器向每个客户端的下发均计为独立点对点流量，实际网络下行流量应按照参与客户端数量重新计算。完整方法不增加通信轮次和通信步骤，但由于模型参数量略有增加，50 轮逻辑通信总量比时域主干略高。
@@ -2604,13 +2453,15 @@ z_{\mathrm{base}}
 
 完整方法以很小的参数增量换取更低的随机种子波动，但频谱和张量运算增加了单样本推理时延，模型参数增加也带来小幅通信增量。
 
-\subsection{最终独立测试集验证}
+% 早期 Trial3 非统一协议扩展结果保留在实验档案中，不纳入当前正文输出。
+\iffalse
+\subsection{历史 Trial3 独立测试补充}
 
-开发阶段的实验结果均以第二试验划分作为验证集，并据此完成模型选择。为进一步检验本文方法是否过度依赖开发阶段验证集，本节将第三试验划分作为最终独立测试集进行评价。该划分在前述模型设计、参数调整和消融分析过程中均不参与训练与选模。
+以下 Trial3 结果属于早期方法精炼阶段的历史补充，不作为当前主结果，也不与最新严格未见受试者结果混合。旧划分在前述模型设计、参数调整和选模过程中不参与训练。
 
-最终测试阶段使用第一和第二试验划分共同训练模型，并在第三试验划分上进行测试。除训练数据范围发生变化外，客户端划分方式、联邦聚合算法、通信轮数、分类头和随机种子均与开发阶段保持一致。本文分别对二分类跌倒检测和 11 类细粒度活动识别任务进行评价，并报告三个随机种子下 Accuracy 和 Macro-F1 的均值与标准差。
+该历史结果仅用于保留已有实验记录；最新严格未见受试者结果见后文。
 
-最终独立测试结果如表~\ref{tab:heldout_test_results} 所示。
+历史独立测试结果如表~\ref{tab:heldout_test_results} 所示。
 
 \begin{table}[htbp]
 \centering
@@ -2704,24 +2555,79 @@ Macro-F1 变化
 
 最终独立测试未出现明显性能退化。第三试验划分指标高于第二试验划分可能与两个试验划分的样本难度和类别组成差异有关，不能解释为模型在测试阶段进一步提升。该结果仅用于检验本文方法在当前 UP-Fall 试验划分下的表现，不代表真实居家环境中的普遍泛化能力。
 
+\fi
+\subsection{严格未见受试者测试}
+
+最新统一协议复跑采用严格的 5 折外层受试者划分。每折使用 12 名受试者训练、3 名完全未见受试者测试；测试受试者不参与模型选择、早停或超参数调整。每个方法、任务、外层折和随机种子独立运行，因此每个严格测试配置包含 25 个结果。主要非 SCAFFOLD 比较采用 Adam、学习率 $0.001$；SCAFFOLD 的实现协议差异在表中保留。
+
+\begin{table*}[t]
+\centering
+\caption{严格未见受试者条件下的二分类与 11 类识别结果}
+\label{tab:strict_heldout_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc}
+\hline
+\multirow{2}{*}{训练方式或策略} & \multirow{2}{*}{模型结构}
+& \multicolumn{2}{c}{二分类跌倒检测（\%）}
+& \multicolumn{2}{c}{11 类活动识别（\%）} \\
+\cline{3-6}
+& & Accuracy & Macro-F1 & Accuracy & Macro-F1 \\
+\hline
+集中式训练 & 受控频域残差 & 98.45$\pm$2.00 & 98.44$\pm$2.02 & 76.21$\pm$7.21 & 75.57$\pm$7.43 \\
+FedAvg & 时域门控主干 & 98.30$\pm$1.54 & 98.28$\pm$1.56 & 78.42$\pm$5.20 & 78.16$\pm$5.37 \\
+FedAvg & 受控频域残差 & 98.58$\pm$1.65 & 98.57$\pm$1.67 & 79.11$\pm$4.31 & 78.92$\pm$4.31 \\
+FedProx & 时域门控主干 & 98.17$\pm$1.75 & 98.15$\pm$1.77 & 77.61$\pm$5.46 & 77.36$\pm$5.34 \\
+SCAFFOLD & 时域门控主干 & 88.72$\pm$2.45 & 88.64$\pm$2.59 & 59.13$\pm$4.56 & 56.06$\pm$5.39 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+SCAFFOLD 沿用 SGD、学习率 $10^{-2}$ 的实现协议，其他行采用 Adam、学习率 $10^{-3}$。为补充与跌倒检出和误报控制更直接相关的评价，表~\ref{tab:strict_clinical_metrics} 给出严格未见受试者条件下采用 FedAvg 训练的受控频域残差模型的二分类样本级指标。
+
+\begin{table*}[t]
+\centering
+\caption{严格未见受试者条件下的跌倒检测相关指标}
+\label{tab:strict_clinical_metrics}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lclc}
+\hline
+指标 & 均值$\pm$标准差 & 指标 & 均值$\pm$标准差 \\
+\hline
+敏感度（跌倒召回率，\%） & 97.96$\pm$2.79 & 特异度（\%） & 99.10$\pm$1.35 \\
+阳性预测值（PPV，\%） & 98.93$\pm$1.56 & 阴性预测值（NPV，\%） & 98.34$\pm$2.24 \\
+平衡准确率（\%） & 98.53$\pm$1.73 & Matthews 相关系数 & 0.972$\pm$0.033 \\
+ROC 曲线下面积 & 0.995$\pm$0.010 & PR 曲线下面积 & 0.992$\pm$0.015 \\
+每 100 个非跌倒样本的误报数 & 0.90$\pm$1.35 & 每 100 个跌倒样本的漏检数 & 2.04$\pm$2.79 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+跌倒检测研究通常将敏感度、PPV 和跌倒类 F1 作为反映检出能力与报警可信度的核心指标，并在连续监护条件下进一步报告单位时间误报数和检测延迟~\cite{broadley2018realworld,palmerini2020realfalls}。本文当前协议按固定窗口进行分类，因此表中报告样本级敏感度、PPV、误报与漏检负担；单位时间误报数和检测延迟需要基于连续时序事件另行统计。
+
+严格测试中，采用 FedAvg 训练的受控频域残差模型取得 $79.11\%\pm4.31\%$ 的 Accuracy 和 $78.92\%\pm4.31\%$ 的 Macro-F1，略高于采用 FedAvg 或 FedProx 训练的时域门控主干。与参与客户端验证中的 $91.34\%\pm1.09\%$ Accuracy 相比，严格测试结果明显降低，说明跨受试者泛化是 11 类任务的主要难点。
+
 \subsubsection{混淆矩阵与类别级分析}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.6\textwidth]{figures/multiclass_confusion_matrix_cn.png}
-\caption{完整方法在开发验证集上的 11 类行归一化混淆矩阵（三个随机种子聚合）}
+\includegraphics[width=0.84\textwidth]{figures/multiclass_confusion_matrix_cn.png}
+\caption{开发验证集上的 11 类行归一化混淆矩阵（三个随机种子聚合）}
 \label{fig:multiclass_confusion_matrix}
 \end{figure*}
 
-图~\ref{fig:multiclass_confusion_matrix} 按照 UP-Fall 活动编号依次使用向前跌倒（手撑）、向前跌倒（膝着地）、向后跌倒、侧向跌倒、坐姿跌落（空椅）、行走、站立、坐姿、捡拾物品、跳跃和躺卧等真实类别名称。向后跌倒的 F1 为 $68.8\%$，是当前结果中最难识别的类别，其中 $20.0\%$ 被识别为坐姿跌落（空椅）；坐姿跌落（空椅）的 F1 为 $75.0\%$，其中 $22.2\%$ 被识别为向后跌倒。其余错误也主要集中在跌倒子类之间，六类日常活动的整体识别率相对较高。
+图~\ref{fig:multiclass_confusion_matrix} 按照 UP-Fall 活动编号依次使用向前跌倒（手撑）、向前跌倒（膝着地）、向后跌倒、侧向跌倒、坐姿跌落（空椅）、行走、站立、坐姿、捡拾物品、跳跃和躺卧等真实类别名称。向后跌倒的 F1 为 $68.8\%$，是该方法精炼结果中最难识别的类别，其中 $20.0\%$ 被识别为坐姿跌落（空椅）；坐姿跌落（空椅）的 F1 为 $75.0\%$，其中 $22.2\%$ 被识别为向后跌倒。其余错误也主要集中在跌倒子类之间，六类日常活动的整体识别率相对较高。
 
 \subsection{结果讨论与局限性}
 
 \subsubsection{主要实验结果讨论}
 
-二分类任务的 Accuracy 已接近饱和，因此主要用于验证跌倒预警可用性；11 类任务对动作细节的区分要求更高，更适合分析融合结构差异。修正后的运动变化交叉频谱使普通注入和完整方法相较时域主干分别提高约 1.42 和 1.22 个 Accuracy 百分点，表明该频域描述包含额外判别信息。
+二分类任务的 Accuracy 已接近饱和，因此主要用于验证跌倒检出与误报控制能力；11 类任务对动作细节的区分要求更高，更适合分析融合结构差异。最新参与客户端复跑中，采用 FedAvg 训练的受控频域残差模型取得 $91.34\%\pm1.09\%$ 的 Accuracy 和 $91.31\%\pm1.10\%$ 的 Macro-F1；严格未见受试者测试中相应结果为 $79.11\%\pm4.31\%$ 和 $78.92\%\pm4.31\%$。方法精炼阶段的消融结果还表明，运动变化交叉频谱相较时域主干能够提供额外判别信息。
 
-普通注入取得最高的平均 Accuracy 和 Macro-F1，完整方法则取得最低的随机种子标准差。去除 RMS 后的 Accuracy 比完整方法低 0.61 个百分点，说明 RMS 对齐具有一定正向作用，但不是决定性因素。完整方法中的 $\beta$ 和残差比例均极小，频域分支主要作为小幅辅助修正。现有结果不能证明受控残差在平均性能上优于直接注入，其主要作用是限制频域分支幅值并减小随机波动。
+在方法精炼阶段，普通频域直接注入取得最高的平均 Accuracy 和 Macro-F1，完整方法则取得较小的随机波动和较高的最低种子结果。去除 RMS 后的 Accuracy 低于完整方法，说明 RMS 对齐具有一定作用，但不是决定性因素。完整方法中的 $\beta$ 和残差比例均较小，频域分支主要作为小幅辅助修正。综合平均性能损失较小、随机波动较低以及注入幅值可控等因素，本文最终采用完整受控残差结构；这一选择强调融合过程的可控性和结果一致性，不表示其平均性能显著优于直接注入。
 
 \subsubsection{实验结论的适用边界}
 
@@ -2739,22 +2645,18 @@ Macro-F1 变化
 
 \subsubsection{统计与分析局限}
 
-本文通过三个随机种子报告实验均值和标准差，以降低单次训练结果的偶然性。但三个随机种子的实验规模仍较有限，当前结果主要用于观察性能趋势，不足以支持过强的统计显著性结论。
+最新统一复跑通过五个随机种子报告参与客户端结果，并通过五折乘五种子报告严格未见受试者结果；方法精炼阶段的结构消融仍保留三个随机种子。上述实验用于观察性能趋势和结果波动，不足以支持缺少统计检验的显著性结论。
 
-不同方法之间的平均差异接近随机种子波动范围，且仅使用三个随机种子，因此本文仅报告平均趋势与标准差，不作统计显著性结论。类别级分析显示错误主要集中在跌倒子类之间，训练曲线和残差统计则进一步说明完整方法没有明显收敛速度优势，且频域分支实际幅值很小。
+不同方法之间的平均差异仍可能受到数据划分、优化器协议和随机种子的共同影响，因此本文仅报告平均趋势与标准差，不作统计显著性结论。类别级分析显示错误主要集中在跌倒子类之间，方法精炼阶段的训练曲线和残差统计则说明完整方法没有明显收敛速度优势，且频域分支实际幅值较小。
 
-综合而言，二分类任务验证了跌倒预警能力，11 类任务揭示了不同融合结构的差异。修正后的运动变化交叉频谱提供了额外判别信息；普通注入取得最高平均结果，完整方法表现出最低随机波动。上述结论限定于当前数据集、完整模态输入和模拟联邦协议。
+综合而言，二分类任务验证了跌倒与非跌倒的总体可分性，11 类任务揭示了跨受试者泛化和融合结构差异。运动变化归一化复交叉频谱提供了额外判别信息；方法精炼阶段的普通频域直接注入取得较高平均结果，完整受控残差结构表现出较小的随机波动和较高的最低种子结果。基于这一性能与稳定性权衡，本文最终选择完整受控残差结构作为所提方案。最新严格测试表明，跨受试者泛化仍是主要挑战。上述结论限定于当前数据集、输入协议和实验联邦设置。
 
 \section{结论}
-% argument is your BibTeX string definitions and bibliography database(s)
-%\bibliography{IEEEabrv,../bib/paper}
-%
 
-\bibliographystyle{IEEEtran.bst}
-\bibliography{forecastSleep}
+本文面向用户级联邦多模态跌倒检测问题，构建了以 IMU 运动序列和预提取视频特征为输入的时域融合模型，并在此基础上引入运动变化对齐的归一化复交叉频谱描述。该描述将频域建模对象从单一模态或高维隐空间转移到具有共同运动含义的跨模态变化序列，再通过频域投影与时域表示进行融合。
 
-\vfill
-\end{CJK*}
-\end{document}
+最新统一复跑包含 405 组有效结果和五个随机种子。参与客户端验证中，采用 FedAvg 训练的受控频域残差模型在 11 类任务上取得 $91.34\%\pm1.09\%$ 的 Accuracy 和 $91.31\%\pm1.10\%$ 的 Macro-F1；严格未见受试者测试中取得 $79.11\%\pm4.31\%$ 的 Accuracy 和 $78.92\%\pm4.31\%$ 的 Macro-F1。方法精炼阶段的消融结果支持运动变化交叉频谱具有额外判别价值。虽然普通频域注入的平均结果略高，但完整受控残差结构的随机波动更小、最低种子结果更高，并能够显式限制频域分支的注入幅值。因此，本文最终采用完整受控残差结构，同时不声称其平均性能显著优于普通直接注入。
 
+实验还表明，频域片段数和 FFT 长度会影响 11 类识别结果，联邦基线之间存在明显差异，严格未见受试者结果低于参与客户端验证结果。模型复杂度分析显示，频域分支带来的参数增量较小，但会增加单样本 CPU 和 GPU 推理时间。外部方法复现结果按本文实验设置单独报告；FL-FD 的 11 类 Macro-F1 因最终汇总文件未记录而保留为缺失项。
 
+本文的结论仅适用于当前 UP-Fall 数据、完整 IMU 与视频特征输入以及所采用的用户级联邦实验协议。后续工作需要进一步核对外部基线的完整指标，并在更多数据集、真实端侧设备和更复杂的模态质量变化条件下验证模型。

@@ -231,6 +231,11 @@ def run_robustness_suite(
     output_dir.mkdir(parents=True, exist_ok=True)
     payload = {
         "source_run": str(run_dir),
+        "run_profile": config.get("run_profile"),
+        "method": config.get("method"),
+        "variant": config.get("variant"),
+        "optimizer": config.get("optimizer"),
+        "learning_rate": config.get("learning_rate"),
         "protocol_dir": str(protocol_dir),
         "eval_split": eval_split,
         "seed": seed,
@@ -244,4 +249,3 @@ def run_robustness_suite(
         json.dumps(clean_predictions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return payload
-

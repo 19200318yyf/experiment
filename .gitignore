@@ -79,6 +79,7 @@ nohup.out
 /FL-FD Federatedlearning-based fall detection with multimodaldatafusion.pdf
 
 # LaTeX temporary files
+.latex-build/
 *.aux
 *.bbl
 *.bcf
