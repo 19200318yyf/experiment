@@ -1,0 +1,8 @@
+{
+  "methods": ["MACSF", "时域门控主干"],
+  "modalities": ["video_missing", "imu_missing"],
+  "noise": ["gaussian"],
+  "time_shift_steps": [-8, -4, -2, 0, 2, 4, 8],
+  "training": false,
+  "note": "使用已完成的同协议 checkpoint 和固定扰动计划；不同方法使用相同样本、种子与扰动。"
+}

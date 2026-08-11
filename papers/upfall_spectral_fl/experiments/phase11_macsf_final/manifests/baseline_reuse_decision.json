@@ -1,0 +1,14 @@
+{
+  "status": "PENDING_SERVER_AUDIT",
+  "rules": {
+    "temporal_gate": "REUSE_MAIN only when fold, seed, task, optimizer protocol, round50 checkpoint and per-sample probabilities are compatible; otherwise enqueue E2B",
+    "feature_concat": "REUSE_MAIN when Phase10 participating evidence is protocol-compatible; rerun only if the compatibility audit fails",
+    "fedprox_scaffold": "REUSE_SUPPLEMENT",
+    "fedper_local_only": "REUSE_SUPPLEMENT",
+    "tinycfl_flfd": "REUSE_SUPPLEMENT as externally adapted routes; do not mix into the MACSF core ranking table",
+    "literature_only_methods": "LITERATURE_ONLY"
+  },
+  "resolved_training_jobs": 110,
+  "conditional_e2b_jobs": 0,
+  "notes": "No Phase9 or Phase10 artifact was modified while preparing this manifest."
+}

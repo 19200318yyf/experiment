@@ -1,0 +1,7 @@
+{
+  "status": "TO_BE_FILLED_ON_SERVER",
+  "participating": "protocol_dev_v2_fallpos",
+  "strict_heldout_pattern": "protocol_subject_heldout_strict_fold{fold}_v1_fallpos",
+  "folds": 5,
+  "subject_disjoint_required": true
+}

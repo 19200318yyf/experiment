@@ -1,0 +1,11 @@
+{
+  "base_method_paper": "MACSF",
+  "base_method_internal": "A4PL",
+  "variants": [
+    {"method_internal": "A4PLU", "description": "未归一化复交叉频谱，保留实部和虚部"},
+    {"method_internal": "A4PLR", "description": "归一化复交叉频谱，仅保留实部"}
+  ],
+  "task": "multiclass",
+  "seeds": [42, 43, 44, 45, 46],
+  "fusion": "plain_direct_addition"
+}

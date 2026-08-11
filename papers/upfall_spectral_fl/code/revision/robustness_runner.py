@@ -18,7 +18,7 @@ from revision.unified_runner import Phase10Dataset, load_samples, phase10_collat
 
 MISSING_RATES = (0.25, 0.50, 0.75, 1.00)
 SNR_LEVELS_DB = (20.0, 10.0, 5.0)
-TIME_OFFSETS = (-8, -4, -2, 2, 4, 8)
+TIME_OFFSETS = (-8, -4, -2, 0, 2, 4, 8)
 
 
 def stable_event_seed(base_seed: int, event_id: str, condition: str) -> int:
@@ -43,7 +43,9 @@ def load_trained_model(run_dir: Path, device: torch.device) -> tuple[torch.nn.Mo
         int(task["num_classes"]),
         spectral_options=_spectral_options(config),
     ).to(device)
-    checkpoint_path = run_dir / "model.pt"
+    checkpoint_path = run_dir / "round50_checkpoint.pt"
+    if not checkpoint_path.exists():
+        checkpoint_path = run_dir / "model.pt"
     if not checkpoint_path.exists():
         checkpoint_path = run_dir / "best_model.pt"
     if not checkpoint_path.exists():

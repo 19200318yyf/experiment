@@ -58,6 +58,9 @@ class RunnerConfig:
     spectral_fft_length: int | None = None
     spectral_window: str = "rectangular"
     spectral_keep_dc: bool = True
+    # Keep the historical default for Phase10, while Phase11 can request
+    # Macro-F1 selection explicitly for the 11-class task.
+    selection_metric: str = "accuracy"
 
 
 class Phase10Dataset(Dataset):
@@ -268,6 +271,13 @@ def run_unified_experiment(
     if config.method == "scaffold" and config.optimizer != "sgd":
         raise ValueError("SCAFFOLD uses SGD because its control update assumes a fixed local step size")
 
+    if config.selection_metric not in {"accuracy", "macro_f1"}:
+        raise ValueError("selection_metric must be accuracy or macro_f1")
+
+    def selection_score(metrics: dict) -> float:
+        key = "macro_f1" if config.selection_metric == "macro_f1" else "accuracy"
+        return float(metrics.get(key, 0.0))
+
     set_seed(config.seed)
     task = resolve_task(config.task)
     num_classes = int(task["num_classes"])
@@ -332,7 +342,7 @@ def run_unified_experiment(
                     optimizer.step()
             if config.eval_split == "val":
                 metrics, _ = evaluate_model(model, eval_loader, device, num_classes, label_meta)
-                score = float(metrics["accuracy"])
+                score = selection_score(metrics)
                 history.append({"round": round_index + 1, "val_accuracy": score})
                 if score > best_score:
                     best_score = score
@@ -452,8 +462,14 @@ def run_unified_experiment(
                     )
                 else:
                     metrics, _ = evaluate_model(model, eval_loader, device, num_classes, label_meta)
-                score = float(metrics["accuracy"])
-                history.append({"round": round_index + 1, "val_accuracy": score, "picked_clients": picked})
+                score = selection_score(metrics)
+                history.append({
+                    "round": round_index + 1,
+                    "val_accuracy": float(metrics.get("accuracy", 0.0)),
+                    "val_macro_f1": float(metrics.get("macro_f1", 0.0)),
+                    "selection_score": score,
+                    "picked_clients": picked,
+                })
                 if score > best_score:
                     best_score = score
                     best_round = round_index + 1
@@ -463,6 +479,10 @@ def run_unified_experiment(
             if not quiet:
                 print(f"[{config.method}] round={round_index + 1}/{config.rounds}")
 
+    # Preserve the actual final-round state before loading a selected
+    # participating-client checkpoint.  Strict held-out evaluation uses this
+    # final state directly and never selects on test performance.
+    round_end_checkpoint = copy.deepcopy(model.state_dict())
     if config.eval_split == "val" and best_state is not None:
         model.load_state_dict(best_state)
         if config.method == "fedper" and best_local_heads is not None:
@@ -483,6 +503,7 @@ def run_unified_experiment(
         communication,
         checkpoint,
         best_round if config.eval_split == "val" else config.rounds,
+        round_end_checkpoint,
     )
 
 
@@ -495,6 +516,7 @@ def _save_result(
     communication: dict,
     checkpoint: dict[str, torch.Tensor] | None,
     best_round: int | None,
+    round_end_checkpoint: dict[str, torch.Tensor] | None = None,
 ) -> dict:
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     tag = (
@@ -528,4 +550,6 @@ def _save_result(
     )
     if checkpoint is not None:
         torch.save(checkpoint, run_dir / "model.pt")
+    if round_end_checkpoint is not None:
+        torch.save(round_end_checkpoint, run_dir / f"round{config.rounds}_checkpoint.pt")
     return {"run_dir": str(run_dir), "result": result}

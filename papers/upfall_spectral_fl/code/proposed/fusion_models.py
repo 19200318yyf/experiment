@@ -140,10 +140,11 @@ def segment_frequency_coherence(
     fa = torch.fft.rfft(seg_a_windowed, n=fft_length, dim=2)
     fb = torch.fft.rfft(seg_b_windowed, n=fft_length, dim=2)
     if not keep_dc:
-        fa = fa.clone()
-        fb = fb.clone()
-        fa[..., 0] = 0
-        fb[..., 0] = 0
+        # Removing the DC component changes the descriptor dimensionality.  Do
+        # not merely zero it in place: the Phase11 sensitivity experiment must
+        # measure the corresponding projection-input change explicitly.
+        fa = fa[..., 1:]
+        fb = fb[..., 1:]
     cross = fa * fb.conj()
     if descriptor_mode == "unnormalized_complex":
         descriptor = cross
@@ -186,7 +187,8 @@ def build_motion_cross_descriptor(
         b = e_imu.shape[0]
         segment_length = align_steps // num_segments
         n_fft = segment_length if fft_length is None else fft_length
-        return torch.zeros(b, num_segments, 2 * (n_fft // 2 + 1), device=imu.device, dtype=imu.dtype)
+        frequency_bins = n_fft // 2 + 1 - (0 if keep_dc else 1)
+        return torch.zeros(b, num_segments, 2 * frequency_bins, device=imu.device, dtype=imu.dtype)
     return segment_frequency_coherence(
         e_imu,
         e_video,
@@ -576,8 +578,12 @@ class MACSResidualGateCore(nn.Module):
         self.residual_mode = residual_mode
         self.a1_gate = A1GateCore(d_hid, primary="video")
         self.spectral_proj = nn.Linear(freq_dim, d_hid)
-        self.spectral_norm = nn.LayerNorm(d_hid)
-        if residual_mode == "layernorm_direct":
+        # MACSF (the plain/direct mode) deliberately has no post-projection
+        # normalization and no learnable residual coefficient.  Keep these
+        # parameters out of the module entirely so parameter counts reflect the
+        # published computation graph.
+        self.spectral_norm = None if residual_mode == "plain" else nn.LayerNorm(d_hid)
+        if residual_mode in ("plain", "layernorm_direct"):
             self.register_parameter("raw_beta", None)
         else:
             self.raw_beta = nn.Parameter(torch.tensor(0.0))
@@ -620,6 +626,8 @@ class MACSResidualGateCore(nn.Module):
                 return out
             residual = spectral
         else:
+            if self.spectral_norm is None:
+                raise RuntimeError("controlled residual mode requires spectral_norm")
             spectral = self.spectral_norm(self.spectral_proj(q_det))
             beta = self.bounded_beta()
             if self.residual_mode == "no_rms":
@@ -994,7 +1002,13 @@ class MotionAlignedCrossModalSpectralGateFusion(nn.Module):
             raise ValueError("spectral_fft_length must not truncate a segment")
         self.spectral_window = spectral_window
         self.spectral_keep_dc = bool(spectral_keep_dc)
-        self.spectral_descriptor_dim = 2 * (self.spectral_fft_length // 2 + 1)
+        frequency_bins = self.spectral_fft_length // 2 + 1
+        if not spectral_keep_dc:
+            frequency_bins -= 1
+        if frequency_bins < 1:
+            raise ValueError("spectral_keep_dc=False leaves no frequency bins")
+        self.spectral_num_frequency_bins = frequency_bins
+        self.spectral_descriptor_dim = 2 * frequency_bins
         self.encoder = SharedEncoder(d_hid, align_steps)
         if gate_mode == "replace":
             self.gate_core = MACSHighOrderGateCore(d_hid)

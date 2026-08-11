@@ -1,0 +1,11 @@
+{
+  "method_paper": "MACSF",
+  "method_internal": "A4PL",
+  "protocol_pattern": "protocol_subject_heldout_strict_fold{fold}_v1_fallpos",
+  "folds": 5,
+  "seeds": [42, 43, 44, 45, 46],
+  "tasks": ["binary", "multiclass"],
+  "eval_split": "test",
+  "rounds": 50,
+  "checkpoint_rule": "round50_no_test_selection"
+}

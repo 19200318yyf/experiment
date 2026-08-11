@@ -1,0 +1,22 @@
+{
+  "method_paper": "MACSF",
+  "method_internal": "A4PL",
+  "task": "binary_or_multiclass",
+  "protocol_dir": "protocol_dev_v2_fallpos",
+  "eval_split": "val",
+  "seeds": [42, 43, 44, 45, 46],
+  "rounds": 50,
+  "local_epochs": 3,
+  "batch_size": 4,
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "num_clients": 15,
+  "clients_per_round": 12,
+  "aligned_length": 32,
+  "num_segments": 4,
+  "segment_length": 8,
+  "fft_length": 8,
+  "window": "rectangular",
+  "keep_dc": true,
+  "checkpoint_rule": "best_validation_for_participating"
+}

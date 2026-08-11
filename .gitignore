@@ -91,3 +91,37 @@ nohup.out
 *.run.xml
 *.synctex.gz
 *.toc
+
+# Local handoff notes and scratch probes (do not upload to the experiment repo)
+/NEW_SESSION_*/
+/tmp/
+
+# Phase11 runtime products are generated on the server. Keep the directory
+# skeleton and source-controlled templates, but never commit checkpoints,
+# logs, summaries, figures, state or release archives.
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/runs/*
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/summaries/*
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/figures/*
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/logs/*
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/state/*
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/releases/*
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/environment.json
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/code_provenance.json
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/dataset_manifest.json
+papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/split_manifest.json
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/runs/
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/summaries/
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/figures/
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/logs/
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/state/
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/releases/
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/runs/.gitkeep
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/summaries/.gitkeep
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/figures/.gitkeep
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/logs/.gitkeep
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/state/.gitkeep
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/releases/.gitkeep
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/environment.json.example
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/code_provenance.json.example
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/dataset_manifest.json
+!papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/split_manifest.json

@@ -1,0 +1,16 @@
+{
+  "base_method_paper": "MACSF",
+  "base_method_internal": "A4PL",
+  "task": "multiclass",
+  "seeds": [42, 43, 44, 45, 46],
+  "non_default_settings": [
+    {"name": "segments1", "num_segments": 1},
+    {"name": "segments2", "num_segments": 2},
+    {"name": "segments8", "num_segments": 8},
+    {"name": "fft16", "num_segments": 4, "fft_length": 16},
+    {"name": "fft32", "num_segments": 4, "fft_length": 32},
+    {"name": "hann", "num_segments": 4, "window": "hann"},
+    {"name": "hamming", "num_segments": 4, "window": "hamming"},
+    {"name": "dropdc", "num_segments": 4, "keep_dc": false}
+  ]
+}
