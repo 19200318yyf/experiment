@@ -22,9 +22,15 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+PYTHON="${PYTHON:-$REPO_ROOT/.venv/bin/python}"
+if [[ ! -x "$PYTHON" ]]; then
+  echo "python not found: $PYTHON (set PYTHON=... or create $REPO_ROOT/.venv)" >&2
+  exit 1
+fi
+
 cd "$REPO_ROOT"
-python3 "$SCRIPT_DIR/preflight_phase11.py" --require-data --write-manifests
-python3 "$SCRIPT_DIR/build_phase11_queues.py"
+"$PYTHON" "$SCRIPT_DIR/preflight_phase11.py" --require-data --write-manifests
+"$PYTHON" "$SCRIPT_DIR/build_phase11_queues.py"
 
 case "$PROFILE" in
   minimum|recommended|full) ;;
@@ -40,9 +46,9 @@ args=(--gpus "$GPUS" --workers-per-gpu "$WORKERS")
 [[ "$FAIL_FAST" == 1 ]] && args+=(--fail-fast)
 [[ "$RESUME" == 1 ]] && args+=(--resume)
 for queue in "${queues[@]}"; do args+=(--queue "$queue"); done
-python3 "$SCRIPT_DIR/phase11_scheduler.py" "${args[@]}"
+"$PYTHON" "$SCRIPT_DIR/phase11_scheduler.py" "${args[@]}"
 
-python3 "$SCRIPT_DIR/run_robustness_for_completed.py" --require-complete
-python3 "$SCRIPT_DIR/validate_run_artifacts.py" --require-complete
-python3 "$SCRIPT_DIR/summarize_phase11.py" --require-results
+"$PYTHON" "$SCRIPT_DIR/run_robustness_for_completed.py" --require-complete
+"$PYTHON" "$SCRIPT_DIR/validate_run_artifacts.py" --require-complete
+"$PYTHON" "$SCRIPT_DIR/summarize_phase11.py" --require-results
 echo "Phase11 profile $PROFILE completed"

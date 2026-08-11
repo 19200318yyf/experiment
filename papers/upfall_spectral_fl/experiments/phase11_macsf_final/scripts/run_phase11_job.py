@@ -15,7 +15,7 @@ PHASE = Path(__file__).resolve().parents[1]
 REPO = PHASE.parents[3]
 CODE = REPO / "papers" / "upfall_spectral_fl" / "code"
 DATA_ROOT = REPO / "papers" / "upfall_spectral_fl" / "data"
-for path in (CODE, CODE / "baselines", CODE / "proposed", CODE / "revision"):
+for path in (CODE, CODE / "tools", CODE / "baselines", CODE / "proposed", CODE / "revision"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
