@@ -58,9 +58,12 @@ class RunnerConfig:
     spectral_fft_length: int | None = None
     spectral_window: str = "rectangular"
     spectral_keep_dc: bool = True
-    # Keep the historical default for Phase10, while Phase11 can request
+    # Keep the historical default for Phase10, while Phase11/12 can request
     # Macro-F1 selection explicitly for the 11-class task.
     selection_metric: str = "accuracy"
+    # Trial-held-out (same subjects, unseen trial) reuses eval_split=test but
+    # the client IDs necessarily overlap.  Strict subject held-out keeps True.
+    require_disjoint_clients: bool = True
 
 
 class Phase10Dataset(Dataset):
@@ -288,7 +291,7 @@ def run_unified_experiment(
     eval_samples = load_samples(protocol_dir, config.eval_split)
     train_client_ids = {int(sample["client_id"]) for sample in train_samples}
     eval_client_ids = {int(sample["client_id"]) for sample in eval_samples}
-    if config.eval_split == "test" and train_client_ids & eval_client_ids:
+    if config.require_disjoint_clients and config.eval_split == "test" and train_client_ids & eval_client_ids:
         raise AssertionError(
             f"strict held-out protocol leaks client IDs: {sorted(train_client_ids & eval_client_ids)}"
         )

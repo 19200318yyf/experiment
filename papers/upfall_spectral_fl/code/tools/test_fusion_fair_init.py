@@ -141,10 +141,10 @@ def test_descriptor_ablation_modes_keep_shape_and_isolate_factors():
     real_only = segment_frequency_coherence(
         e_imu, e_video, descriptor_mode="normalized_real",
     )
-    assert normalized.shape == raw.shape == real_only.shape == (2, 4, 10)
+    assert normalized.shape == raw.shape == (2, 4, 10)
+    assert real_only.shape == (2, 4, 5)
     assert not torch.allclose(normalized, raw)
-    assert torch.allclose(real_only[..., :5], normalized[..., :5], atol=1e-6)
-    assert torch.count_nonzero(real_only[..., 5:]) == 0
+    assert torch.allclose(real_only, normalized[..., :5], atol=1e-6)
 
 
 def test_descriptor_ablation_variants_use_plain_injection_and_fair_initialization():
@@ -157,9 +157,19 @@ def test_descriptor_ablation_variants_use_plain_injection_and_fair_initializatio
     assert models["A4PL"].descriptor_mode == "normalized_complex"
     assert models["A4PLU"].descriptor_mode == "unnormalized_complex"
     assert models["A4PLR"].descriptor_mode == "normalized_real"
-    for key in ("encoder.imu_conv.conv1.weight", "gate_core.spectral_proj.weight", "classifier.weight"):
+    assert models["A4PL"].spectral_descriptor_dim == 10
+    assert models["A4PLR"].spectral_descriptor_dim == 5
+    assert models["A4PLR"].gate_core.spectral_proj.in_features == 5
+    for key in ("encoder.imu_conv.conv1.weight", "classifier.weight"):
         assert torch.equal(models["A4PL"].state_dict()[key], models["A4PLU"].state_dict()[key])
-        assert torch.equal(models["A4PL"].state_dict()[key], models["A4PLR"].state_dict()[key])
+    assert torch.equal(
+        models["A4PL"].state_dict()["encoder.imu_conv.conv1.weight"],
+        models["A4PLR"].state_dict()["encoder.imu_conv.conv1.weight"],
+    )
+    assert torch.equal(
+        models["A4PL"].state_dict()["gate_core.spectral_proj.weight"],
+        models["A4PLU"].state_dict()["gate_core.spectral_proj.weight"],
+    )
 
 
 def test_a4ln_is_layernorm_direct_injection_without_beta():

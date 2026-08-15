@@ -70,7 +70,7 @@ def read_queue(path: Path) -> list[dict[str, str]]:
 def check_model_graph() -> None:
     import torch
     for task, classes in (("binary", 2), ("multiclass", 11)):
-        for variant, expected_dim in (("A4PL", 10), ("A4PLU", 10), ("A4PLR", 10)):
+        for variant, expected_dim in (("A4PL", 10), ("A4PLU", 10), ("A4PLR", 5)):
             model = build_fusion_model(variant, classes)
             assert model.residual_mode == "plain"
             assert model.gate_core.raw_beta is None

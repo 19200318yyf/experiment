@@ -105,10 +105,10 @@ def segment_frequency_coherence(
     window: str = "rectangular",
     keep_dc: bool = True,
 ) -> torch.Tensor:
-    """段内交叉频谱描述，输出为 [B,N,2*(n_fft//2+1)]。
+    """段内交叉频谱描述。
 
-    S_norm = (F_a * conj(F_b)) / (||F_a||_2 * ||F_b||_2 + eps)，沿段内频率维聚合。
-    默认每段 8 步 rFFT → 5 个频率 bin，实部+虚部共 10 维。
+    默认输出 [B,N,10]（5 个频率 bin 的实部+虚部）。
+    `normalized_real` 只返回实部，默认 [B,N,5]。
     """
     valid_modes = {"normalized_complex", "unnormalized_complex", "normalized_real"}
     if descriptor_mode not in valid_modes:
@@ -152,10 +152,9 @@ def segment_frequency_coherence(
         norm_a = fa.abs().pow(2).sum(dim=2, keepdim=True).sqrt()
         norm_b = fb.abs().pow(2).sum(dim=2, keepdim=True).sqrt()
         descriptor = cross / (norm_a * norm_b + eps)
-    imag = descriptor.imag
     if descriptor_mode == "normalized_real":
-        imag = torch.zeros_like(imag)
-    return torch.cat([descriptor.real, imag], dim=-1).to(dtype=e_a.dtype)
+        return descriptor.real.to(dtype=e_a.dtype)
+    return torch.cat([descriptor.real, descriptor.imag], dim=-1).to(dtype=e_a.dtype)
 
 
 def video_static_energy(camera: torch.Tensor) -> torch.Tensor:
@@ -188,7 +187,8 @@ def build_motion_cross_descriptor(
         segment_length = align_steps // num_segments
         n_fft = segment_length if fft_length is None else fft_length
         frequency_bins = n_fft // 2 + 1 - (0 if keep_dc else 1)
-        return torch.zeros(b, num_segments, 2 * frequency_bins, device=imu.device, dtype=imu.dtype)
+        descriptor_dim = frequency_bins if descriptor_mode == "normalized_real" else 2 * frequency_bins
+        return torch.zeros(b, num_segments, descriptor_dim, device=imu.device, dtype=imu.dtype)
     return segment_frequency_coherence(
         e_imu,
         e_video,
@@ -1008,7 +1008,9 @@ class MotionAlignedCrossModalSpectralGateFusion(nn.Module):
         if frequency_bins < 1:
             raise ValueError("spectral_keep_dc=False leaves no frequency bins")
         self.spectral_num_frequency_bins = frequency_bins
-        self.spectral_descriptor_dim = 2 * frequency_bins
+        self.spectral_descriptor_dim = (
+            frequency_bins if descriptor_mode == "normalized_real" else 2 * frequency_bins
+        )
         self.encoder = SharedEncoder(d_hid, align_steps)
         if gate_mode == "replace":
             self.gate_core = MACSHighOrderGateCore(d_hid)
