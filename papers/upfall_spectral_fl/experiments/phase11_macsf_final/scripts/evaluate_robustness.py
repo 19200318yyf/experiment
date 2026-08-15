@@ -9,8 +9,9 @@ from pathlib import Path
 PHASE = Path(__file__).resolve().parents[1]
 REPO = PHASE.parents[3]
 CODE = REPO / "papers" / "upfall_spectral_fl" / "code"
-for path in (CODE, CODE / "revision", CODE / "proposed"):
-    import sys
+import sys
+
+for path in (CODE, CODE / "tools", CODE / "baselines", CODE / "proposed", CODE / "revision"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
