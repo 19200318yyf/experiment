@@ -47,8 +47,9 @@ from model import ImageDataset, get_device
 from trainer import evaluate, samples_to_client_loaders, set_seed, train_centralized, train_federated
 
 
-def load_split_samples(protocol: str, split: str, input_mode: str) -> list:
-    path = DATA_DIR / protocol / "flfd" / input_mode / f"{split}.pkl"
+def load_split_samples(protocol: str, split: str, input_mode: str, data_root: Path | None = None) -> list:
+    root = Path(data_root) if data_root else DATA_DIR
+    path = root / protocol / "flfd" / input_mode / f"{split}.pkl"
     if not path.exists():
         return []
     with open(path, "rb") as f:
@@ -151,11 +152,12 @@ def run_experiment(args) -> dict:
     label_key = "multiclass_label" if args.task == "multiclass" else "binary_label"
     num_classes = NUM_CLASSES_MULTICLASS if args.task == "multiclass" else NUM_CLASSES_BINARY
     use_dev = is_dev_protocol(args.protocol)
+    data_root = Path(args.data_root) if args.data_root else DATA_DIR
 
-    train_samples = load_split_samples(protocol, "train", args.input_mode)
-    val_samples = load_split_samples(protocol, "val", args.input_mode) if use_dev else []
+    train_samples = load_split_samples(protocol, "train", args.input_mode, data_root)
+    val_samples = load_split_samples(protocol, "val", args.input_mode, data_root) if use_dev else []
     if use_dev and not val_samples:
-        raise RuntimeError("dev 协议需要 val.pkl")
+        raise RuntimeError(f"dev 协议需要 val.pkl，当前 data_root={data_root}")
 
     set_seed(args.seed)
     device = get_device()
@@ -170,20 +172,24 @@ def run_experiment(args) -> dict:
     else:
         rounds = MULTICLASS_ROUNDS
     if args.algorithm == "centralized":
-        model, best_val_acc, best_round = train_centralized(
+        model, best_val_score, best_round = train_centralized(
             client_loaders, val_loader, num_classes, rounds, args.local_epochs,
             args.lr, args.momentum, args.norm, device, verbose=not args.quiet,
         )
     else:
-        model, best_val_acc, best_round = train_federated(
+        model, best_val_score, best_round = train_federated(
             client_loaders, val_loader, num_classes, rounds, args.local_epochs,
             args.lr, args.momentum, args.clients_per_round, args.algorithm,
             args.norm, device, fedprox_mu=args.fedprox_mu, verbose=not args.quiet,
         )
 
+    if use_dev:
+        if best_round is None or int(best_round) <= 0:
+            raise RuntimeError(f"启用验证选模后 best_round 必须 > 0，实际为 {best_round}")
+
     # dev：只报告 Val；final：报告 Test（若存在）
     eval_split = "val" if use_dev else "test"
-    eval_samples = load_split_samples(protocol, eval_split, args.input_mode)
+    eval_samples = load_split_samples(protocol, eval_split, args.input_mode, data_root)
     from torch.utils.data import DataLoader
     eval_loader = DataLoader(ImageDataset(eval_samples, label_key), batch_size=args.batch_size, shuffle=False) if eval_samples else None
     eval_metrics = evaluate(model, eval_loader, device)
@@ -192,8 +198,13 @@ def run_experiment(args) -> dict:
 
     result = {
         "task": args.task,
-        "best_val_acc": best_val_acc if use_dev else None,
+        "adaptation": "unified_protocol_flfd_gasf",
+        "gaf_method": "summation",
+        "selection_metric": "accuracy" if num_classes == 2 else "macro_f1",
+        "best_val_score": best_val_score if use_dev else None,
+        "best_val_acc": best_val_score if use_dev else None,
         "best_round": best_round,
+        "data_root": str(data_root),
         f"{eval_split}_metrics": eval_metrics,
         "client_val_acc": client_accuracy(
             model, train_samples, val_samples if use_dev else eval_samples, label_key, device, args.batch_size
@@ -238,6 +249,7 @@ def main():
     parser.add_argument("--fedprox-mu", type=float, default=FEDPROX_MU)
     parser.add_argument("--metric-average", choices=["macro", "weighted"], default="macro")
     parser.add_argument("--output-dir", default=None)
+    parser.add_argument("--data-root", default=None, help="FL-FD pkl 根目录，默认 papers/upfall_spectral_fl/data")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
     run_experiment(args)

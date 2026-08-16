@@ -54,23 +54,56 @@ def samples_to_client_loaders(
     return client_loaders, val_loader
 
 
+def _macro_f1(y_true: list[int], y_pred: list[int], num_classes: int) -> float:
+    if not y_true or num_classes <= 0:
+        return 0.0
+    scores = []
+    for cls in range(num_classes):
+        tp = sum(t == cls and p == cls for t, p in zip(y_true, y_pred))
+        fp = sum(t != cls and p == cls for t, p in zip(y_true, y_pred))
+        fn = sum(t == cls and p != cls for t, p in zip(y_true, y_pred))
+        precision = tp / (tp + fp) if (tp + fp) else 0.0
+        recall = tp / (tp + fn) if (tp + fn) else 0.0
+        scores.append(
+            2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+        )
+    return 100.0 * (sum(scores) / num_classes)
+
+
 def evaluate(model: nn.Module, loader: DataLoader | None, device: torch.device) -> dict:
     if loader is None:
-        return {"accuracy": 0.0, "loss": 0.0, "n": 0}
+        return {"accuracy": 0.0, "macro_f1": 0.0, "loss": 0.0, "n": 0}
     model.eval()
     correct = 0
     total = 0
     loss_sum = 0.0
+    y_true: list[int] = []
+    y_pred: list[int] = []
+    num_classes = 0
     with torch.no_grad():
         for x, y in loader:
             x, y = x.to(device), y.to(device)
             logits = model(x)
+            num_classes = int(logits.shape[1])
             loss_sum += F.cross_entropy(logits, y, reduction="sum").item()
             pred = logits.argmax(dim=1)
             correct += pred.eq(y).sum().item()
             total += y.size(0)
+            y_true.extend(y.detach().cpu().tolist())
+            y_pred.extend(pred.detach().cpu().tolist())
     acc = 100.0 * correct / max(total, 1)
-    return {"accuracy": acc, "loss": loss_sum / max(total, 1), "n": total}
+    return {
+        "accuracy": acc,
+        "macro_f1": _macro_f1(y_true, y_pred, num_classes),
+        "loss": loss_sum / max(total, 1),
+        "n": total,
+    }
+
+
+def _val_score(val_metrics: dict, num_classes: int) -> float:
+    if num_classes == 2:
+        return float(val_metrics["accuracy"])
+    return float(val_metrics["macro_f1"])
 
 
 def _local_train_epochs(
@@ -98,21 +131,6 @@ def _local_train_epochs(
             optimizer.step()
 
 
-def _select_best_or_last(
-    model: nn.Module,
-    val_loader: DataLoader | None,
-    use_val: bool,
-    best_acc: float,
-    best_state: dict | None,
-    best_round: int,
-    round_idx: int,
-    val_metrics: dict,
-) -> tuple[float, dict | None, int]:
-    if use_val and val_metrics["accuracy"] > best_acc:
-        return val_metrics["accuracy"], copy.deepcopy(model.state_dict()), round_idx + 1
-    return best_acc, best_state, best_round
-
-
 def train_centralized(
     train_loaders: list[DataLoader | None],
     val_loader: DataLoader | None,
@@ -132,22 +150,30 @@ def train_centralized(
     model = FLFDCNN(num_classes, norm_type).to(device)
     optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=momentum)
     use_val = val_loader is not None
-    best_acc = -1.0
+    best_score = -float("inf")
     best_state = None
-    best_round = rounds if not use_val else 0
+    best_round = rounds if not use_val else None
 
     for r in range(rounds):
         _local_train_epochs(model, train_loader, optimizer, device, local_epochs)
-        val_metrics = evaluate(model, val_loader, device) if use_val else {}
-        if verbose and use_val:
-            print(f"[centralized] round {r+1}/{rounds} val_acc={val_metrics['accuracy']:.4f}")
-        best_acc, best_state, best_round = _select_best_or_last(
-            model, val_loader, use_val, best_acc, best_state, best_round, r, val_metrics
-        )
+        if use_val:
+            val_metrics = evaluate(model, val_loader, device)
+            val_score = _val_score(val_metrics, num_classes)
+            if val_score > best_score:
+                best_score = val_score
+                best_round = r + 1
+                best_state = copy.deepcopy(model.state_dict())
+            if verbose:
+                print(
+                    f"[centralized] round {r+1}/{rounds} "
+                    f"val_score={val_score:.4f}, best_round={best_round}"
+                )
 
-    if use_val and best_state is not None:
+    if use_val:
+        if best_state is None:
+            raise RuntimeError("启用了验证集，但训练过程中没有保存任何最佳模型")
         model.load_state_dict(best_state)
-    return model, best_acc if use_val else 0.0, best_round
+    return model, best_score if use_val else 0.0, best_round
 
 
 def train_federated(
@@ -171,15 +197,14 @@ def train_federated(
 
     global_model = FLFDCNN(num_classes, norm_type).to(device)
     use_val = val_loader is not None
-    best_acc = -1.0
+    best_score = -float("inf")
     best_state = None
-    best_round = rounds if not use_val else 0
+    best_round = rounds if not use_val else None
 
     for r in range(rounds):
         k = min(clients_per_round, len(active))
         picked = random.sample(active, k)
         selected = [(cid, len(train_loaders[cid].dataset)) for cid in picked]
-        total_samples = sum(ns for _, ns in selected)
 
         global_state = {n: p.detach().clone() for n, p in global_model.named_parameters()}
         local_models = []
@@ -199,13 +224,21 @@ def train_federated(
 
         fedavg_aggregate(global_model, local_models, sample_counts)
 
-        if verbose and use_val:
+        if use_val:
             val_metrics = evaluate(global_model, val_loader, device)
-            print(f"[{algorithm}] round {r+1}/{rounds} val_acc={val_metrics['accuracy']:.4f}")
-            best_acc, best_state, best_round = _select_best_or_last(
-                global_model, val_loader, use_val, best_acc, best_state, best_round, r, val_metrics
-            )
+            val_score = _val_score(val_metrics, num_classes)
+            if val_score > best_score:
+                best_score = val_score
+                best_round = r + 1
+                best_state = copy.deepcopy(global_model.state_dict())
+            if verbose:
+                print(
+                    f"[{algorithm}] round {r+1}/{rounds} "
+                    f"val_score={val_score:.4f}, best_round={best_round}"
+                )
 
-    if use_val and best_state is not None:
+    if use_val:
+        if best_state is None:
+            raise RuntimeError("启用了验证集，但训练过程中没有保存任何最佳模型")
         global_model.load_state_dict(best_state)
-    return global_model, best_acc if use_val else 0.0, best_round
+    return global_model, best_score if use_val else 0.0, best_round

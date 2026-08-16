@@ -1,0 +1,22 @@
+{
+  "phase": "phase13_flfd_gasf_r200",
+  "protocol": "dev_v2",
+  "task": "binary",
+  "input_mode": "TS+C1",
+  "algorithm": "fedavg",
+  "norm": "batchnorm",
+  "seed": 42,
+  "rounds": 200,
+  "batch_size": 4,
+  "local_epochs": 3,
+  "lr": 0.001,
+  "momentum": 0.0001,
+  "clients_per_round": 12,
+  "fedprox_mu": 0.01,
+  "metric_average": "macro",
+  "output_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase13_flfd_gasf_fix/runs_r200/flfd_gasf_r200_binary_s42",
+  "data_root": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/data/flfd_gasf",
+  "quiet": true,
+  "workspace": "/home/shaokun/FL-FD/papers/upfall_spectral_fl",
+  "protocol_name": "protocol_dev_v2_fallpos"
+}

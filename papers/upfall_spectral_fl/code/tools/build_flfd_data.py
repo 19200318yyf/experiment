@@ -47,7 +47,7 @@ def resize_image(arr, size=IMAGE_SIZE):
 
 
 def compute_belt_gaf(df):
-    gaf = GramianAngularField(method="difference")
+    gaf = GramianAngularField(method="summation")
     gaf_data = {}
     grouped = df.groupby(["Subject", "Activity", "Trial"])
     for key, value in grouped:
@@ -66,6 +66,10 @@ def compute_belt_gaf(df):
         )
         gaf_acc = gaf.fit_transform(np.array(acc).reshape(1, -1))[0]
         gaf_ang = gaf.fit_transform(np.array(ang).reshape(1, -1))[0]
+        if not np.allclose(gaf_acc, gaf_acc.T, atol=1e-6):
+            raise AssertionError(f"GASF acc 应当近似对称: {norm_key(*key)}")
+        if not np.allclose(gaf_ang, gaf_ang.T, atol=1e-6):
+            raise AssertionError(f"GASF ang 应当近似对称: {norm_key(*key)}")
         gaf_data[norm_key(*key)] = np.dstack((gaf_acc, gaf_ang))
     return gaf_data
 

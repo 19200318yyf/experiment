@@ -125,3 +125,5 @@ papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/split_manife
 !papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/code_provenance.json.example
 !papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/dataset_manifest.json
 !papers/upfall_spectral_fl/experiments/phase11_macsf_final/manifests/split_manifest.json
+papers/upfall_spectral_fl/experiments/phase12_thesis_final_real5d/state/scheduler_gpu5.done
+papers/upfall_spectral_fl/experiments/phase12_thesis_final_real5d/state/scheduler_gpu7.done
