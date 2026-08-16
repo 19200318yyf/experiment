@@ -1,0 +1,992 @@
+[
+  {
+    "event_id": "S02_A01_T1",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.2430754342540595e-11,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A01_T2",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.265427401226816e-09,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A01_T3",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.462717208640385e-13,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A02_T1",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.6948546515890839e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A02_T2",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.1792463842441939e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A02_T3",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      8.19374678783652e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A03_T1",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      8.969575082673487e-11,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A03_T2",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.3503636103344716e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A03_T3",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      9.819330244742464e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A04_T1",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      6.621726778011094e-11,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A04_T2",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      3.4221636635578534e-10,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A04_T3",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      3.3965337205792536e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A05_T1",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      7.075404064721402e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A05_T2",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.3409948641156331e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A05_T3",
+    "client_id": 1,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      8.771421089459608e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S02_A06_T1",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.6900221062788494e-16
+    ]
+  },
+  {
+    "event_id": "S02_A06_T2",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.3205062594402067e-15
+    ]
+  },
+  {
+    "event_id": "S02_A06_T3",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      9.08297569779783e-15
+    ]
+  },
+  {
+    "event_id": "S02_A07_T1",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      5.922269740489346e-17
+    ]
+  },
+  {
+    "event_id": "S02_A07_T2",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.447565906531676e-17
+    ]
+  },
+  {
+    "event_id": "S02_A07_T3",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.826385905655229e-15
+    ]
+  },
+  {
+    "event_id": "S02_A08_T1",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      7.138360236818265e-18
+    ]
+  },
+  {
+    "event_id": "S02_A08_T2",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.7269347433290078e-16
+    ]
+  },
+  {
+    "event_id": "S02_A08_T3",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.2751103792925534e-16
+    ]
+  },
+  {
+    "event_id": "S02_A09_T1",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.4799480271918825e-13
+    ]
+  },
+  {
+    "event_id": "S02_A09_T2",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.6544524084061152e-10
+    ]
+  },
+  {
+    "event_id": "S02_A09_T3",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.6148554214911954e-14
+    ]
+  },
+  {
+    "event_id": "S02_A10_T1",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.288514875481285e-17
+    ]
+  },
+  {
+    "event_id": "S02_A10_T2",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.8706046006370155e-17
+    ]
+  },
+  {
+    "event_id": "S02_A10_T3",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      8.724442665441744e-18
+    ]
+  },
+  {
+    "event_id": "S02_A11_T1",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.5052392112694518e-13
+    ]
+  },
+  {
+    "event_id": "S02_A11_T2",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.757250351090353e-13
+    ]
+  },
+  {
+    "event_id": "S02_A11_T3",
+    "client_id": 1,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.5562137042495214e-13
+    ]
+  },
+  {
+    "event_id": "S07_A01_T1",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      4.757160309665047e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A01_T2",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      5.191744207877491e-07,
+      0.9999995231628418
+    ]
+  },
+  {
+    "event_id": "S07_A01_T3",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.0915402730174526e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A02_T1",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      4.57752366855857e-06,
+      0.9999954700469971
+    ]
+  },
+  {
+    "event_id": "S07_A02_T2",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.628488315892241e-09,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A02_T3",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      0.23387551307678223,
+      0.7661244869232178
+    ]
+  },
+  {
+    "event_id": "S07_A03_T1",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.0187357371460484e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A03_T2",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.329805619261105e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A03_T3",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.0643442261909562e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A04_T1",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.071724930813689e-16,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A04_T2",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.2211374398935094e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A04_T3",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      9.58632290912133e-16,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A05_T1",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.8514948593776274e-16,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A05_T2",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.1202478749416417e-16,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A05_T3",
+    "client_id": 5,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.0040131170101803e-16,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S07_A06_T1",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.5234337049501166e-16
+    ]
+  },
+  {
+    "event_id": "S07_A06_T2",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      9.073378814505439e-16
+    ]
+  },
+  {
+    "event_id": "S07_A06_T3",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.0706751658244654e-15
+    ]
+  },
+  {
+    "event_id": "S07_A07_T1",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      8.430450764339577e-17
+    ]
+  },
+  {
+    "event_id": "S07_A07_T2",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.552983111059573e-17
+    ]
+  },
+  {
+    "event_id": "S07_A07_T3",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.116997882314921e-17
+    ]
+  },
+  {
+    "event_id": "S07_A08_T1",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.1391037547898085e-16
+    ]
+  },
+  {
+    "event_id": "S07_A08_T2",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      9.047485811401263e-17
+    ]
+  },
+  {
+    "event_id": "S07_A08_T3",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.137044984644454e-16
+    ]
+  },
+  {
+    "event_id": "S07_A09_T1",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      4.657113995658324e-13
+    ]
+  },
+  {
+    "event_id": "S07_A09_T2",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      9.367740090582277e-12
+    ]
+  },
+  {
+    "event_id": "S07_A09_T3",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.7192764410495914e-13
+    ]
+  },
+  {
+    "event_id": "S07_A10_T1",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.551821931140512e-16
+    ]
+  },
+  {
+    "event_id": "S07_A10_T2",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      4.5549878335424744e-17
+    ]
+  },
+  {
+    "event_id": "S07_A10_T3",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.749629685799175e-17
+    ]
+  },
+  {
+    "event_id": "S07_A11_T1",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.340409561310725e-14
+    ]
+  },
+  {
+    "event_id": "S07_A11_T2",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.1840418400992504e-15
+    ]
+  },
+  {
+    "event_id": "S07_A11_T3",
+    "client_id": 5,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      8.523422027072495e-16
+    ]
+  },
+  {
+    "event_id": "S12_A01_T1",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.6005597076272056e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A01_T2",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.2502111010266907e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A01_T3",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.3599415723655251e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A02_T1",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.496253757386547e-17,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A02_T2",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.6110247365060347e-17,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A02_T3",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.355798473150202e-16,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A03_T1",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      6.340941498001601e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A03_T2",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      9.081282947853708e-10,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A03_T3",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.5088963065124084e-12,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A04_T1",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      5.2822336619757354e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A04_T2",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.265176250439884e-13,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A04_T3",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.7018824839524528e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A05_T1",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      2.198567696442503e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A05_T2",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.0675733910715975e-14,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A05_T3",
+    "client_id": 9,
+    "true_label": 1,
+    "pred_label": 1,
+    "probabilities": [
+      1.1884855866987833e-15,
+      1.0
+    ]
+  },
+  {
+    "event_id": "S12_A06_T1",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.337933292253163e-17
+    ]
+  },
+  {
+    "event_id": "S12_A06_T2",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      7.300154514702372e-16
+    ]
+  },
+  {
+    "event_id": "S12_A06_T3",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      3.2255266094349973e-16
+    ]
+  },
+  {
+    "event_id": "S12_A07_T1",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.4283781287345284e-17
+    ]
+  },
+  {
+    "event_id": "S12_A07_T2",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.8053086174433046e-17
+    ]
+  },
+  {
+    "event_id": "S12_A07_T3",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.277000503217078e-16
+    ]
+  },
+  {
+    "event_id": "S12_A08_T1",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.995214550016202e-14
+    ]
+  },
+  {
+    "event_id": "S12_A08_T2",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.171032065847747e-17
+    ]
+  },
+  {
+    "event_id": "S12_A08_T3",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      2.442838718542217e-17
+    ]
+  },
+  {
+    "event_id": "S12_A09_T1",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      8.386958666522723e-16
+    ]
+  },
+  {
+    "event_id": "S12_A09_T2",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.311073191822558e-12
+    ]
+  },
+  {
+    "event_id": "S12_A09_T3",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      6.148360764740221e-14
+    ]
+  },
+  {
+    "event_id": "S12_A10_T1",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      8.598994780117941e-12
+    ]
+  },
+  {
+    "event_id": "S12_A10_T2",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.442592486439187e-11
+    ]
+  },
+  {
+    "event_id": "S12_A10_T3",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.840794357221842e-11
+    ]
+  },
+  {
+    "event_id": "S12_A11_T1",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.492534394686995e-13
+    ]
+  },
+  {
+    "event_id": "S12_A11_T2",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.695888709411092e-13
+    ]
+  },
+  {
+    "event_id": "S12_A11_T3",
+    "client_id": 9,
+    "true_label": 0,
+    "pred_label": 0,
+    "probabilities": [
+      1.0,
+      1.7202047891597821e-13
+    ]
+  }
+]

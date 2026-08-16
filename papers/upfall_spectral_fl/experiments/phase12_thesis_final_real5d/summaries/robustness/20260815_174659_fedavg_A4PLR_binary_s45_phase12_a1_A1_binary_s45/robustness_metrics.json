@@ -1,0 +1,1047 @@
+{
+  "source_run": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase12_thesis_final_real5d/runs/20260815_174659_fedavg_A4PLR_binary_s45_phase12_a1_A1_binary_s45",
+  "run_profile": "phase12_a1_A1_binary_s45",
+  "method": "fedavg",
+  "variant": "A4PLR",
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "protocol_dir": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/data/protocol_dev_v2_fallpos",
+  "eval_split": "val",
+  "seed": 45,
+  "task": "binary",
+  "conditions": {
+    "clean": {
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 98.17073170731707,
+        "macro_precision": 98.11602870813397,
+        "macro_recall": 98.20973782771536,
+        "macro_f1": 98.15916488943765,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            1,
+            74
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 98.66666666666667,
+        "specificity": 97.75280898876404,
+        "ppv": 97.36842105263158,
+        "npv": 98.86363636363636,
+        "fall_f1": 98.01324503311258,
+        "fnr": 1.3333333333333308,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 98.20973782771536,
+        "mcc": 0.963257209540622,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 1.3333333333333335
+      },
+      "retention": {
+        "accuracy_retention_percent": 100.00000000000001,
+        "accuracy_drop_points": 0.0,
+        "macro_f1_retention_percent": 100.0,
+        "macro_f1_drop_points": 0.0,
+        "fall_recall_retention_percent": 100.00000000000001,
+        "fall_recall_drop_points": 0.0
+      }
+    },
+    "imu_missing_25": {
+      "value": 0.25,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 85.36585365853658,
+        "macro_precision": 88.09007506255213,
+        "macro_recall": 84.20973782771534,
+        "macro_f1": 84.7086247086247,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            22,
+            53
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 70.66666666666667,
+        "specificity": 97.75280898876404,
+        "ppv": 96.36363636363636,
+        "npv": 79.81651376146789,
+        "fall_f1": 81.53846153846153,
+        "fnr": 29.333333333333332,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 84.20973782771534,
+        "mcc": 0.7219560877859281,
+        "auroc": 0.9922097378277154,
+        "auc": 0.9922097378277154,
+        "auprc": 0.9897022594235924,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 29.333333333333332
+      },
+      "retention": {
+        "accuracy_retention_percent": 86.95652173913042,
+        "accuracy_drop_points": 12.804878048780495,
+        "macro_f1_retention_percent": 86.29721412568753,
+        "macro_f1_drop_points": 13.45054018081295,
+        "fall_recall_retention_percent": 71.62162162162163,
+        "fall_recall_drop_points": 28.0
+      }
+    },
+    "imu_missing_50": {
+      "value": 0.5,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 76.21951219512195,
+        "macro_precision": 83.6048454469507,
+        "macro_recall": 74.10486891385769,
+        "macro_f1": 73.67359538999794,
+        "confusion_matrix": [
+          [
+            88,
+            1
+          ],
+          [
+            38,
+            37
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 49.333333333333336,
+        "specificity": 98.87640449438202,
+        "ppv": 97.36842105263158,
+        "npv": 69.84126984126983,
+        "fall_f1": 65.48672566371681,
+        "fnr": 50.66666666666666,
+        "fpr": 1.1235955056179803,
+        "balanced_accuracy": 74.10486891385769,
+        "mcc": 0.5692241717879499,
+        "auroc": 0.9908614232209738,
+        "auc": 0.9908614232209738,
+        "auprc": 0.986972784176273,
+        "false_alarms_per_100_nonfall_events": 1.1235955056179776,
+        "missed_falls_per_100_fall_events": 50.66666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 77.63975155279503,
+        "accuracy_drop_points": 21.951219512195124,
+        "macro_f1_retention_percent": 75.05523857398418,
+        "macro_f1_drop_points": 24.485569499439706,
+        "fall_recall_retention_percent": 50.00000000000001,
+        "fall_recall_drop_points": 49.333333333333336
+      }
+    },
+    "imu_missing_75": {
+      "value": 0.75,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 65.85365853658537,
+        "macro_precision": 80.6896551724138,
+        "macro_recall": 62.66666666666667,
+        "macro_f1": 58.24695399163484,
+        "confusion_matrix": [
+          [
+            89,
+            0
+          ],
+          [
+            56,
+            19
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 25.333333333333336,
+        "specificity": 100.0,
+        "ppv": 100.0,
+        "npv": 61.37931034482759,
+        "fall_f1": 40.42553191489362,
+        "fnr": 74.66666666666666,
+        "fpr": 0.0,
+        "balanced_accuracy": 62.66666666666667,
+        "mcc": 0.39432759588134736,
+        "auroc": 0.9953558052434457,
+        "auc": 0.9953558052434457,
+        "auprc": 0.9946515421278889,
+        "false_alarms_per_100_nonfall_events": 0.0,
+        "missed_falls_per_100_fall_events": 74.66666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 67.08074534161491,
+        "accuracy_drop_points": 32.3170731707317,
+        "macro_f1_retention_percent": 59.33929252275298,
+        "macro_f1_drop_points": 39.91221089780281,
+        "fall_recall_retention_percent": 25.675675675675677,
+        "fall_recall_drop_points": 73.33333333333334
+      }
+    },
+    "imu_missing_100": {
+      "value": 1.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 54.268292682926834,
+        "macro_precision": 27.134146341463417,
+        "macro_recall": 50.0,
+        "macro_f1": 35.177865612648226,
+        "confusion_matrix": [
+          [
+            89,
+            0
+          ],
+          [
+            75,
+            0
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 0.0,
+        "specificity": 100.0,
+        "ppv": 0.0,
+        "npv": 54.268292682926834,
+        "fall_f1": 0.0,
+        "fnr": 100.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 50.0,
+        "mcc": 0.0,
+        "auroc": 0.9973033707865169,
+        "auc": 0.9973033707865169,
+        "auprc": 0.9972467204046152,
+        "false_alarms_per_100_nonfall_events": 0.0,
+        "missed_falls_per_100_fall_events": 100.0
+      },
+      "retention": {
+        "accuracy_retention_percent": 55.27950310559007,
+        "accuracy_drop_points": 43.90243902439024,
+        "macro_f1_retention_percent": 35.83757629995232,
+        "macro_f1_drop_points": 62.98129927678942,
+        "fall_recall_retention_percent": 0.0,
+        "fall_recall_drop_points": 98.66666666666667
+      }
+    },
+    "video_missing_25": {
+      "value": 0.25,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9955056179775281,
+        "auc": 0.9955056179775281,
+        "auprc": 0.994305715881277,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "video_missing_50": {
+      "value": 0.5,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 96.95121951219512,
+        "macro_precision": 96.98198198198197,
+        "macro_recall": 96.87640449438202,
+        "macro_f1": 96.92549960631396,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            3,
+            72
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 96.0,
+        "specificity": 97.75280898876404,
+        "ppv": 97.2972972972973,
+        "npv": 96.66666666666667,
+        "fall_f1": 96.64429530201343,
+        "fnr": 4.0000000000000036,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 96.87640449438202,
+        "mcc": 0.9385832709643094,
+        "auroc": 0.9910112359550561,
+        "auc": 0.9910112359550561,
+        "auprc": 0.9875551713319911,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 4.0
+      },
+      "retention": {
+        "accuracy_retention_percent": 98.75776397515529,
+        "accuracy_drop_points": 1.2195121951219505,
+        "macro_f1_retention_percent": 98.74319908435119,
+        "macro_f1_drop_points": 1.2336652831236847,
+        "fall_recall_retention_percent": 97.29729729729729,
+        "fall_recall_drop_points": 2.6666666666666714
+      }
+    },
+    "video_missing_75": {
+      "value": 0.75,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 95.73170731707317,
+        "macro_precision": 95.75075075075074,
+        "macro_recall": 95.64794007490637,
+        "macro_f1": 95.69569944883956,
+        "confusion_matrix": [
+          [
+            86,
+            3
+          ],
+          [
+            4,
+            71
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 94.66666666666667,
+        "specificity": 96.62921348314607,
+        "ppv": 95.94594594594594,
+        "npv": 95.55555555555556,
+        "fall_f1": 95.30201342281879,
+        "fnr": 5.333333333333334,
+        "fpr": 3.3707865168539297,
+        "balanced_accuracy": 95.64794007490637,
+        "mcc": 0.9139863300186164,
+        "auroc": 0.9916104868913858,
+        "auc": 0.9916104868913858,
+        "auprc": 0.9901555997557174,
+        "false_alarms_per_100_nonfall_events": 3.3707865168539324,
+        "missed_falls_per_100_fall_events": 5.333333333333334
+      },
+      "retention": {
+        "accuracy_retention_percent": 97.51552795031057,
+        "accuracy_drop_points": 2.439024390243901,
+        "macro_f1_retention_percent": 97.49033577926949,
+        "macro_f1_drop_points": 2.4634654405980854,
+        "fall_recall_retention_percent": 95.94594594594595,
+        "fall_recall_drop_points": 4.0
+      }
+    },
+    "video_missing_100": {
+      "value": 1.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 94.51219512195121,
+        "macro_precision": 94.4377990430622,
+        "macro_recall": 94.52434456928839,
+        "macro_f1": 94.47749466831294,
+        "confusion_matrix": [
+          [
+            84,
+            5
+          ],
+          [
+            4,
+            71
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 94.66666666666667,
+        "specificity": 94.3820224719101,
+        "ppv": 93.42105263157895,
+        "npv": 95.45454545454545,
+        "fall_f1": 94.03973509933775,
+        "fnr": 5.333333333333334,
+        "fpr": 5.61797752808989,
+        "balanced_accuracy": 94.52434456928839,
+        "mcc": 0.8896210151506304,
+        "auroc": 0.9853932584269663,
+        "auc": 0.9853932584269663,
+        "auprc": 0.9827263678191336,
+        "false_alarms_per_100_nonfall_events": 5.617977528089887,
+        "missed_falls_per_100_fall_events": 5.333333333333334
+      },
+      "retention": {
+        "accuracy_retention_percent": 96.27329192546583,
+        "accuracy_drop_points": 3.658536585365866,
+        "macro_f1_retention_percent": 96.24928530588907,
+        "macro_f1_drop_points": 3.6816702211247048,
+        "fall_recall_retention_percent": 95.94594594594595,
+        "fall_recall_drop_points": 4.0
+      }
+    },
+    "imu_noise_20db": {
+      "value_db": 20.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "imu_noise_10db": {
+      "value_db": 10.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 95.1219512195122,
+        "macro_precision": 95.5911517925248,
+        "macro_recall": 94.77153558052433,
+        "macro_f1": 95.04830917874396,
+        "confusion_matrix": [
+          [
+            88,
+            1
+          ],
+          [
+            7,
+            68
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 90.66666666666666,
+        "specificity": 98.87640449438202,
+        "ppv": 98.55072463768117,
+        "npv": 92.63157894736842,
+        "fall_f1": 94.44444444444444,
+        "fnr": 9.333333333333337,
+        "fpr": 1.1235955056179803,
+        "balanced_accuracy": 94.77153558052433,
+        "mcc": 0.9035897021626818,
+        "auroc": 0.9989513108614232,
+        "auc": 0.9989513108614232,
+        "auprc": 0.9987205002408328,
+        "false_alarms_per_100_nonfall_events": 1.1235955056179776,
+        "missed_falls_per_100_fall_events": 9.333333333333334
+      },
+      "retention": {
+        "accuracy_retention_percent": 96.8944099378882,
+        "accuracy_drop_points": 3.0487804878048763,
+        "macro_f1_retention_percent": 96.83080462817954,
+        "macro_f1_drop_points": 3.1108557106936843,
+        "fall_recall_retention_percent": 91.89189189189189,
+        "fall_recall_drop_points": 8.000000000000014
+      }
+    },
+    "imu_noise_5db": {
+      "value_db": 5.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 84.7560975609756,
+        "macro_precision": 89.03508771929825,
+        "macro_recall": 83.33333333333333,
+        "macro_f1": 83.84236453201972,
+        "confusion_matrix": [
+          [
+            89,
+            0
+          ],
+          [
+            25,
+            50
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 66.66666666666666,
+        "specificity": 100.0,
+        "ppv": 100.0,
+        "npv": 78.0701754385965,
+        "fall_f1": 80.0,
+        "fnr": 33.333333333333336,
+        "fpr": 0.0,
+        "balanced_accuracy": 83.33333333333333,
+        "mcc": 0.7214345682439329,
+        "auroc": 1.0,
+        "auc": 1.0,
+        "auprc": 1.0,
+        "false_alarms_per_100_nonfall_events": 0.0,
+        "missed_falls_per_100_fall_events": 33.33333333333333
+      },
+      "retention": {
+        "accuracy_retention_percent": 86.33540372670808,
+        "accuracy_drop_points": 13.41463414634147,
+        "macro_f1_retention_percent": 85.41470847521596,
+        "macro_f1_drop_points": 14.316800357417932,
+        "fall_recall_retention_percent": 67.56756756756756,
+        "fall_recall_drop_points": 32.000000000000014
+      }
+    },
+    "video_noise_20db": {
+      "value_db": 20.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 98.17073170731707,
+        "macro_precision": 98.11602870813397,
+        "macro_recall": 98.20973782771536,
+        "macro_f1": 98.15916488943765,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            1,
+            74
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 98.66666666666667,
+        "specificity": 97.75280898876404,
+        "ppv": 97.36842105263158,
+        "npv": 98.86363636363636,
+        "fall_f1": 98.01324503311258,
+        "fnr": 1.3333333333333308,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 98.20973782771536,
+        "mcc": 0.963257209540622,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 1.3333333333333335
+      },
+      "retention": {
+        "accuracy_retention_percent": 100.00000000000001,
+        "accuracy_drop_points": 0.0,
+        "macro_f1_retention_percent": 100.0,
+        "macro_f1_drop_points": 0.0,
+        "fall_recall_retention_percent": 100.00000000000001,
+        "fall_recall_drop_points": 0.0
+      }
+    },
+    "video_noise_10db": {
+      "value_db": 10.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "video_noise_5db": {
+      "value_db": 5.0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "time_shift_-8": {
+      "offset": -8,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9986516853932584,
+        "auc": 0.9986516853932584,
+        "auprc": 0.9984004950997751,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "time_shift_-4": {
+      "offset": -4,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9992509363295881,
+        "auc": 0.9992509363295881,
+        "auprc": 0.999136302294197,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "time_shift_-2": {
+      "offset": -2,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "time_shift_+0": {
+      "offset": 0,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 98.17073170731707,
+        "macro_precision": 98.11602870813397,
+        "macro_recall": 98.20973782771536,
+        "macro_f1": 98.15916488943765,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            1,
+            74
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 98.66666666666667,
+        "specificity": 97.75280898876404,
+        "ppv": 97.36842105263158,
+        "npv": 98.86363636363636,
+        "fall_f1": 98.01324503311258,
+        "fnr": 1.3333333333333308,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 98.20973782771536,
+        "mcc": 0.963257209540622,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 1.3333333333333335
+      },
+      "retention": {
+        "accuracy_retention_percent": 100.00000000000001,
+        "accuracy_drop_points": 0.0,
+        "macro_f1_retention_percent": 100.0,
+        "macro_f1_drop_points": 0.0,
+        "fall_recall_retention_percent": 100.00000000000001,
+        "fall_recall_drop_points": 0.0
+      }
+    },
+    "time_shift_+2": {
+      "offset": 2,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9994007490636704,
+        "auc": 0.9994007490636704,
+        "auprc": 0.9993028024606972,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "time_shift_+4": {
+      "offset": 4,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9992509363295881,
+        "auc": 0.9992509363295881,
+        "auprc": 0.999136302294197,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    },
+    "time_shift_+8": {
+      "offset": 8,
+      "metrics": {
+        "task": "binary",
+        "label_schema": "fall_positive_v2",
+        "positive_class": "fall",
+        "positive_label": 1,
+        "label_key": "binary_label",
+        "accuracy": 97.5609756097561,
+        "macro_precision": 97.54307116104869,
+        "macro_recall": 97.54307116104869,
+        "macro_f1": 97.54307116104869,
+        "confusion_matrix": [
+          [
+            87,
+            2
+          ],
+          [
+            2,
+            73
+          ]
+        ],
+        "n": 164,
+        "fall_recall": 97.33333333333334,
+        "specificity": 97.75280898876404,
+        "ppv": 97.33333333333334,
+        "npv": 97.75280898876404,
+        "fall_f1": 97.33333333333334,
+        "fnr": 2.6666666666666616,
+        "fpr": 2.2471910112359605,
+        "balanced_accuracy": 97.54307116104869,
+        "mcc": 0.9508614232209738,
+        "auroc": 0.9988014981273409,
+        "auc": 0.9988014981273409,
+        "auprc": 0.998635609293504,
+        "false_alarms_per_100_nonfall_events": 2.247191011235955,
+        "missed_falls_per_100_fall_events": 2.666666666666667
+      },
+      "retention": {
+        "accuracy_retention_percent": 99.37888198757764,
+        "accuracy_drop_points": 0.6097560975609753,
+        "macro_f1_retention_percent": 99.37235231261094,
+        "macro_f1_drop_points": 0.6160937283889609,
+        "fall_recall_retention_percent": 98.64864864864865,
+        "fall_recall_drop_points": 1.3333333333333286
+      }
+    }
+  }
+}
