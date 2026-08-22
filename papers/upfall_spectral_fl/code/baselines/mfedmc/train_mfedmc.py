@@ -50,6 +50,17 @@ class MFedMCClientModel(torch.nn.Module):
         return self.fusion(hi, hv)
 
 
+def average_fusion(fusions: dict[int, FusionClassifier], client_ids: list[int]) -> FusionClassifier:
+    states = [fusions[cid].state_dict() for cid in client_ids]
+    averaged = copy.deepcopy(states[0])
+    for key in averaged:
+        stacked = torch.stack([state[key].float().cpu() for state in states], dim=0)
+        averaged[key] = stacked.mean(dim=0).to(dtype=states[0][key].dtype)
+    out = copy.deepcopy(fusions[client_ids[0]])
+    out.load_state_dict(averaged)
+    return out
+
+
 def modality_priority_shap_proxy(loss_imu: float, loss_video: float, size_imu: int, size_video: int) -> list[float]:
     """轻量 Shapley 代理：损失越低贡献越高。"""
     contrib_imu = 1.0 / (loss_imu + 1e-6)
@@ -76,6 +87,10 @@ def run_mfedmc_nn(
     use_client_modality_ratio: bool = False,
     sample_visual_missing_rate: float = 0.0,
     selection_mode: str = "full",
+    eval_split: str = "val",
+    selection_metric: str = "macro_f1",
+    inner_val_trial: int | None = None,
+    run_profile: str | None = None,
 ) -> dict[str, Any]:
     cfg = resolve_task(task)
     num_classes = cfg["num_classes"]
@@ -83,16 +98,25 @@ def run_mfedmc_nn(
     label_meta = {k: v for k, v in cfg.items() if k != "num_classes"}
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    from baselines.protocol_utils import split_inner_val
+
     train_samples = load_v2_samples(protocol_dir, "train")
+    eval_samples = load_v2_samples(protocol_dir, eval_split)
     if sample_visual_missing_rate > 0:
         cm = assign_client_modalities(num_clients, seed=seed) if use_client_modality_ratio else None
         train_samples = apply_sample_visual_missing(
             train_samples, sample_visual_missing_rate, seed=seed,
             client_modalities=cm,
         )
-    val_samples = load_v2_samples(protocol_dir, "val")
+    if inner_val_trial is not None:
+        train_samples, select_samples = split_inner_val(train_samples, int(inner_val_trial))
+    elif eval_split == "val":
+        select_samples = eval_samples
+    else:
+        select_samples = load_v2_samples(protocol_dir, "val")
     client_loaders = build_client_loaders(train_samples, num_clients, batch_size, label_key)
-    val_loader = DataLoader(V2Dataset(val_samples, label_key), batch_size=batch_size, shuffle=False, collate_fn=collate) if val_samples else None
+    select_loader = DataLoader(V2Dataset(select_samples, label_key), batch_size=batch_size, shuffle=False, collate_fn=collate) if select_samples else None
+    eval_loader = DataLoader(V2Dataset(eval_samples, label_key), batch_size=batch_size, shuffle=False, collate_fn=collate)
 
     global_imu = IMUEncoder().to(device)
     global_video = VideoEncoder().to(device)
@@ -104,7 +128,7 @@ def run_mfedmc_nn(
     profiler = ComputeProfiler()
     client_loss_ema = {cid: 1.0 for cid in active}
     round_history = []
-    best_acc, best_imu, best_vid, best_fusions, best_round = -1.0, None, None, None, 0
+    best_score, best_imu, best_vid, best_fusion, best_round = -1.0, None, None, None, 0
 
     for r in range(rounds):
         comm.start_round(r + 1)
@@ -176,30 +200,41 @@ def run_mfedmc_nn(
             avg = {k: sum(u[k].float().cpu() * w[i] for i, u in enumerate(vid_updates)) for k in vid_updates[0]}
             global_video.load_state_dict({k: avg[k].to(dtype=v.dtype) for k, v in global_video.state_dict().items()})
 
-        eval_m = MFedMCClientModel(global_imu, global_video, local_fusions[picked[0]]).to(device)
-        val_m = evaluate(eval_m, val_loader, device, num_classes, label_meta)
+        eval_fusion = average_fusion(local_fusions, active)
+        eval_m = MFedMCClientModel(global_imu, global_video, eval_fusion).to(device)
+        val_m = evaluate(eval_m, select_loader, device, num_classes, label_meta) if select_loader is not None else {"accuracy": 0.0, "macro_f1": 0.0}
+        score = float(val_m.get(selection_metric, val_m.get("accuracy", 0.0)))
         client_loss_ema[picked[0]] = 0.9 * client_loss_ema[picked[0]] + 0.1 * (1.0 / (val_m.get("macro_f1", 1) + 1e-6))
         rec = comm.end_round()
         rec.update(profiler.as_dict())
         rec["selected_modalities"] = selected_mods
         rec["val_accuracy"] = val_m.get("accuracy", 0)
+        rec["val_macro_f1"] = val_m.get("macro_f1", 0)
+        rec["selection_score"] = score
         round_history.append(rec)
-        if val_m["accuracy"] > best_acc:
-            best_acc = val_m["accuracy"]
+        if score > best_score:
+            best_score = score
             best_imu = copy.deepcopy(global_imu.state_dict())
             best_vid = copy.deepcopy(global_video.state_dict())
-            best_fusions = copy.deepcopy(local_fusions)
+            best_fusion = copy.deepcopy(eval_fusion.state_dict())
             best_round = r + 1
         if not quiet:
-            print(f"[mfedmc_nn] round {r+1} val_acc={val_m['accuracy']:.2f} mods={selected_mods}")
+            print(f"[mfedmc_nn] round {r+1} val_{selection_metric}={score:.2f} mods={selected_mods}")
 
     if best_imu:
         global_imu.load_state_dict(best_imu)
         global_video.load_state_dict(best_vid)
-    final_m = evaluate(MFedMCClientModel(global_imu, global_video, best_fusions[picked[0]]).to(device), val_loader, device, num_classes, label_meta)
+    eval_fusion = FusionClassifier(num_classes=num_classes).to(device)
+    if best_fusion is not None:
+        eval_fusion.load_state_dict(best_fusion)
+    else:
+        eval_fusion = average_fusion(local_fusions, active)
+    final_m = evaluate(MFedMCClientModel(global_imu, global_video, eval_fusion).to(device), eval_loader, device, num_classes, label_meta)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    tag = f"{stamp}_mfedmc_nn_participating_{task_tag(task)}_s{seed}"
+    tag = f"{stamp}_mfedmc_nn_{eval_split}_{task_tag(task)}_s{seed}"
+    if run_profile:
+        tag += f"_{run_profile}"
     if use_client_modality_ratio:
         tag += "_cmr"
     if sample_visual_missing_rate > 0:
@@ -209,7 +244,9 @@ def run_mfedmc_nn(
     result = {
         **label_meta,
         "method": "mfedmc_nn",
-        "val_metrics": final_m,
+        "best_round": best_round,
+        f"{eval_split}_metrics": final_m,
+        "val_metrics": final_m if eval_split == "val" else None,
         "comm_summary": comm.summary(),
         "round_history": round_history,
         "use_client_modality_ratio": use_client_modality_ratio,

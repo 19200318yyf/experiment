@@ -29,6 +29,40 @@ class FusionClassifier(nn.Module):
         return self.head(z)
 
 
+class AttentionFusion(nn.Module):
+    """Two-modality attention pooling used as the FedMultimodal-style fusion head."""
+
+    def __init__(self, d_hid: int = 128, num_classes: int = 2):
+        super().__init__()
+        self.score = nn.Linear(d_hid, 1)
+        self.head = nn.Sequential(
+            nn.Linear(d_hid, d_hid),
+            nn.ReLU(),
+            nn.Linear(d_hid, num_classes),
+        )
+
+    def forward(self, h_imu: torch.Tensor, h_video: torch.Tensor) -> torch.Tensor:
+        tokens = torch.stack([h_imu, h_video], dim=1)
+        weights = torch.softmax(self.score(tokens), dim=1)
+        fused = (tokens * weights).sum(dim=1)
+        return self.head(fused)
+
+
+class FedAvgAttention(nn.Module):
+    """FedAvg + attention fusion over IMU and video embeddings."""
+
+    def __init__(self, num_classes: int = 2, d_hid: int = 128):
+        super().__init__()
+        self.imu_encoder = IMUEncoder(d_hid=d_hid)
+        self.video_encoder = VideoEncoder(d_hid=d_hid)
+        self.fusion = AttentionFusion(d_hid=d_hid, num_classes=num_classes)
+
+    def forward(self, imu: torch.Tensor, camera: torch.Tensor) -> torch.Tensor:
+        hi = self.imu_encoder.encode_vector(imu)
+        hv = self.video_encoder.encode_vector(camera)
+        return self.fusion(hi, hv)
+
+
 class FedAvgMultimodal(nn.Module):
     """全局编码器 + 全局融合分类头。"""
 

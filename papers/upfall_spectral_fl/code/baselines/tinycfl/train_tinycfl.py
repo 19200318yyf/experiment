@@ -183,6 +183,10 @@ def run_tinycfl(
     output_dir: Path | None = None,
     quiet: bool = False,
     run_profile: str | None = None,
+    eval_split: str = "val",
+    selection_metric: str = "macro_f1",
+    inner_val_trial: int | None = None,
+    num_clients: int = 15,
 ) -> dict:
     variant = VARIANT_MAP.get(method, "full")
     cfg = resolve_task(task)
@@ -193,12 +197,21 @@ def run_tinycfl(
     ckpt_dir = frontend_ckpt_dir or (PHASE5_DIR / "checkpoints" / "tinycfl_frontend")
     imu_ckpt, vid_ckpt = resolve_ckpt_paths(ckpt_dir, task, frontend_seed=FRONTEND_PRETRAIN_SEED)
 
+    from baselines.protocol_utils import split_inner_val
+
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train_samples = load_v2_samples(protocol_dir, "train")
-    val_samples = load_v2_samples(protocol_dir, "val")
-    client_loaders = build_client_loaders(train_samples, 15, batch_size, label_key)
-    val_loader = DataLoader(V2Dataset(val_samples, label_key), batch_size=batch_size, collate_fn=collate) if val_samples else None
+    eval_samples = load_v2_samples(protocol_dir, eval_split)
+    if inner_val_trial is not None:
+        train_samples, select_samples = split_inner_val(train_samples, int(inner_val_trial))
+    elif eval_split == "val":
+        select_samples = eval_samples
+    else:
+        select_samples = load_v2_samples(protocol_dir, "val")
+    client_loaders = build_client_loaders(train_samples, num_clients, batch_size, label_key)
+    select_loader = DataLoader(V2Dataset(select_samples, label_key), batch_size=batch_size, collate_fn=collate) if select_samples else None
+    eval_loader = DataLoader(V2Dataset(eval_samples, label_key), batch_size=batch_size, collate_fn=collate)
 
     imu_fe = load_frontend_sd(imu_ckpt)
     vid_fe = load_frontend_sd(vid_ckpt)
@@ -254,42 +267,44 @@ def run_tinycfl(
             imu_updates, video_updates, imu_counts, video_counts,
         )
         apply_state(global_m, imu_stack, vid_stack, global_sd, imu_sd, video_sd)
-        m_imu, m_vid, m_ens = evaluate_tinycfl(global_m, imu_stack, vid_stack, val_loader, device, num_classes, label_meta)
-        m_mean = _mean_metrics(m_imu, m_vid)
-        score = m_mean.get("accuracy", 0.0)
+        m_imu, m_vid, m_ens = evaluate_tinycfl(global_m, imu_stack, vid_stack, select_loader, device, num_classes, label_meta)
+        score = float(m_ens.get(selection_metric, m_ens.get("accuracy", 0.0)))
         rec = comm.end_round()
         rec.update(round_loss)
-        rec["val_accuracy_modality_mean"] = score
+        rec["val_accuracy"] = float(m_ens.get("accuracy", 0.0))
+        rec["val_macro_f1"] = float(m_ens.get("macro_f1", 0.0))
+        rec["selection_score"] = score
         round_history.append(rec)
-        if score > best_score:
+        if select_loader is not None and score > best_score:
             best_score = score
             best_round = r + 1
             best_state = (copy.deepcopy(global_sd), copy.deepcopy(imu_sd), copy.deepcopy(video_sd))
         if not quiet:
-            print(f"[{method}] round {r+1} modality_mean_acc={score:.2f}")
+            print(f"[{method}] round {r+1} ens_{selection_metric}={score:.2f}")
 
     if best_state:
         apply_state(global_m, imu_stack, vid_stack, *best_state)
-    m_imu, m_vid, m_ens = evaluate_tinycfl(global_m, imu_stack, vid_stack, val_loader, device, num_classes, label_meta)
+    m_imu, m_vid, m_ens = evaluate_tinycfl(global_m, imu_stack, vid_stack, eval_loader, device, num_classes, label_meta)
     m_mean = _mean_metrics(m_imu, m_vid)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     profile_suffix = f"_{run_profile}" if run_profile else ""
-    run_dir = (output_dir or PHASE5_RUNS_DIR) / f"{stamp}_{method}_participating_v2fp_{task_tag(task)}_s{seed}{profile_suffix}"
+    run_dir = (output_dir or PHASE5_RUNS_DIR) / f"{stamp}_{method}_{eval_split}_{task_tag(task)}_s{seed}{profile_suffix}"
     run_dir.mkdir(parents=True, exist_ok=True)
 
     result = {
         **label_meta,
         "method": "tinycfl_adapted_mlp",
         "variant": variant,
-        "primary_eval": "modality_mean",
-        "best_val_acc_modality_mean": best_score,
-        "best_round": best_round,
-        "val_metrics_imu": m_imu,
-        "val_metrics_video": m_vid,
-        "val_metrics_modality_mean": m_mean,
-        "val_metrics_ens": m_ens,
-        "val_metrics": m_mean,
+        "primary_eval": "ensemble",
+        "best_val_score": best_score,
+        "best_round": best_round if select_loader is not None else rounds,
+        "val_metrics_imu": m_imu if eval_split == "val" else None,
+        "val_metrics_video": m_vid if eval_split == "val" else None,
+        "val_metrics_modality_mean": m_mean if eval_split == "val" else None,
+        "val_metrics_ens": m_ens if eval_split == "val" else None,
+        f"{eval_split}_metrics": m_ens,
+        "val_metrics": m_ens if eval_split == "val" else m_ens,
         "round_history": round_history,
         "comm_summary": comm.summary(),
     }
