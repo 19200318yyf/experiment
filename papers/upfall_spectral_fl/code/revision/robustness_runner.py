@@ -35,7 +35,11 @@ def _spectral_options(config: dict) -> dict:
     }
 
 
-def load_trained_model(run_dir: Path, device: torch.device) -> tuple[torch.nn.Module, dict]:
+def load_trained_model(
+    run_dir: Path,
+    device: torch.device,
+    checkpoint_names: tuple[str, ...] | None = None,
+) -> tuple[torch.nn.Module, dict]:
     config = json.loads((run_dir / "run_config.json").read_text(encoding="utf-8"))
     task = resolve_task(config["task"])
     model = build_fusion_model(
@@ -43,16 +47,14 @@ def load_trained_model(run_dir: Path, device: torch.device) -> tuple[torch.nn.Mo
         int(task["num_classes"]),
         spectral_options=_spectral_options(config),
     ).to(device)
-    checkpoint_path = run_dir / "round50_checkpoint.pt"
-    if not checkpoint_path.exists():
-        checkpoint_path = run_dir / "model.pt"
-    if not checkpoint_path.exists():
-        checkpoint_path = run_dir / "best_model.pt"
-    if not checkpoint_path.exists():
+    names = checkpoint_names or ("round50_checkpoint.pt", "model.pt", "best_model.pt")
+    checkpoint_path = next((run_dir / name for name in names if (run_dir / name).exists()), None)
+    if checkpoint_path is None:
         raise FileNotFoundError(f"checkpoint not found in {run_dir}")
     state = torch.load(checkpoint_path, map_location=device, weights_only=True)
     model.load_state_dict(state)
     model.eval()
+    config["_loaded_checkpoint"] = str(checkpoint_path)
     return model, config
 
 
@@ -142,9 +144,10 @@ def run_robustness_suite(
     eval_split: str,
     output_dir: Path,
     batch_size: int = 16,
+    checkpoint_names: tuple[str, ...] | None = None,
 ) -> dict:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model, config = load_trained_model(run_dir, device)
+    model, config = load_trained_model(run_dir, device, checkpoint_names=checkpoint_names)
     task = resolve_task(config["task"])
     label_meta = {key: value for key, value in task.items() if key != "num_classes"}
     samples = load_samples(protocol_dir, eval_split)
@@ -242,6 +245,7 @@ def run_robustness_suite(
         "eval_split": eval_split,
         "seed": seed,
         "task": config["task"],
+        "checkpoint": config.get("_loaded_checkpoint"),
         "conditions": conditions,
     }
     (output_dir / "robustness_metrics.json").write_text(
