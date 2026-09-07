@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "time": "2026-09-06T11:05:04.046065+00:00",
+  "snapshot_sha256": "3ad3212f3b9c19056528b3c5226e72cb10eec5088ff4782aa3b4a06edc805c0b",
+  "models": {
+    "A4PLR": {
+      "parameters": 499371,
+      "eval_repeat_identical": true,
+      "shuffle_max_logit_delta": 1.1920928955078125e-07,
+      "finite_all_gradients": true,
+      "deepcopy_forward_pass": true
+    },
+    "A4SCG": {
+      "parameters": 507628,
+      "eval_repeat_identical": true,
+      "shuffle_max_logit_delta": 9.417533874511719e-06,
+      "finite_all_gradients": true,
+      "deepcopy_forward_pass": true,
+      "controlled_shuffle_delta": 0.012641698122024536
+    },
+    "A4ECG": {
+      "parameters": 507628,
+      "eval_repeat_identical": true,
+      "shuffle_max_logit_delta": 1.1920928955078125e-07,
+      "finite_all_gradients": true,
+      "deepcopy_forward_pass": true,
+      "controlled_shuffle_delta": 1.1920928955078125e-07
+    }
+  },
+  "legacy_checkpoint": "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase15_macsf_o2_locked/runs/20260817_105232_fedavg_A4PLR_multiclass_s42_phase15_a2_A2_f0_A4PLR_s42/model.pt",
+  "legacy_checkpoint_sha256": "768af1c281c0f0cc08d99b42a157cfef797207047a31e3de12548f1cbd06227a",
+  "protocol_counts": {
+    "protocol_subject_heldout_strict_fold0_v1_fallpos": {
+      "train_events": 263,
+      "selection_events": 131,
+      "evaluation_events": 99
+    },
+    "protocol_subject_heldout_strict_fold1_v1_fallpos": {
+      "train_events": 263,
+      "selection_events": 131,
+      "evaluation_events": 99
+    },
+    "protocol_subject_heldout_strict_fold2_v1_fallpos": {
+      "train_events": 264,
+      "selection_events": 132,
+      "evaluation_events": 97
+    },
+    "protocol_subject_heldout_strict_fold3_v1_fallpos": {
+      "train_events": 263,
+      "selection_events": 131,
+      "evaluation_events": 99
+    },
+    "protocol_subject_heldout_strict_fold4_v1_fallpos": {
+      "train_events": 263,
+      "selection_events": 131,
+      "evaluation_events": 99
+    },
+    "protocol_dev_v2_fallpos": {
+      "train_events": 165,
+      "selection_events": 164,
+      "evaluation_events": 164
+    },
+    "protocol_final_v2_fallpos": {
+      "train_events": 165,
+      "selection_events": 164,
+      "evaluation_events": 164
+    }
+  },
+  "limitations": [
+    "synthetic shuffle sensitivity is structural, not accuracy evidence",
+    "P1 selection and evaluation use the same development data"
+  ]
+}

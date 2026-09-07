@@ -1,0 +1,222 @@
+# Phase17 supplement ordered queue
+job_id	experiment	stage	fed_method	method_internal	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	num_clients	clients_per_round	selection_metric	require_disjoint_clients	num_segments	fft_length	window	keep_dc	lr_schedule	warmup_rounds	min_learning_rate	weight_decay	fedprox_mu	inner_val_trial
+E2_dev_A4PLU_s42	E2	A1	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PLU_s43	E2	A1	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PLU_s44	E2	A1	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PLU_s45	E2	A1	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PLU_s46	E2	A1	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_strict_f0_A4PLU_s42	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PLU_s43	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PLU_s44	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PLU_s45	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PLU_s46	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PLU_s42	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PLU_s43	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PLU_s44	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PLU_s45	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PLU_s46	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PLU_s42	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PLU_s43	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PLU_s44	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PLU_s45	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PLU_s46	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PLU_s42	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PLU_s43	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PLU_s44	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PLU_s45	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PLU_s46	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PLU_s42	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PLU_s43	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PLU_s44	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PLU_s45	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PLU_s46	E2	A2	fedavg	A4PLU	MACSF-unnormalized	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_dev_A4PL_s42	E2	A1	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PL_s43	E2	A1	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PL_s44	E2	A1	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PL_s45	E2	A1	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_dev_A4PL_s46	E2	A1	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E2_strict_f0_A4PL_s42	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PL_s43	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PL_s44	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PL_s45	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f0_A4PL_s46	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PL_s42	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PL_s43	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PL_s44	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PL_s45	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f1_A4PL_s46	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PL_s42	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PL_s43	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PL_s44	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PL_s45	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f2_A4PL_s46	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PL_s42	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PL_s43	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PL_s44	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PL_s45	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f3_A4PL_s46	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PL_s42	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PL_s43	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PL_s44	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PL_s45	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E2_strict_f4_A4PL_s46	E2	A2	fedavg	A4PL	MACSF-full-complex	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_dev_A4PLR_s42	E5	A1	fedavg	A4PLR	MACSF	binary	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E5_dev_A4PLR_s43	E5	A1	fedavg	A4PLR	MACSF	binary	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E5_dev_A4PLR_s44	E5	A1	fedavg	A4PLR	MACSF	binary	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E5_dev_A4PLR_s45	E5	A1	fedavg	A4PLR	MACSF	binary	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E5_dev_A4PLR_s46	E5	A1	fedavg	A4PLR	MACSF	binary	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E5_strict_f0_A4PLR_s42	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f0_A4PLR_s43	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f0_A4PLR_s44	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f0_A4PLR_s45	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f0_A4PLR_s46	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f1_A4PLR_s42	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f1_A4PLR_s43	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f1_A4PLR_s44	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f1_A4PLR_s45	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f1_A4PLR_s46	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f2_A4PLR_s42	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f2_A4PLR_s43	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f2_A4PLR_s44	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f2_A4PLR_s45	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f2_A4PLR_s46	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f3_A4PLR_s42	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f3_A4PLR_s43	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f3_A4PLR_s44	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f3_A4PLR_s45	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f3_A4PLR_s46	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f4_A4PLR_s42	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f4_A4PLR_s43	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f4_A4PLR_s44	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f4_A4PLR_s45	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_strict_f4_A4PLR_s46	E5	A2	fedavg	A4PLR	MACSF	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	12	accuracy	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_trial3_A4PLR_s42	E5	A3	fedavg	A4PLR	MACSF	binary	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.0005	15	12	accuracy	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_trial3_A4PLR_s43	E5	A3	fedavg	A4PLR	MACSF	binary	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.0005	15	12	accuracy	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_trial3_A4PLR_s44	E5	A3	fedavg	A4PLR	MACSF	binary	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.0005	15	12	accuracy	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_trial3_A4PLR_s45	E5	A3	fedavg	A4PLR	MACSF	binary	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.0005	15	12	accuracy	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E5_trial3_A4PLR_s46	E5	A3	fedavg	A4PLR	MACSF	binary	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.0005	15	12	accuracy	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E1_dev_IMUL_s42	E1	A1	fedavg	IMUL	IMU-only	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_IMUL_s43	E1	A1	fedavg	IMUL	IMU-only	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_IMUL_s44	E1	A1	fedavg	IMUL	IMU-only	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_IMUL_s45	E1	A1	fedavg	IMUL	IMU-only	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_IMUL_s46	E1	A1	fedavg	IMUL	IMU-only	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_VIDEOL_s42	E1	A1	fedavg	VIDEOL	Video-only	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_VIDEOL_s43	E1	A1	fedavg	VIDEOL	Video-only	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_VIDEOL_s44	E1	A1	fedavg	VIDEOL	Video-only	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_VIDEOL_s45	E1	A1	fedavg	VIDEOL	Video-only	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_VIDEOL_s46	E1	A1	fedavg	VIDEOL	Video-only	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_A0L_s42	E1	A1	fedavg	A0L	Feature-concat	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_A0L_s43	E1	A1	fedavg	A0L	Feature-concat	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_A0L_s44	E1	A1	fedavg	A0L	Feature-concat	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_A0L_s45	E1	A1	fedavg	A0L	Feature-concat	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E1_dev_A0L_s46	E1	A1	fedavg	A0L	Feature-concat	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_fedprox_dev_A1L_s42	E4	A1	fedprox	A1L	FedProx	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	
+E4_fedprox_dev_A1L_s43	E4	A1	fedprox	A1L	FedProx	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	
+E4_fedprox_dev_A1L_s44	E4	A1	fedprox	A1L	FedProx	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	
+E4_fedprox_dev_A1L_s45	E4	A1	fedprox	A1L	FedProx	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	
+E4_fedprox_dev_A1L_s46	E4	A1	fedprox	A1L	FedProx	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	
+E4_fedprox_strict_f0_A1L_s42	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f0_A1L_s43	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f0_A1L_s44	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f0_A1L_s45	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f0_A1L_s46	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f1_A1L_s42	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f1_A1L_s43	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f1_A1L_s44	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f1_A1L_s45	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f1_A1L_s46	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f2_A1L_s42	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f2_A1L_s43	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f2_A1L_s44	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f2_A1L_s45	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f2_A1L_s46	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f3_A1L_s42	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f3_A1L_s43	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f3_A1L_s44	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f3_A1L_s45	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f3_A1L_s46	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f4_A1L_s42	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f4_A1L_s43	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f4_A1L_s44	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f4_A1L_s45	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_fedprox_strict_f4_A1L_s46	E4	A2	fedprox	A1L	FedProx	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.01	2
+E4_scaffold_dev_A1L_s42	E4	A1	scaffold	A1L	SCAFFOLD	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_scaffold_dev_A1L_s43	E4	A1	scaffold	A1L	SCAFFOLD	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_scaffold_dev_A1L_s44	E4	A1	scaffold	A1L	SCAFFOLD	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_scaffold_dev_A1L_s45	E4	A1	scaffold	A1L	SCAFFOLD	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_scaffold_dev_A1L_s46	E4	A1	scaffold	A1L	SCAFFOLD	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_scaffold_strict_f0_A1L_s42	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f0_A1L_s43	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f0_A1L_s44	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f0_A1L_s45	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f0_A1L_s46	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f1_A1L_s42	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f1_A1L_s43	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f1_A1L_s44	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f1_A1L_s45	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f1_A1L_s46	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f2_A1L_s42	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f2_A1L_s43	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f2_A1L_s44	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f2_A1L_s45	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f2_A1L_s46	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f3_A1L_s42	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f3_A1L_s43	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f3_A1L_s44	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f3_A1L_s45	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f3_A1L_s46	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f4_A1L_s42	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f4_A1L_s43	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f4_A1L_s44	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f4_A1L_s45	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_scaffold_strict_f4_A1L_s46	E4	A2	scaffold	A1L	SCAFFOLD	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+E4_fedper_dev_A1L_s42	E4	A1	fedper	A1L	FedPer	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_fedper_dev_A1L_s43	E4	A1	fedper	A1L	FedPer	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_fedper_dev_A1L_s44	E4	A1	fedper	A1L	FedPer	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_fedper_dev_A1L_s45	E4	A1	fedper	A1L	FedPer	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E4_fedper_dev_A1L_s46	E4	A1	fedper	A1L	FedPer	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_default_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_default_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_default_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_default_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_default_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments1_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	1		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments1_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	1		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments1_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	1		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments1_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	1		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments1_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	1		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments2_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	2		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments2_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	2		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments2_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	2		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments2_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	2		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments2_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	2		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments8_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	8		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments8_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	8		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments8_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	8		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments8_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	8		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_segments8_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	8		rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft16_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4	16	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft16_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4	16	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft16_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4	16	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft16_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4	16	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft16_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4	16	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft32_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4	32	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft32_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4	32	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft32_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4	32	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft32_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4	32	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_fft32_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4	32	rectangular	1	cosine	5	1e-5	0	0.0	
+E3_hann_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hann	1	cosine	5	1e-5	0	0.0	
+E3_hann_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hann	1	cosine	5	1e-5	0	0.0	
+E3_hann_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hann	1	cosine	5	1e-5	0	0.0	
+E3_hann_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hann	1	cosine	5	1e-5	0	0.0	
+E3_hann_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hann	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	

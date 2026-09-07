@@ -1,0 +1,32 @@
+# TinyCFL 200-round fair comparison (A1+A2)
+job_id	stage	method	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	clients_per_round	selection_metric	lr_schedule	warmup_rounds	inner_val_trial	frontend_ckpt_dir
+A1_tinycfl_r200_s42	A1	tinycfl_full	TinyCFL	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.001	12	macro_f1	constant	0		
+A1_tinycfl_r200_s43	A1	tinycfl_full	TinyCFL	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.001	12	macro_f1	constant	0		
+A1_tinycfl_r200_s44	A1	tinycfl_full	TinyCFL	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.001	12	macro_f1	constant	0		
+A1_tinycfl_r200_s45	A1	tinycfl_full	TinyCFL	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.001	12	macro_f1	constant	0		
+A1_tinycfl_r200_s46	A1	tinycfl_full	TinyCFL	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.001	12	macro_f1	constant	0		
+A2_f0_tinycfl_r200_s42	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold0
+A2_f0_tinycfl_r200_s43	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold0
+A2_f0_tinycfl_r200_s44	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold0
+A2_f0_tinycfl_r200_s45	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold0
+A2_f0_tinycfl_r200_s46	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold0
+A2_f1_tinycfl_r200_s42	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold1
+A2_f1_tinycfl_r200_s43	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold1
+A2_f1_tinycfl_r200_s44	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold1
+A2_f1_tinycfl_r200_s45	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold1
+A2_f1_tinycfl_r200_s46	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold1
+A2_f2_tinycfl_r200_s42	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold2
+A2_f2_tinycfl_r200_s43	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold2
+A2_f2_tinycfl_r200_s44	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold2
+A2_f2_tinycfl_r200_s45	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold2
+A2_f2_tinycfl_r200_s46	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold2
+A2_f3_tinycfl_r200_s42	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold3
+A2_f3_tinycfl_r200_s43	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold3
+A2_f3_tinycfl_r200_s44	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold3
+A2_f3_tinycfl_r200_s45	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold3
+A2_f3_tinycfl_r200_s46	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold3
+A2_f4_tinycfl_r200_s42	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold4
+A2_f4_tinycfl_r200_s43	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold4
+A2_f4_tinycfl_r200_s44	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold4
+A2_f4_tinycfl_r200_s45	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold4
+A2_f4_tinycfl_r200_s46	A2	tinycfl_full	TinyCFL	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_fold4

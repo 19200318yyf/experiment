@@ -1,0 +1,37 @@
+# queue_B8_cosine1d.txt
+job_id	experiment	stage	fed_method	method_internal	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	num_clients	clients_per_round	selection_metric	require_disjoint_clients	num_segments	fft_length	window	keep_dc	lr_schedule	warmup_rounds	min_learning_rate	weight_decay	fedprox_mu	inner_val_trial
+B8_1_P1_A4COS_s42	B8_1	P1	fedavg	A4COS	cosine1d	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+B8_1_P1_A4COS_s43	B8_1	P1	fedavg	A4COS	cosine1d	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+B8_1_P1_A4COS_s44	B8_1	P1	fedavg	A4COS	cosine1d	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+B8_1_P1_A4COS_s45	B8_1	P1	fedavg	A4COS	cosine1d	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+B8_1_P1_A4COS_s46	B8_1	P1	fedavg	A4COS	cosine1d	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	
+B8_1_P2_f0_A4COS_s42	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f0_A4COS_s43	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f0_A4COS_s44	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f0_A4COS_s45	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f0_A4COS_s46	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f1_A4COS_s42	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f1_A4COS_s43	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f1_A4COS_s44	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f1_A4COS_s45	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f1_A4COS_s46	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f2_A4COS_s42	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f2_A4COS_s43	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f2_A4COS_s44	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f2_A4COS_s45	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f2_A4COS_s46	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f3_A4COS_s42	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f3_A4COS_s43	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f3_A4COS_s44	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f3_A4COS_s45	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f3_A4COS_s46	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f4_A4COS_s42	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f4_A4COS_s43	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f4_A4COS_s44	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f4_A4COS_s45	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P2_f4_A4COS_s46	B8_1	P2	fedavg	A4COS	cosine1d	multiclass	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	12	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P3_A4COS_s42	B8_1	P3	fedavg	A4COS	cosine1d	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P3_A4COS_s43	B8_1	P3	fedavg	A4COS	cosine1d	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P3_A4COS_s44	B8_1	P3	fedavg	A4COS	cosine1d	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P3_A4COS_s45	B8_1	P3	fedavg	A4COS	cosine1d	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2
+B8_1_P3_A4COS_s46	B8_1	P3	fedavg	A4COS	cosine1d	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	0	4		rectangular	1	cosine	5	1e-5	0	0.0	2

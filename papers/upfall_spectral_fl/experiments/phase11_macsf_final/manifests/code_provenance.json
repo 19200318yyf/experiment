@@ -1,0 +1,12 @@
+{
+  "method_paper": "MACSF",
+  "method_internal": "A4PL",
+  "code_files": [
+    "/home/shaokun/FL-FD/papers/upfall_spectral_fl/code/proposed/fusion_models.py",
+    "/home/shaokun/FL-FD/papers/upfall_spectral_fl/code/revision/unified_runner.py"
+  ],
+  "code_sha256": {
+    "papers/upfall_spectral_fl/code/proposed/fusion_models.py": "4eac4def54f2c5a41614fc6359ae2271e2d443afb57558f1d4bdf377312e4865",
+    "papers/upfall_spectral_fl/code/revision/unified_runner.py": "adad8d164b4f75ca6ce5a6a093e23be56a526e48e122b1780a17863f9a44d8ed"
+  }
+}

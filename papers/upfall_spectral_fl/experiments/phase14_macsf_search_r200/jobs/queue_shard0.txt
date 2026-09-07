@@ -1,0 +1,20 @@
+# Phase14 participating-client 200-round search
+job_id	stage	method_internal	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	num_clients	clients_per_round	checkpoint_rule	selection_metric	require_disjoint_clients	num_segments	fft_length	window	keep_dc	lr_schedule	warmup_rounds	min_learning_rate	weight_decay	spectral_zero_init	spectral_alpha_warmup_rounds	spectral_learnable_alpha	spectral_alpha_init	spectral_lr_mult
+L1_A1L_s42	L1	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	constant	0	1e-5	0	0	0	0	0.1	1
+L2_A4PLR_s42	L2	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	constant	0	1e-5	0	0	0	0	0.1	1
+L1_A1L_s43	L1	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	constant	0	1e-5	0	0	0	0	0.1	1
+L2_A4PLR_s43	L2	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	constant	0	1e-5	0	0	0	0	0.1	1
+L1_A1L_s44	L1	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	constant	0	1e-5	0	0	0	0	0.1	1
+L2_A4PLR_s44	L2	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	constant	0	1e-5	0	0	0	0	0.1	1
+O1_A1L_s42	O1	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O1_A1L_s43	O1	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O1_A1L_s44	O1	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O1_A4PLR_s42	O1	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O1_A4PLR_s43	O1	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O1_A4PLR_s44	O1	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.001	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O2_A1L_s42	O2	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O2_A1L_s43	O2	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O2_A1L_s44	O2	A1L	Temporal-gate	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O2_A4PLR_s42	O2	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O2_A4PLR_s43	O2	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1
+O2_A4PLR_s44	O2	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	best_validation_and_milestones	macro_f1	1	4		rectangular	1	cosine	5	1e-5	0	0	0	0	0.1	1

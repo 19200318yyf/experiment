@@ -1,0 +1,1560 @@
+% !TEX program = pdflatex
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+%\usepackage{ulem}
+\ifCLASSINFOpdf
+\else
+\fi
+\usepackage{helvet,amsmath,array,textcomp,stfloats,verbatim,xcolor, cases,amsfonts,amssymb,color,url,bm,multirow,booktabs,algorithm,algorithmic,indentfirst,picinpar,graphicx,cite,subfigure,caption,float,fancyhdr,hyperref,soul,makecell}
+\usepackage[UTF8, fontset=none]{ctex}
+% pdfLaTeX 下 ctex 2.5+ 不再提供字集文件（adobe/fandol 均不可用），
+% 需用 fontset=none 并手动把 CJK 默认字体族指到 cjk 宏包自带的 gbsn/gkai。
+\def\CJKrmdefault{gbsn}
+\def\CJKsfdefault{gbsn}
+\def\CJKttdefault{gkai}
+\usepackage{graphicx}
+\usepackage[subfigure]{tocloft}
+\usepackage[font=small]{caption} 
+\usepackage{url}
+\usepackage{enumerate}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{color}
+\usepackage[section]{placeins}%确保图不会跑到参考文献后
+
+\usepackage[author={Nian Xia},color=red,icon=Comment,open=true]{pdfcomment}
+\urlstyle{rm}  
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\definecolor{mygray}{gray}{.9}
+\definecolor{mypink}{rgb}{.99,.91,.95}
+\definecolor{mycyan}{cmyk}{.3,0,0,0}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proof}{Proof}
+\newtheorem{remark}{Remark}
+\newcounter{MYtempeqncnt}
+\hypersetup{colorlinks=true,allcolors=black,pdfstartview=Fit,breaklinks=true}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\usepackage{array}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}} %改require成input
+\renewcommand{\algorithmicensure}{\textbf{Output:}} %改ensure成output
+% UP-Fall 数据集引用的简写命令（与正文其他 .tex 版本一致，需在导言区定义）
+\providecommand{\UPFallDatasetCite}{\cite{martinez2019upfall}}
+
+\begin{document}
+\title{Motion-Aligned Cross-Spectral Fusion for Federated Multimodal Fall Detection}
+
+\author{作者姓名\thanks{请填写作者单位、导师信息与联系方式。}% <-this % stops a space
+\thanks{请填写收稿与修订日期。}}% <-this % stops a space
+
+% The paper headers
+\markboth{硕士学位论文}%
+{作者姓名：Motion-Aligned Cross-Spectral Fusion for Federated Multimodal Fall Detection}
+
+%\IEEEpubid{0000--0000/00\$00.00~\copyright~2021 IEEE}
+% Remember, if you use this you must call \IEEEpubidadjcol in the second
+% column for its text to clear the IEEEpubid mark.
+
+\maketitle
+\begin{abstract}
+用户级联邦多模态跌倒检测以不同用户的惯性与视觉观测作为数据组织单元，在减少原始数据集中传输的同时协同训练共享模型。惯性信号与视频特征在采样方式、时间粒度和特征空间上差异显著，事件级配对又不提供逐点同步关系，直接拼接或高层语义融合难以刻画两类模态对同一运动过程的协同变化。本文提出运动对齐交叉频谱融合方法（Motion-Aligned Cross-Spectral Fusion，MACSF）：从IMU序列与视频特征分别构造具有共同运动含义的一维运动变化序列，在归一化相对动作进程上重采样并划分为局部片段，对位置对应的片段计算能量归一化交叉频谱并提取实部（共谱），经线性投影映射到时域语义空间后，在事件级汇聚并补充时域表示。全部计算位于客户端本地，不改变服务器端的联邦平均流程。在UP-Fall数据集上以15名受试者构成客户端进行验证，MACSF在11类细粒度活动识别中取得$96.47\pm0.51\%$的开发验证Macro-F1，在严格未见受试者五折测试中取得$87.09\pm3.95\%$，在独立试次测试中取得$92.09\pm1.15\%$；相对同主干时域门控基线仅新增768个参数与约$0.154\%$的通信量。设计消融与输入扰动实验进一步用于考察能量归一化对交叉频谱表示的作用，以及模型在严格协议下对形态相近跌倒子类的处理。
+\end{abstract}
+
+\begin{IEEEkeywords}
+联邦学习，多模态融合，跌倒检测，交叉频谱，运动对齐
+\end{IEEEkeywords}
+
+\section{引言}
+\subsection{背景}
+随着人口老龄化程度不断加深，基于智能感知技术的老年安全监护受到广泛关注。跌倒具有突发性强、持续时间短和处置时效要求高等特点，及时识别跌倒及异常运动状态对于家庭照护和远程健康监护具有重要意义。随着可穿戴设备、视觉传感器和数据驱动方法的发展，跌倒检测已由基于经验阈值的判别逐步转向从多通道时序、视频、深度图和骨架序列中学习动作表征~\cite{mubashir2013survey,mahmud2026elderlyfall,wang2019deep}。
+
+现有跌倒检测主要依赖可穿戴、视觉和环境感知设备，其中惯性传感器与视觉设备是多模态跌倒检测中两类具有代表性的感知来源。IMU 可通过加速度和角速度记录人体运动强度、旋转和冲击变化，视觉信息则能够描述人体姿态、运动方向和动作过程，两类模态分别从物理运动响应和外部动作形态刻画人体活动，具有较强的互补性~\cite{lara2013survey,sun2023humanreview}。因此，多模态跌倒检测的关键不仅在于联合不同数据来源，还在于有效建模不同模态在时间结构、表示尺度和动作语义上的对应关系~\cite{baltrusaitis2019multimodal,ni2024multimodalwearable}。然而，惯性信号与视觉特征在采样方式、序列长度和特征空间上存在明显差异，常规特征拼接或高层表示融合难以直接刻画两类模态对同一运动过程的协同变化，如何从具有共同运动含义的动态信息中建立更具判别力的跨模态关系，仍是值得进一步研究的问题。
+
+公开多模态数据集为上述研究提供了实验基础。UP-Fall 同时包含可穿戴传感器、摄像机和环境传感器记录，并覆盖多种跌倒动作与日常活动，为多模态跌倒检测提供了较完整的测试平台~\cite{martinez2019upfall}；UR-Fall 则结合深度图、视频和加速度信息，为视觉与惯性信息的联合分析提供了另一类典型数据基础~\cite{kwolek2014urfall}。与此同时，健康监护数据通常分散在不同用户、家庭和设备侧，联邦学习通过客户端本地训练和服务器参数聚合，使多个数据持有方能够在减少原始数据集中传输的条件下协同学习共享模型~\cite{mcmahan2017communication,kairouz2021advances,aouedi2024federatedhar}。
+
+在上述联邦数据约束下，跌倒检测任务本身已由单一的跌倒/非跌倒判别逐步扩展至更加细粒度的活动识别：二分类任务关注风险事件的检出能力，而多类别任务还需区分不同跌倒方式及相近的日常活动，用于分析模型对动作阶段和姿态变化的判别能力。这两类任务对惯性与视觉联合建模提出了共同要求：既要刻画两类观测在局部动作过程中的协同变化，又要在用户级数据边界下保持训练代价可控。
+
+\subsection{研究动机与本文贡献}
+本文面向独居老人等需要持续监护人群的居家跌倒场景。用户佩戴集成加速度计和陀螺仪的可穿戴设备，家庭侧摄像机提供动作过程的视觉观测；IMU 反映身体运动的物理响应，视频描述姿态、运动方向与动作过程等外部形态，两类模态观察同一对象而信息侧重不同。居家视频可能包含个人外观、家庭环境与生活习惯，惯性信号也能反映个体行为模式，因此这类数据通常以用户为持有方、按活动事件本地留存。综合上述背景，本文研究的问题是：在用户级联邦的多模态跌倒检测中，如何在两类模态仅按活动事件配对、不提供逐点同步的前提下，刻画 IMU 与视频对同一运动过程的局部协同变化，同时兼顾细粒度活动识别、跨受试者泛化与训练代价。围绕该问题，存在三个相互关联的挑战。
+
+第一，惯性与视觉模态高度异构。两类信号在采样方式、序列长度、特征维度和语义粒度上并不一致，现有特征拼接、加权融合和高层交互主要在高维表示空间调整模态贡献，较少直接刻画两种模态对同一动作过程的协同动态。已有视频--IMU 联合表征、跨模态迁移和端侧活动识别研究表明，惯性与视觉信息之间存在可共享的动作线索~\cite{liu2021semantics,zhang2024masked,yeon2025watchhar}；对于跌倒这类包含失衡、快速下落、身体转动和接触冲击等阶段性变化的动作，如何把这种线索形式化为紧凑、可训练且判别力强的跨模态表示，是第一个需要解决的问题。
+
+第二，数据只在活动事件层面对应。IMU 采样点与视频帧的数量和起点不同，原始索引不提供逐点同步关系；只有处于同一相对动作阶段的两种观测才具有可比的动作语义。若直接把两路序列按全局表示比较，快速失衡、姿态转换和接触冲击等局部阶段容易被一并压缩。这要求在跨模态建模之前先建立基于相对动作进程的对齐关系，再在位置对应的局部片段上刻画协同变化。
+
+第三，建模须在用户级联邦约束下完成。不同用户的动作习惯、传感器响应和本地数据分布存在差异，跨模态关系计算应位于客户端本地模型内部，服务器仍只负责聚合模型参数，方法还需兼顾训练稳定性、跨受试者泛化以及参数、时延和通信开销~\cite{aouedi2024federatedhar,gobbetti2024fedmmahar,dahal2025felmar}。
+
+针对上述挑战，本文的主要贡献概括如下。
+
+\begin{enumerate}
+  \item \textbf{提出运动变化对齐的跨模态频域描述方法（对应前两点挑战）。}
+  针对惯性信号与视觉特征在表示空间与时间组织上的差异，从两种模态中分别构造具有共同运动含义的变化序列，将两条序列映射到共同的相对动作进程，并在位置对应的局部片段上计算能量归一化复交叉频谱。该描述从局部幅值和相位关系刻画 IMU 与视觉信息对同一动作过程的协同响应，并通过低维投影形成可与时域表示联合建模的跨模态辅助特征。
+
+  \item \textbf{设计完整的客户端内融合机制。}
+  将复交叉频谱关系经线性映射后与时域融合表示进行加性整合，形成运动对齐复交叉频谱融合方法；相关计算全部位于客户端本地模型内部，不引入额外跨节点通信，不改变服务器端的基本联邦聚合流程。
+
+  \item \textbf{在用户级联邦设置下开展多维实验验证。}
+  通过二分类跌倒检测、11类细粒度活动识别、严格未见受试者测试、输入扰动、核心模块消融及计算开销等实验，考察所提方法在识别性能、跨用户泛化、鲁棒性与训练代价之间的权衡。
+\end{enumerate}
+
+\subsection{本文组织结构}
+本文其余部分组织如下：第二章综述多模态跌倒检测、联邦健康感知及跨模态联邦学习相关研究，并据此明确本文的研究定位；第三章介绍联邦学习、多模态融合与频谱分析的基本概念，为后续章节提供方法基础；第四章介绍联邦多模态跌倒检测的系统模型与训练流程；第五章先形式化客户端多模态输入与两类识别任务，再详细说明所提出的运动变化对齐跨模态频域融合方法，包括时域主干、运动变化建模、归一化复交叉频谱、完整融合及联邦优化；第六章给出实验设置与结果分析，从总体性能、消融与稳定性、跨受试者泛化、鲁棒性以及计算和通信开销等方面评价所提方法；最后总结全文并讨论后续研究方向。
+
+\section{相关工作}
+
+\subsection{多模态跌倒检测与跨模态融合}
+
+跌倒检测是健康监护中具有代表性的风险活动识别任务，其难点不仅在于区分跌倒与正常日常活动，还在于识别坐下、躺下及快速姿态转换等与跌倒具有相似局部运动特征的行为~\cite{mubashir2013survey,lara2013survey,wang2019deep}。现有方法主要利用可穿戴惯性信号、RGB/深度视觉信息以及环境传感数据。其中，惯性传感器能够直接反映加速度、旋转和冲击等快速运动变化，视觉模态则能够描述人体姿态、运动方向及动作过程，两类信息分别从物理运动响应和外部动作形态刻画人体活动，具有明显的互补性~\cite{sun2023humanreview,ni2024multimodalwearable}。UP-Fall、UR-Fall 和 CMDFALL 等公开数据集进一步为视觉--惯性联合跌倒检测提供了实验基础~\cite{martinez2019upfall,kwolek2014urfall,tran2018cmdfall}。
+
+围绕这种模态互补性，现有研究主要从时序表示和多模态融合两个方面提高识别能力。Galv\~{a}o 等将 RGB 与加速度信息联合建模，验证了视觉与惯性信息在跌倒检测中的互补作用~\cite{galvao2021multimodal}；后续工作进一步利用时空网络、注意力及新型序列建模结构增强连续动作表征~\cite{yu2025realtime,shin2025multimodalfall,zhang2025fallmamba}。与此同时，视频--IMU 联合预训练、跨模态知识迁移和端侧多模态活动识别研究表明，不同感知模态之间除高层语义互补外，还存在可共享的动态动作信息~\cite{liu2021semantics,zhang2024masked,yeon2025watchhar}。
+
+从融合机制看，特征拼接、注意力、门控和跨模态交互是较为常见的实现方式~\cite{baltrusaitis2019multimodal}。这类方法主要在特征空间调整不同模态的贡献，但惯性与视觉数据通常具有不同的采样频率、序列长度和表示尺度，高层语义融合并不能直接刻画两类观测随同一动作过程产生的局部协同变化。对于包含失衡、快速下落、身体旋转和接触冲击等阶段性动态的跌倒动作，如何进一步利用同步惯性与视觉信息之间的运动关联，是多模态融合值得继续研究的问题。若把这一多模态融合问题放到多用户健康监护场景中，融合方法还需与用户级联邦约束同时满足，相关联邦健康感知与人体活动识别研究将在下一节展开。
+
+\subsection{联邦健康感知与人体活动识别}
+
+健康监护数据通常分散在个人设备、家庭终端和医疗机构中。联邦学习通过客户端本地优化与服务器模型聚合，使不同数据持有方能够在减少原始数据集中传输的情况下协同训练共享模型~\cite{mcmahan2017communication,kairouz2021advances}。需要强调的是，原始数据保留于本地并不等同于完整的隐私保护，模型更新仍可能泄露敏感信息，因此安全聚合、差分隐私等机制通常作为进一步的隐私增强手段~\cite{bonawitz2017secureaggregation,dwork2006differentialprivacy,rieke2020digitalhealth,kaissis2020medicalimaging}。
+
+用户异质性是联邦人体活动识别中的另一项核心问题。不同用户在动作习惯、传感器佩戴位置、类别分布和设备能力等方面存在差异，容易导致客户端更新方向不一致。FedProx 通过近端约束缓解本地训练偏移~\cite{li2020fedprox}，SCAFFOLD 利用控制变量校正客户端漂移~\cite{karimireddy2020scaffold}，FedPer 等个性化方法则通过区分共享参数与用户特定参数适应个体差异~\cite{arivazhagan2019fedper}。相关研究进一步将个性化、鲁棒性、概念漂移和端侧资源限制视为联邦 HAR 的重要问题~\cite{aouedi2024federatedhar}。
+
+联邦学习也已被用于跌倒检测及相关健康感知任务。FL-FD 将可穿戴与视觉信息引入联邦多模态跌倒检测，并在 UP-Fall 上开展二分类和多类别识别~\cite{qi2023flfd}；Afandy 等采用分层联邦框架联合处理跌倒判别与细粒度活动识别~\cite{afandy2024hierarchical}；FedFall 则进一步探索可穿戴与环境传感条件下的联邦跌倒检测~\cite{pathan2025fedfall}。这些工作验证了用户级联邦训练在跌倒检测中的可行性，但研究重点主要集中于训练组织、分类结构和一般多模态融合，客户端内部同步多模态观测之间的动态关系仍有进一步挖掘空间。若把客户端内部的模态构成与通信约束同时纳入视角，多模态联邦学习进一步在模态异构、知识共享与资源受限等条件下研究这类关系，下一节对此加以综述。
+
+\subsection{多模态联邦学习}
+
+多模态联邦学习进一步将模态融合与客户端异质性纳入统一训练框架。根据客户端的模态配置，现有研究大致涉及三类典型场景：一是客户端均具有完整且一致的多模态输入，重点研究本地融合与全局模型协同；二是不同客户端持有不同模态，需要在模态特定表示与共享知识之间建立联系；三是进一步考虑模态缺失、输入质量退化以及通信和计算资源受限等实际条件~\cite{che2023multimodalfederated,huang2024multimodalfederated,feng2023fedmultimodal}。这三类场景各对应一批代表性方法，其训练设置、核心问题与跨模态处理机制的逐项比较见表~\ref{tab:related_work_comparison}。
+
+围绕上述问题，已有研究分别从知识共享、缺失模态适应和资源效率等角度进行了探索。Yang 等通过共享全局分类器和模态相关私有分类器，实现运动与视觉异模态客户端之间的知识协同~\cite{yang2024crossmodal}；FedMMA-HAR 面向部分传感模态不可用的场景提高联邦活动识别能力~\cite{gobbetti2024fedmmahar}；MFedMC 通过联合选择参与客户端和上传模态，在异构网络中权衡识别性能与通信开销~\cite{yuan2024mmfedmc}；TinyCFL 则面向资源受限医疗物联网设备研究轻量化跨模态联邦学习~\cite{ibrar2026tinycfl}。这些方法主要解决客户端模态配置、缺失模态适应、知识共享以及资源约束等问题。
+
+综合来看，现有研究已经证明了惯性与视觉信息的互补性，并形成了面向模态异构、缺失模态和客户端资源差异的多模态联邦学习方法。然而，对于\textbf{客户端内部同时具有同步惯性与视觉观测的完整双模态场景}，现有代表性工作主要依赖特征融合或语义层知识交互，对同一动作过程中两类模态局部运动变化之间的关系关注相对有限。本文因此聚焦于同步 IMU 与视觉特征中的运动动态，将时间对齐后的跨模态运动关系构造为频域辅助表示，并在用户级联邦训练中考察其对跌倒检测、细粒度活动识别、训练稳定性及跨受试者泛化的作用。与主要解决模态补全、客户端选择或异模态知识共享的现有研究相比，本文的研究重点在于\textbf{完整双模态客户端内部的运动变化级跨模态关系建模}。表~\ref{tab:related_work_comparison} 对代表性研究及其主要侧重点进行比较。
+
+% \begin{table*}[t]
+% \centering
+% \caption{代表性方法的主要研究能力比较}
+% \label{tab:capability_comparison}
+% \small
+% \setlength{\tabcolsep}{6pt}
+% \renewcommand{\arraystretch}{1.12}
+
+% \begin{tabular}{lcccccc}
+% \toprule
+% 方法
+% & 联邦学习
+% & 多模态融合
+% & 缺失模态
+% & 通信/资源
+% & 跨用户泛化
+% & 动态跨模态关系 \\
+% \midrule
+% Galv\~{a}o 等~\cite{galvao2021multimodal}
+% & -- & $\checkmark$ & -- & -- & -- & -- \\
+
+% FL-FD~\cite{qi2023flfd}
+% & $\checkmark$ & $\checkmark$ & -- & -- & -- & -- \\
+
+% Yang 等~\cite{yang2024crossmodal}
+% & $\checkmark$ & $\checkmark$ & -- & -- & -- & -- \\
+
+% FedMMA-HAR~\cite{gobbetti2024fedmmahar}
+% & $\checkmark$ & $\checkmark$ & $\checkmark$ & -- & -- & -- \\
+
+% MFedMC~\cite{yuan2024mmfedmc}
+% & $\checkmark$ & $\checkmark$ & -- & $\checkmark$ & -- & -- \\
+
+% TinyCFL~\cite{ibrar2026tinycfl}
+% & $\checkmark$ & $\checkmark$ & -- & $\checkmark$ & -- & -- \\
+
+% \textbf{本文}
+% & $\checkmark$
+% & $\checkmark$
+% & $\checkmark^{*}$
+% & $\checkmark$
+% & $\checkmark$
+% & $\checkmark$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{代表性多模态跌倒检测与多模态联邦学习方法比较}
+\label{tab:related_work_comparison}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}p{0.14\textwidth}
+    >{\raggedright\arraybackslash}p{0.27\textwidth}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}p{0.20\textwidth}}
+\toprule
+\textbf{方法}
+& \textbf{训练与任务设置}
+& \textbf{核心研究问题}
+& \textbf{跨模态处理机制} \\
+\midrule
+
+Galv\~{a}o 等~\cite{galvao2021multimodal}
+& 集中式；RGB + 加速度；跌倒检测
+& 视觉与惯性信息的联合跌倒识别
+& 特征级融合 \\
+
+FL-FD~\cite{qi2023flfd}
+& 用户级联邦；可穿戴 + 视觉；跌倒检测/活动识别
+& 联邦场景下的多模态跌倒识别
+& 输入/特征融合 \\
+
+Yang 等~\cite{yang2024crossmodal}
+& 跨模态联邦；运动或视觉模态；HAR
+& 异模态客户端之间的知识协同
+& 语义级知识共享 \\
+
+FedMMA-HAR~\cite{gobbetti2024fedmmahar}
+& 多模态联邦；多传感模态；HAR
+& 模态缺失条件下的联邦活动识别
+& 缺失模态适应 \\
+
+MFedMC~\cite{yuan2024mmfedmc}
+& 多模态联邦；异构 IoT 模态；识别任务
+& 客户端/模态选择与通信优化
+& 模态选择与融合 \\
+
+TinyCFL~\cite{ibrar2026tinycfl}
+& 跨模态联邦；医疗物联网多模态数据
+& 资源受限端侧的多模态联邦学习
+& 中间表示融合 \\
+
+\midrule
+
+\textbf{本文}
+& \textbf{用户级联邦；同步 IMU + 视觉；跌倒检测/活动识别}
+& \textbf{完整双模态客户端内的局部运动关系建模}
+& \textbf{归一化复交叉频谱} \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{背景概念}
+\label{sec:background_concepts}
+
+本章介绍本文后续章节使用的基本概念与方法基础，包括联邦学习、多模态融合和频谱分析。联邦学习部分为第四章的系统框架提供训练范式背景；多模态融合部分对应客户端模型整合两类时序表示的思路；频谱分析部分给出第五章交叉频谱描述所用的数学基础。三者共同构成理解本文方法与实验的前提。
+
+\subsection{联邦学习}
+\label{subsec:background_federated_learning}
+
+联邦学习（Federated Learning，FL）是一种面向分布式数据组织的协同训练范式，由McMahan等人在2017年提出~\cite{mcmahan2017communication}。其核心思想是让多个数据持有方在不汇集原始数据的前提下，通过交换模型参数共同训练一个共享模型：每个参与方在本地数据上执行若干轮优化，再将更新后的模型参数发送给协调方（通常是服务器），由服务器对收到的参数进行加权平均，并把聚合结果作为下一轮的共享模型下发。相比集中式训练，联邦学习能够显著减少原始数据的集中传输与统一存储。
+
+在联邦学习框架中，全局目标通常写为各客户端本地风险的加权和：
+\begin{equation}
+    \min_{\boldsymbol\theta} \; F(\boldsymbol\theta)
+    = \sum_{k=1}^{K}\frac{n_k}{N}\,F_k(\boldsymbol\theta),
+    \label{eq:bg_federated_objective}
+\end{equation}
+其中，$K$为客户端总数，$n_k$为客户端$k$的有效训练样本数，$N=\sum_{k}n_k$为全部样本数，$F_k(\boldsymbol\theta)$为客户端$k$在参数$\boldsymbol\theta$下的本地经验风险。式~\eqref{eq:bg_federated_objective}按样本数量对客户端加权，使每个训练样本对总体目标的贡献一致。
+
+联邦平均（Federated Averaging，FedAvg）是最常用的聚合算法~\cite{mcmahan2017communication}。设第$r$轮参与训练的客户端集合为$\mathcal{S}_r$，客户端$k$完成本地更新后得到$\boldsymbol\theta_k^{r+1}$，则服务器按
+\begin{equation}
+    \boldsymbol\theta^{r+1}
+    = \sum_{k\in\mathcal{S}_r}
+    \frac{n_k}{\sum_{j\in\mathcal{S}_r}n_j}
+    \boldsymbol\theta_k^{r+1}
+    \label{eq:bg_fedavg}
+\end{equation}
+聚合本地更新。FedAvg的本地优化与全局聚合交替进行，训练过程中的前向计算、损失计算和梯度更新均在客户端完成，服务器只接收可聚合的模型参数。这种数据组织方式与跌倒检测等健康监护场景具有较好的契合性：不同用户、家庭或设备的感知数据天然分布在各自数据持有方，患者隐私和原始数据边界能够得到保留~\cite{kairouz2021advances}。
+
+需要注意的是，联邦学习在降低原始数据集中传输的同时，并不自动提供完整的隐私保证。模型更新本身可能包含训练数据的统计信息，攻击者仍可能通过模型反演或成员推断攻击获取敏感内容。因此，在实际部署中通常需要配合安全聚合、差分隐私等机制~\cite{bonawitz2017secureaggregation,dwork2006differentialprivacy}。本文沿用这一认识：原始数据保留于客户端属于数据组织方式，不等同于已经实现了加密级别的隐私防护。
+
+\subsection{多模态融合}
+\label{subsec:background_multimodal_fusion}
+
+多模态学习的目标是从多种信息源中提取互补表征，以提高识别性能。按照融合发生的层级，多模态融合大致可分为输入级、特征级和决策级三类。输入级融合在原始数据层面拼接不同模态，操作简单但对模态间采样率、序列长度和特征维度的差异较为敏感；决策级融合在各模态独立决策后进行投票或加权，结构灵活但难以利用模态间的细粒度交互；特征级融合则位于二者之间，在编码后的表示空间中整合多模态信息，是目前多模态人体活动识别中最常用的形式~\cite{baltrusaitis2019multimodal}。
+
+特征级融合的具体算子多种多样。特征拼接是最直接的实现，将各模态编码后的特征沿维度方向拼接，再送入后续网络；加权融合为各模态分配标量或向量权重，突出信息量较大的模态；门控机制（gating）根据输入内容自适应地调节模态间的信息流动，能够在不同时间步或片段上动态改变融合强度；注意力机制则通过查询--键值匹配，在模态内部或跨模态之间建立加权连接。上述方法主要作用于已经完成时序编码的高层表示，对于采样方式、时间粒度和特征空间差异显著的惯性与视觉模态，其融合效果在很大程度上取决于中间表示的对应关系是否准确。
+
+多模态融合的关键前提是模态之间的对齐。理想的融合应当使位置对应的表示描述同一时间语义单元，否则拼接、加权或门控都会把错位的特征当作有效输入。然而，惯性与视觉数据通常具有不同的采样频率和序列长度，逐点对齐并不总是可行。一种常用策略是将各模态序列映射到统一的归一化时间坐标（例如动作进程），再在相同位置划分片段或采样点，使后续融合操作建立在一致的时间语义上。这种基于相对进程的对齐方式不要求逐点精确同步，而是强调语义单元的对应，更适用于自然采集的感知数据。
+
+\subsection{频谱分析与交叉频谱}
+\label{subsec:background_spectral_analysis}
+
+离散傅里叶变换（Discrete Fourier Transform，DFT）将长度为$L$的离散序列$e_{\ell}$（$\ell=0,\ldots,L-1$）分解到不同频率分量。实数序列的DFT具有共轭对称性，实数快速傅里叶变换（real FFT，rFFT）只需保留非负频率一侧的非冗余分量，计算量约为完整DFT的一半。对于长度为$L$的实值序列，非冗余频率分量的数量为$J=\lfloor L/2\rfloor+1$。设第$j$个频率分量为
+\begin{equation}
+    F_j = \sum_{\ell=0}^{L-1} e_{\ell}
+    \exp\!\left(-\mathrm i\frac{2\pi j\ell}{L}\right),
+    \quad j=0,\ldots,J-1,
+    \label{eq:bg_rfft}
+\end{equation}
+其中，$\mathrm i$为虚数单位。$F_j$的模长表示该频率分量上的能量大小，相角表示该分量的时间相位。
+
+交叉频谱（cross-spectrum）刻画两条序列在频域的相互关系。对于同步记录的实值序列$e^A$和$e^B$，其局部频谱分别为$F^A$和$F^B$，交叉频谱定义为
+\begin{equation}
+    S_{AB} = F^A \cdot \overline{F^B},
+    \label{eq:bg_cross_spectrum}
+\end{equation}
+其中，$\overline{F^B}$表示$F^B$的复共轭。将两条频谱分别写为$F^A=A_A\exp(\mathrm i\phi_A)$和$F^B=A_B\exp(\mathrm i\phi_B)$，则
+\begin{equation}
+    S_{AB} = A_A A_B\exp\!\bigl[\mathrm i(\phi_A-\phi_B)\bigr],
+    \label{eq:bg_cross_spectrum_phase}
+\end{equation}
+其模长$A_AA_B$反映两条序列在对应频率上的共同能量，相角$\phi_A-\phi_B$反映二者在该频率上的相位差。当两条序列同相变化时，相角接近零，交叉频谱的实部较大；当二者反相变化时，相角接近$\pm\pi$，实部为负。交叉频谱实部又被称为共谱（co-spectrum），在频域描述了序列间的同相协同关系。
+
+交叉频谱的数值范围同时受两条序列幅值和能量尺度影响。为了在幅值变化明显的情况下比较不同片段或不同样本的关系强度，常用两条局部频谱向量的$L_2$范数乘积对交叉频谱进行归一化：
+\begin{equation}
+    \widetilde S_{AB} = \frac{S_{AB}}{\lVert F^A\rVert_2\lVert F^B\rVert_2+\epsilon},
+    \label{eq:bg_normalized_cross_spectrum}
+\end{equation}
+其中，$\epsilon>0$为防止分母为零的稳定常数。归一化后的交叉频谱幅值被约束在$[0,1]$区间，其实部取值反映两条序列在该频率上归一化后的同相或反相协同程度。
+
+本文第五章正是利用上述性质：从IMU与视频模态分别构造运动变化序列，在归一化动作进程上按片段计算能量归一化交叉频谱，并提取实部作为跨模态关系的紧凑表示。该表示不依赖逐点同步假设，而是刻画同一相对动作阶段内两类运动变化的同相协同关系，恰好对应多模态融合中对齐与互补两个关键需求。
+
+\section{系统架构}
+\label{sec:system_architecture}
+
+本文研究用户级联邦学习条件下的多模态跌倒检测。系统以用户为数据组织单元：同一用户的惯性与视觉观测在活动事件层面配对，并保留在其所属客户端，用于更新该客户端的本地模型；多个客户端只通过模型参数交换共同训练共享模型。由此，客户端模型需要先解决两类输入的组织与融合问题，训练过程则需明确各参与方的信息边界与聚合规则。本章给出系统的总体架构、参与方职责与信息边界以及数据/模型流，并定义客户端本地学习目标与服务器聚合规则；客户端输入的形状与两类识别任务的形式化将在第五章开头的问题定义中给出。本文只在活动事件级讨论训练与分类，连续监测中的窗口生成、告警确认、访问控制及设备部署不属于实验评价范围。
+
+\subsection{系统总体架构}
+\label{subsec:overall_system_architecture}
+
+\subsubsection{系统组成}
+\label{subsubsec:system_components}
+
+系统采用一个联邦服务器与多个用户客户端相连接的星型结构，如图~\ref{fig:overall_system_architecture}所示。每个客户端包含本地多模态数据、输入组织模块和待训练的分类模型；服务器维护全局模型，并负责确定参与当前通信轮次的客户端、下发模型参数和聚合本地更新。客户端之间不直接交换样本、特征或模型参数。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig1}
+    \caption{用户级联邦多模态跌倒检测系统总体架构。原始IMU序列、视频特征序列及模型中间表示均保留在客户端，服务器仅接收本地模型更新并生成下一轮全局模型。图中客户端内部模型的具体结构将在第五章展开。}
+    \label{fig:overall_system_architecture}
+\end{figure*}
+
+客户端模型接收配对的IMU序列与视频特征序列，输出跌倒类别或细粒度活动类别。训练时，标签用于计算分类损失并更新模型参数；预测时，模型为每个活动事件给出类别结果。视频输入采用预先提取的帧级特征，联邦训练不反向更新视觉前端，以便将比较对象限定为两类时序表示的融合结构。
+
+服务器不保存可供集中训练使用的原始多模态数据集。其可见信息包括当前全局模型、参与客户端返回的模型参数、本地有效训练样本数量以及通信轮次等训练状态。服务器根据这些信息完成加权聚合，而不读取每个样本的类别标签或客户端模型产生的中间特征。表~\ref{tab:entities_and_information}列出各参与方的职责与信息边界。
+
+\begin{table*}[t]
+    \centering
+    \caption{系统参与方、主要职责及信息边界}
+    \label{tab:entities_and_information}
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{p{0.12\textwidth}p{0.29\textwidth}p{0.27\textwidth}p{0.22\textwidth}}
+        \hline
+        参与方 & 主要职责 & 本地持有或可访问信息 & 不直接获取的信息 \\
+        \hline
+        用户客户端 & 组织配对多模态样本，加载全局模型，执行前向计算、损失计算和本地参数更新 & 本地IMU序列、视频特征序列、活动标签、本地模型和本地预测结果 & 其他用户的原始样本及本地标签 \\
+        联邦服务器 & 维护全局模型，确定参与客户端，下发参数，接收本地模型并完成加权聚合 & 全局模型、参与客户端更新、本地样本数量和训练状态 & 客户端原始IMU、视频特征、样本标签和模型中间表示 \\
+        本地感知设备 & 记录用户活动并向所属客户端提供惯性或视觉观测 & 设备产生的本地观测及必要的采集信息 & 其他客户端数据和全局训练状态 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\subsubsection{数据流与模型流}
+\label{subsubsec:data_and_model_flow}
+
+图~\ref{fig:overall_system_architecture}中包含两条相互联系但用途不同的信息路径。第一条是客户端内部的数据流：本地保存的IMU序列和视频特征序列按照活动事件组成配对样本，经过必要的格式检查和批次组织后输入本地模型；模型据此产生分类结果，并在训练阶段计算监督损失。这条路径涉及样本内容和中间表示，始终位于客户端内部。
+
+第二条是客户端与服务器之间的模型流。通信轮次开始时，服务器向被选中的客户端发送当前全局模型；各客户端以该模型为起点完成若干次本地更新，再将更新后的参数以及用于计算聚合权重的样本数量返回服务器。服务器对收到的有效模型进行加权平均，所得结果作为下一轮共享模型。模型流不包含样本级IMU、视频特征、活动标签或预测结果。
+
+第五章所用的运动变化序列、相对动作进程表示和复交叉频谱都属于客户端数据流，只参与本地前向与反向传播。它们不进入服务器聚合，也不在客户端之间共享；跨节点通信仍由全局模型下发、本地模型返回和样本数量报告构成。
+
+\subsection{联邦训练与优化目标}
+\label{subsec:federated_training_and_objective}
+
+\subsubsection{客户端本地学习}
+\label{subsubsec:local_learning_objective}
+
+设$f_{\boldsymbol{\theta}}(\cdot)$为参数为$\boldsymbol{\theta}$的客户端多模态分类模型，$\ell(\cdot)$为分类损失，$y_{i,k}$为客户端$k$中第$i$个样本的监督标签。客户端$k$的本地经验风险定义为
+\begin{equation}
+    \begin{aligned}
+        F_k(\boldsymbol\theta)
+        &= \frac{1}{n_k}\sum_{i=1}^{n_k}
+        \ell\!\bigl(
+            f_{\boldsymbol\theta}\!\bigl(
+                \mathbf X_{i,k}^{\mathrm I},
+                \mathbf X_{i,k}^{\mathrm V}
+            \bigr),\\
+        &\qquad y_{i,k}
+        \bigr).
+    \end{aligned}
+    \label{eq:local_empirical_risk}
+\end{equation}
+该式对两类识别任务均适用：任务只改变监督标签的取值集合与分类输出的维度，二者由第五章问题定义中的任务索引指定。客户端$k$的有效训练样本数量$n_k$以其本地活动事件数计。
+
+每轮训练开始时，参与客户端以服务器下发的全局参数作为本地模型初值。随后，客户端从自己的本地数据集中读取训练批次，通过前向传播获得分类结果，依据式~\eqref{eq:local_empirical_risk}计算损失，并利用反向传播更新本地模型。完成预定次数的本地优化后，客户端返回更新后的模型参数。批量大小、本地训练轮数、优化器和学习率属于具体实验协议，将在实验设置章节中说明。
+
+各客户端的数据均来自相应用户，样本数量、动作表现及类别构成可能并不完全一致。因此，本地更新反映的是当前全局模型在该用户数据上的优化方向，而不是对全部用户经验风险的直接估计。服务器需要在多个客户端更新之间进行聚合，才能形成面向整体用户集合的共享模型。
+
+\subsubsection{全局目标与模型聚合}
+\label{subsubsec:global_model_aggregation}
+
+第~\ref{subsec:background_federated_learning}节已经给出联邦学习的一般目标与聚合形式。在本文的用户级联邦设置中，$K$为用户客户端总数，$N=\sum_{k=1}^{K}n_k$为全部有效训练样本数，客户端$k$的本地经验风险$F_k(\boldsymbol\theta)$由式~\eqref{eq:local_empirical_risk}给出。式~\eqref{eq:bg_federated_objective}的全局目标按客户端有效样本数量对各本地风险加权，使每个训练样本对总体目标的贡献保持一致；该目标不要求服务器读取本地样本内容，聚合所需的客户端样本数量可以与模型更新一并报告。
+
+设$r$为通信轮次，$\mathcal{S}_r\subseteq\{1,2,\ldots,K\}$为第$r$轮参与训练的客户端集合。客户端$k\in\mathcal{S}_r$完成本地更新后得到$\boldsymbol{\theta}_{k}^{r+1}$，服务器按式~\eqref{eq:bg_fedavg}所示的联邦平均规则对各参与客户端执行加权聚合。未参与当前轮次的客户端不执行本地训练，也不进入式~\eqref{eq:bg_fedavg}的加权计算。聚合完成后，$\boldsymbol{\theta}^{r+1}$成为下一通信轮次的共享模型。
+
+\subsubsection{训练过程与通信边界}
+\label{subsubsec:round_flow_and_communication_boundary}
+
+每轮训练由服务器选择客户端并下发当前全局参数。参与客户端以该参数为初值，在本地数据上完成若干轮前向计算、损失计算和反向更新，再返回更新后的模型参数及有效训练样本数。服务器按式~\eqref{eq:bg_fedavg}完成聚合，并将所得模型用于下一通信轮次。
+
+前向传播、损失计算和梯度更新均在客户端内完成。服务器接收可聚合模型参数及样本数量，不接收IMU序列、视频特征、活动标签、门控权重或频谱表示。同一任务中的参与客户端使用一致的可学习参数结构，以便服务器逐参数执行加权平均。第五章在所提方案的完整定义之后，统一给出客户端前向计算与联邦训练伪代码。
+
+本文以同步FedAvg作为主体训练框架。客户端总数、每轮参与数量、通信轮数和模型检查点选择方式由实验协议确定。FedProx、SCAFFOLD和FedPer仅作为后续实验中的联邦优化对照，不改变前述客户端本地更新与服务器聚合流程。
+
+\subsection{跨模态关系建模需求}
+\label{subsec:cross_modal_relation_requirement}
+
+事件级配对只说明IMU与视频记录了同一次活动，并没有给出可直接使用的跨模态对应关系。IMU序列记录加速度与角速度，视频特征则概括连续画面中的姿态和外观；即使二者被映射到相同维度，其通道含义和时间分辨率仍不相同。客户端模型因此需要先保留各模态自身的时序规律，再在共同的动作进程上建立关系。
+
+特征拼接、加权或时域门控能够整合编码后的高层表示，却不会直接描述两种观测在局部动作阶段中的共同变化。跌倒、坐下和躺下都包含连续的状态转换；若只使用整段序列的全局表示，快速失衡、姿态转换和接触冲击等局部阶段容易被一并压缩。
+
+原始IMU序列和视频特征序列也不具备逐点同步条件，直接按索引比较会混入采样率和序列长度差异。第五章因此从原始IMU序列构造惯性运动强度，从视频特征序列构造帧间变化强度；两条一维序列分别映射到共同的相对动作进程，并按相同位置划分局部片段。复交叉频谱随后只在位置对应的片段内计算，用于表示局部频率分量上的幅值联系和相位差。这里比较的是两种模态的运动变化，而不是把视觉特征解释为惯性通道的同类物理量。
+
+这些计算全部位于图~\ref{fig:overall_system_architecture}所示的客户端模型中，服务器仍按式~\eqref{eq:bg_fedavg}聚合参数，不增加中间特征传输或客户端间交互。第五章将在这一接口下给出运动对齐交叉频谱融合方法（Motion-Aligned Cross-Spectral Fusion，MACSF），完整说明时域编码、片段级门控、相对动作进程对齐、局部复交叉频谱以及分类输出。
+
+
+% 第四章修订稿（公式与伪代码兼容排版版）
+% 建议在主文件中使用：\input{第四章_所提方案_公式与伪代码修订版}
+% 本章算法框不使用 \KwIn、\For、\State 等宏包专属命令，
+% 因而无需加载 algorithm2e、algorithmic 或 algpseudocode。
+% 主文件原有的 amsmath、amssymb、graphicx 和 array 宏包即可。
+
+% 采用独立计数器绘制论文式伪代码，避免与学位论文模板中的算法宏包冲突。
+\makeatletter
+\@ifundefined{c@macsfalgorithm}{\newcounter{macsfalgorithm}}{}
+\makeatother
+\providecommand{\MACSFAlgorithmTitle}[2]{%
+    \refstepcounter{macsfalgorithm}\label{#2}%
+    \noindent\textbf{算法~\themacsfalgorithm\quad #1}%
+    \par\vspace{0.25em}\hrule\vspace{0.45em}}
+\providecommand{\MACSFAlgorithmEnd}{\vspace{0.25em}\hrule}
+
+\section{所提方案}
+\label{sec:macsf_method}
+
+本章给出用户级联邦多模态跌倒检测中客户端模型的具体实现，即运动对齐交叉频谱融合方法（Motion-Aligned Cross-Spectral Fusion，MACSF）。该模型承接第四章的联邦训练框架，面向两个相互关联的问题：一是IMU与视频特征的通道含义和时间粒度不同，不能直接按原始时间步融合；二是事件级配对只能确定两类序列来自同一次活动，不能提供逐点同步关系。MACSF的核心设计是将跨模态比较从原始采样点转移到相对动作阶段：时域路径提取各阶段的动作语义，跨频谱路径以归一化交叉频谱实部刻画同一阶段内两种运动变化的同相协同关系。局部共谱关系经过可学习投影后，按照相同片段索引与时域语义表示整合，最终形成用于活动分类的事件级表示。
+
+\subsection{问题定义与任务形式化}
+\label{subsec:problem_formulation}
+
+第四章已建立用户级联邦的系统模型：各客户端以服务器下发的全局参数为初值、在本地数据上更新，再按联邦平均完成聚合。在给出具体融合方法之前，本节先固定客户端模型的输入组织与两类识别任务。MACSF 的时域主干、运动变化对齐与局部共谱投影都只作用在单个活动事件的配对输入上，与任务相关的只有分类输出维度与监督标签；本节定义的符号将被后续小节直接使用。
+
+\subsubsection{本地数据与配对输入}
+\label{subsubsec:local_data_and_paired_inputs}
+
+设系统共有$K$个用户客户端。第$k$个客户端持有$n_k$个活动事件，每个事件由IMU序列、视频特征序列和活动标签组成。对于其中第$i$个事件，两种模态分别记为
+$\mathbf{X}_{i,k}^{\mathrm I}\in\mathbb{R}^{T_{\mathrm I}\times d_{\mathrm I}}$
+与
+$\mathbf{X}_{i,k}^{\mathrm V}\in\mathbb{R}^{T_{\mathrm V}\times d_{\mathrm V}}$，
+其中，$T_{\mathrm{I}}$和$T_{\mathrm{V}}$表示两种模态的序列长度，$d_{\mathrm{I}}$和$d_{\mathrm{V}}$表示对应的特征维度。客户端的一个多模态样本写为
+$\left(\mathbf{X}_{i,k}^{\mathrm I},\mathbf{X}_{i,k}^{\mathrm V},y_{i,k}\right)$。
+
+“配对”以活动事件为单位，只表示两类序列记录了同一次人体活动。IMU采样点与视频帧的数量可以不同，原始索引也不要求逐点对应。本文保留各模态原有的时间顺序，由客户端模型分别完成时序编码，并在归一化动作进程上组织局部片段。
+
+第$k$个客户端在任务$\tau$下的本地数据集记为
+\begin{equation}
+    \mathcal{D}_{k}^{(\tau)}
+    =
+    \left\{
+        \left(
+            \mathbf{X}_{i,k}^{\mathrm I},
+            \mathbf{X}_{i,k}^{\mathrm V},
+            y_{i,k}^{(\tau)}
+        \right)
+    \right\}_{i=1}^{n_k}.
+    \label{eq:local_dataset}
+\end{equation}
+其中，任务索引$\tau\in\{b,m\}$分别表示二分类跌倒检测和11类细粒度活动识别。为便于公式阅读，本文使用的主要符号汇总于表~\ref{tab:notation_system_architecture}。
+
+\begin{table}[t]
+    \centering
+    \caption{问题定义与任务形式化中的主要符号}
+    \label{tab:notation_system_architecture}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{p{0.27\columnwidth}p{0.62\columnwidth}}
+        \hline
+        符号 & 含义 \\
+        \hline
+        $K$ & 用户客户端总数 \\
+        $\mathcal{D}_{k}^{(\tau)}$ & 客户端$k$在任务$\tau$下的本地数据集 \\
+        $n_k$ & 客户端$k$的有效训练样本数量 \\
+        $\mathbf{X}_{i,k}^{\mathrm{I}}$ & 客户端$k$中事件$i$的IMU序列 \\
+        $\mathbf{X}_{i,k}^{\mathrm{V}}$ & 与该事件配对的视频特征序列 \\
+        $y_{i,k}^{(\tau)}$ & 任务$\tau$下的监督标签 \\
+        $\boldsymbol{\theta}^{r}$ & 第$r$轮通信开始时的全局模型参数 \\
+        $\mathcal{S}_{r}$ & 第$r$轮参与训练的客户端集合 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{二分类跌倒检测}
+\label{subsubsec:binary_fall_detection}
+
+二分类任务直接对应跌倒监护中的事件判断，其目标是区分跌倒和日常活动。标签定义为 $y_{i,k}^{(b)}\in\{0,1\}$，其中，$y_{i,k}^{(b)}=1$表示跌倒事件，$y_{i,k}^{(b)}=0$表示非跌倒的日常活动。给定配对输入$\left(\mathbf{X}_{i,k}^{\mathrm{I}},\mathbf{X}_{i,k}^{\mathrm{V}}\right)$，分类模型输出两个类别的得分或概率分布，并据此得到样本级预测结果。
+
+二分类结果直接反映模型能否识别跌倒事件，并排除非跌倒的日常活动。由于标签合并后不再区分具体跌倒方向和日常活动类型，本文另设细粒度任务，用于观察多模态表示中保留的动作差异。
+
+\subsubsection{11类细粒度活动识别}
+\label{subsubsec:fine_grained_activity_recognition}
+
+11类细粒度活动识别保留数据中的5种跌倒动作和6种日常活动，其标签满足 $y_{i,k}^{(m)} \in \{1,2,\ldots,11\}$。
+与二分类相比，该任务还要区分运动过程相近但语义不同的活动。例如，不同方向的跌倒可能具有相似冲击响应，坐下和躺下也可能在局部阶段出现快速姿态变化。11类任务由此用于检验模型是否保留了更细的动作结构和类别差异。
+
+二分类标签可由细粒度标签通过映射函数$\phi(\cdot)$得到：$y_{i,k}^{(b)}=\phi\!\left(y_{i,k}^{(m)}\right)$，其中映射规则为
+\begin{equation}
+    \phi(c)
+    =
+    \begin{cases}
+        1, & c\in\mathcal C_{\mathrm{fall}},\\
+        0, & c\in\mathcal C_{\mathrm{adl}},
+    \end{cases}
+    \label{eq:label_mapping}
+\end{equation}
+这里，$\mathcal{C}_{\mathrm{fall}}$和$\mathcal{C}_{\mathrm{adl}}$分别为跌倒类别集合和日常活动类别集合。两项任务使用相同的客户端划分、多模态输入形式和联邦训练过程，但分类输出维度与监督标签不同。本文分别训练两类模型，不将其设置为共享参数的多任务学习。
+
+\subsection{方法概述}
+\label{subsec:macsf_overview}
+
+按前向执行顺序，MACSF 的数据流可概括为两条并行路径及其汇合：时域路径对配对输入执行模态专属时序编码、四片段汇聚与片段级门控，得到片段级语义表示$\mathbf Z_{\mathrm{time}}$；跨频谱路径从两类原始序列构造运动变化信号、重采样分段，并逐片段计算能量归一化共谱的实部，经线性投影得到跨频谱补充表示$\mathbf R_{\mathrm{cs}}$；局部共谱经线性投影后与时域路径相加，并在片段维均值汇聚得到事件级补充表示，再由线性分类头输出类别得分。下文各小节即按这一顺序展开每个模块的输入、计算与输出，本段作为各节共同的总览。
+
+图~\ref{fig:macsf_overall_framework}展示了MACSF的完整前向过程。时域路径先使用模态专属编码器将两类输入转换为$32\times128$的时序表示，再按相对动作进程划分为四个片段。每个片段分别汇聚IMU与视频特征，门控网络以视频表示为主体，按通道选择性引入IMU信息，得到片段级时域表示$\mathbf Z_{\mathrm{time}}$。
+
+跨频谱路径不对高维隐特征直接作频谱变换。该路径从原始IMU序列计算惯性运动强度，从视频特征序列计算相邻帧特征变化，两条一维序列分别重采样到32步，并按相同进程位置划分为四个八步片段。对每对位置对应的片段执行八点实数输入快速傅里叶变换（real FFT，rFFT），随后计算能量归一化交叉频谱并提取其实部。由此得到每个片段的五维归一化共谱关系向量$\mathbf q^{(p)}$，其线性投影记为$\mathbf R_{\mathrm{cs}}$。
+
+两条路径的分工可以概括为：$\mathbf Z_{\mathrm{time}}$回答“当前动作阶段包含什么语义”，$\mathbf R_{\mathrm{cs}}$回答“两种模态在该阶段是否呈现一致方向的共同变化”。MACSF并非把未经处理的频域量附加到分类特征上，而是先建立片段对应关系，再把局部归一化共谱转换为与时域表示同维的补充表示。两类信息据此在客户端内完成互补，随后经片段均值汇聚和线性分类头得到事件级类别得分。表~\ref{tab:macsf_problem_design_map}列出各项设计与所处理问题之间的对应关系。
+
+\begin{table*}[t]
+    \centering
+    \caption{MACSF中的问题、设计与输出对应关系}
+    \label{tab:macsf_problem_design_map}
+    \small
+    \renewcommand{\arraystretch}{1.16}
+    \begin{tabular}{p{0.27\textwidth}p{0.38\textwidth}p{0.25\textwidth}}
+        \hline
+        需要处理的问题 & 对应设计 & 主要输出 \\
+        \hline
+        两类输入的维度与时间组织不同 & 模态专属时序编码、独立长度调整和四片段汇聚 & 统一形状的片段级语义表示 \\
+        编码特征不能直接说明局部运动关系 & 从原始IMU和视频特征分别构造一维运动变化序列 & 两类可独立重采样的动态强度描述 \\
+        事件级配对不提供逐点同步 & 在归一化动作进程中分段，并提取对应片段归一化交叉频谱的实部 & 表征归一化同相协同变化的局部关系向量 \\
+        两条路径的维度与信息含义不同 & 将五维关系向量投影到时域语义空间，并在事件级表示上完成互补 & 片段级表示与事件级补充 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig2}
+    \caption{运动对齐交叉频谱融合方法的总体框架。该方法在客户端内部并行构造片段级时域表示与局部归一化共谱描述，并在事件级表示上完成跨域互补。}
+    \label{fig:macsf_overall_framework}
+\end{figure*}
+
+MACSF 是第四章所描述客户端本地模型的完整实现，只改变客户端内部用于多模态表示计算与分类输出的前向结构，不改变客户端选择、通信轮次和服务器聚合规则。运动变化序列、频谱张量和融合表示均在当前客户端内临时产生；其中可学习参数随模型一起聚合，中间表示不参与通信。下文按照实际执行顺序介绍时域编码与门控、运动变化对齐、局部归一化共谱和分类输出。
+
+% -----------------------------------------------------------------------------
+% 方法各组成部分
+% -----------------------------------------------------------------------------
+
+\subsection{异构时序编码与片段级门控}
+\label{subsec:temporal_representation_and_fusion}
+
+IMU信号与视频特征分别反映身体运动的物理响应和视觉变化，二者不能共用同一输入变换。本节先以两个独立分支提取模态专属时序表示，再统一时间长度与隐空间维度。片段级门控只作用于编码后的语义特征，不要求原始输入在通道或采样点层面一一对应。
+
+\subsubsection{模态专属时序编码}
+\label{subsubsec:heterogeneous_temporal_encoding}
+
+设一个批次中包含$B$个活动样本，IMU输入和视频特征输入分别记为$\mathbf X^{\mathrm I}\in\mathbb R^{B\times T_{\mathrm I}\times 6}$与$\mathbf X^{\mathrm V}\in\mathbb R^{B\times T_{\mathrm V}\times D_{\mathrm V}}$，其中，$T_{\mathrm I}$和$T_{\mathrm V}$分别表示两类输入的原始时间步数，IMU的六个通道由三轴加速度和三轴角速度组成，视频特征维度在本文实现中为$D_{\mathrm V}=1280$。两类序列以活动事件为单位构成样本，但在进入模型时仍保留各自的时间组织方式。
+
+IMU分支首先沿时间维依次执行三层一维卷积，以逐步提取相邻采样点之间的局部变化模式。卷积输出随后恢复为以时间步为主的序列形式，并输入门控循环单元（Gated Recurrent Unit，GRU），用于在局部感受野的基础上继续建模较长时间范围内的状态演化。GRU在每个时间步输出$D$维隐向量，之后通过层归一化减小不同样本和时间位置上的特征尺度差异。将三层卷积组成的局部特征提取器记为$\Phi_{\mathrm I}(\cdot)$，IMU分支可表示为
+\begin{equation}
+    \mathbf{H}^{\mathrm I}_{0}
+    = \operatorname{LN}_{\mathrm I}\!\Bigl(
+        \operatorname{GRU}_{\mathrm I}\!\bigl(
+            \Phi_{\mathrm I}(\mathbf X^{\mathrm I})
+        \bigr)
+    \Bigr).
+    \label{eq:imu_temporal_encoder}
+\end{equation}
+其中，$\mathbf{H}^{\mathrm I}_{0}\in\mathbb{R}^{B\times T'_{\mathrm I}\times D}$，$T'_{\mathrm I}$表示卷积与循环编码后保留的时间步数，$D=128$为隐表示维度。一维卷积提取邻近采样点的局部模式，GRU继续建模跨时间步的状态变化。
+
+视频分支的输入不是原始图像，而是视觉前端预先提取的帧级特征。对于每个时间步，模型先利用共享线性层将$D_{\mathrm V}$维视觉特征映射到较低维空间，再通过独立的GRU提取帧间动作过程信息，并对循环输出执行层归一化。将逐帧线性投影记为$\Phi_{\mathrm V}(\cdot)$，视频分支写为
+\begin{equation}
+    \mathbf{H}^{\mathrm V}_{0}
+    = \operatorname{LN}_{\mathrm V}\!\Bigl(
+        \operatorname{GRU}_{\mathrm V}\!\bigl(
+            \Phi_{\mathrm V}(\mathbf X^{\mathrm V})
+        \bigr)
+    \Bigr).
+    \label{eq:video_temporal_encoder}
+\end{equation}
+其中，$\mathbf{H}^{\mathrm V}_{0}\in\mathbb{R}^{B\times T'_{\mathrm V}\times D}$。逐帧投影用于压缩视觉输入维度，GRU则在投影后的特征序列上学习姿态变化和动作进程，因而该分支不涉及视觉骨干网络的端到端训练。
+
+为便于在相同的动作进程位置组织片段，两个分支在完成各自的时序编码后，分别沿时间维调整为$T_{\mathrm a}=32$个时间步。记时间长度调整算子为$\mathcal{A}_{32}(\cdot)$，则
+\begin{equation}
+    \mathbf H^{\mathrm I}=\mathcal A_{32}(\mathbf H^{\mathrm I}_{0}),
+    \qquad
+    \mathbf H^{\mathrm V}=\mathcal A_{32}(\mathbf H^{\mathrm V}_{0}),
+    \label{eq:encoded_temporal_alignment}
+\end{equation}
+并有$\mathbf{H}^{\mathrm I},\mathbf{H}^{\mathrm V}\in\mathbb{R}^{B\times 32\times 128}$。长度调整只统一两条分支的表示结构。调整后的相同时间索引表示各自活动过程中的相对位置，不等同于原始采样点的精确同步。两类输入至此均表示为$B\times32\times128$的有序隐序列，可按相同规则进行片段划分。
+
+\subsubsection{片段级时域门控}
+\label{subsubsec:segment_temporal_gating}
+
+统一张量形状后，逐时间步融合仍会把相同索引误作精确对应，而整段池化又会抹去动作阶段。本文在两者之间采用片段级门控：将32步表示划分为四个连续片段，在片段内汇聚时间信息，并保留片段之间的先后顺序。
+
+具体而言，将长度为$T_{\mathrm a}=32$的两类编码序列沿时间维等分为$P=4$个连续片段，每个片段包含$L=T_{\mathrm a}/P=8$个时间步。对任一模态$\mathrm M\in\{\mathrm I,\mathrm V\}$，第$p$个片段（$p=1,\ldots,P$）的均值表示定义为
+\begin{equation}
+    \mathbf U^{\mathrm M}_{b,p,:}
+    = \frac{1}{L}\sum_{\ell=1}^{L}
+    \mathbf H^{\mathrm M}_{b,(p-1)L+\ell,:},
+    \label{eq:segment_temporal_pooling}
+\end{equation}
+其中，$b$为样本索引。全部片段组成$\mathbf U^{\mathrm I},\mathbf U^{\mathrm V}\in\mathbb R^{B\times P\times D}$；均值只沿片段内部的时间维计算，不改变四个片段的顺序。
+
+门控网络同时读取两类片段表示及其关系特征。对于位置相同的片段，先将视频表示、IMU表示、逐元素乘积和绝对差依次拼接，构造门控输入
+\begin{equation}
+    \mathbf X_g
+    =\bigl[
+    \mathbf U^{\mathrm V}\mathbin{\|}\mathbf U^{\mathrm I}
+    \mathbin{\|}(\mathbf U^{\mathrm V}\odot\mathbf U^{\mathrm I})
+    \mathbin{\|}\lvert\mathbf U^{\mathrm V}-\mathbf U^{\mathrm I}\rvert
+    \,\bigr],
+    \label{eq:temporal_gate_input}
+\end{equation}
+其形状为$\mathbf X_g\in\mathbb R^{B\times P\times4D}$。其中，$\mathbin{\|}$表示沿特征维拼接，$\odot$表示逐元素乘法。前两项保留各模态自身的片段信息，后两项分别描述同维特征之间的共同响应和差异，为门控权重的计算提供直接依据。
+
+拼接结果经过两层全连接网络，并在中间使用ReLU激活函数，最终通过Sigmoid函数得到门控张量
+\begin{equation}
+    \begin{aligned}
+        \mathbf A_g
+        &= \operatorname{ReLU}\!\left(
+            \mathbf X_g\mathbf W_{g1}^{\mathsf T}+\mathbf b_{g1}
+        \right),\\
+        \mathbf G
+        &= \sigma\!\left(
+            \mathbf A_g\mathbf W_{g2}^{\mathsf T}+\mathbf b_{g2}
+        \right).
+    \end{aligned}
+    \label{eq:segment_temporal_gate}
+\end{equation}
+其中，$\mathbf A_g$为门控网络的隐藏激活，$\mathbf W_{g1}\in\mathbb R^{D\times4D}$、$\mathbf W_{g2}\in\mathbb R^{D\times D}$，且$\mathbf G\in(0,1)^{B\times P\times D}$。因此，门控权重不是每个片段共享的单一标量，而是针对不同样本、动作片段和隐特征通道分别计算。
+
+本文以视频片段表示作为时域融合的主体，并利用门控后的IMU片段表示进行补充：
+\begin{equation}
+    \mathbf Z_{\mathrm{time}}
+    = \mathbf U^{\mathrm V}+\mathbf G\odot\mathbf U^{\mathrm I}
+    \in\mathbb R^{B\times P\times D}.
+    \label{eq:segment_temporal_fusion}
+\end{equation}
+式中视频表示构成主体，$\mathbf G$按片段和通道调节IMU信息的引入量。门控不参与运动变化序列的构造；其输出$\mathbf Z_{\mathrm{time}}$仅在后续与相同片段位置的跨频谱表示相加。
+
+\subsection{运动变化构造与相对动作进程对齐}
+\label{subsec:motion_change_and_alignment}
+
+片段级门控整合的是编码后的语义表示，但两类隐特征的通道没有统一物理含义。若直接对高维隐表示计算交叉频谱，频率分量会同时反映输入内容和编码器变换，难以对应到可解释的运动变化。本文改从两类输入构造一维动态强度序列，再按相对动作进程组织这些序列，使后续频谱计算只处理随时间变化的标量描述。
+
+\subsubsection{模态专属运动变化序列}
+\label{subsubsec:cross_modal_motion_change}
+
+对于IMU输入，样本$b$在时间步$t$的六通道观测写为
+$\mathbf x^{\mathrm I}_{b,t}=\left[\mathbf a_{b,t}^{\mathsf T},\;\boldsymbol\omega_{b,t}^{\mathsf T}\right]^{\mathsf T}$，
+其中$\mathbf a_{b,t},\boldsymbol\omega_{b,t}\in\mathbb R^{3}$分别表示三轴加速度与三轴角速度。本文将两组三轴观测各自转换为欧氏范数，并构造IMU运动强度
+\begin{equation}
+    e^{\mathrm I}_{b,t}
+    = \lVert\mathbf a_{b,t}\rVert_2
+    + \lambda_g\lVert\boldsymbol\omega_{b,t}\rVert_2,
+    \qquad t=1,\ldots,T_{\mathrm I},
+    \label{eq:imu_motion_intensity}
+\end{equation}
+其中，$\lambda_g$调节角速度项的相对权重，本文取$\lambda_g=1$。全部时间步组成$\mathbf e^{\mathrm I}\in\mathbb R^{B\times T_{\mathrm I}}$。该标量序列保留加速度与角速度的幅值变化，不保留坐标轴方向；通道级信息仍由IMU时序编码分支处理。
+
+对于视频模态，输入为视觉前端预先提取的帧级特征$\mathbf x^{\mathrm V}_{b,t}\in\mathbb R^{D_{\mathrm V}}$。其绝对取值可能同时包含人体外观、背景和视角等相对稳定的信息，因此本文使用相邻时间步特征向量之间的欧氏距离描述视频变化：
+\begin{equation}
+    e^{\mathrm V}_{b,t}
+    =
+    \begin{cases}
+        0, & t=1,\\
+        \lVert\mathbf x^{\mathrm V}_{b,t}
+        -\mathbf x^{\mathrm V}_{b,t-1}\rVert_2,
+        & t=2,\ldots,T_{\mathrm V}.
+    \end{cases}
+    \label{eq:video_motion_change}
+\end{equation}
+在首位补零后，输出保持原长度，记为$\mathbf e^{\mathrm V}\in\mathbb R^{B\times T_{\mathrm V}}$。相邻特征距离表示视觉表征在两个时间步之间的变化幅度，而不是帧级特征本身；由于只保留距离大小，该序列不记录具体变化方向。
+
+$\mathbf e^{\mathrm I}$与$\mathbf e^{\mathrm V}$形式相同但含义不同：前者由加速度和角速度的范数组成，后者是相邻视频特征的欧氏距离。因此，方法不比较二者在单个时间步的绝对数值，而是在归一化后分析同一相对动作阶段内两类频谱变化的同相协同程度。
+
+$\mathbf e^{\mathrm I}$与$\mathbf e^{\mathrm V}$只服务于跨频谱关系计算，不替代$\mathbf H^{\mathrm I}$、$\mathbf H^{\mathrm V}$和$\mathbf Z_{\mathrm{time}}$承担的语义表示功能。下一步分别重采样两条运动变化序列，并按相对动作进程划分局部片段。
+
+\subsubsection{时间重采样与局部分段}
+\label{subsubsec:temporal_resampling_and_segmentation}
+
+两类运动变化序列分别继承原始IMU序列和视频特征序列的时间长度，通常有$T_{\mathrm I}\neq T_{\mathrm V}$。若直接按照原始索引划分片段，同一片段编号所覆盖的活动比例可能并不一致，片段内的频率分量也会因序列长度不同而缺少统一的计算尺度。为此，本文将两类序列分别映射到长度为$T_{\mathrm a}=32$的共同离散进程坐标。该步骤不混合两种模态的观测值，而是在各自序列内部保持时间顺序并完成一维线性重采样。
+
+记$\mathcal R_{T_{\mathrm a}}(\cdot)$为沿时间维执行的一维线性重采样算子。对于任一模态$\mathrm M\in\{\mathrm I,\mathrm V\}$，其原始时间位置$t=1,\ldots,T_{\mathrm M}$可表示为归一化进程坐标
+\begin{equation}
+    \tau^{\mathrm M}_{t}
+    = \frac{t-1}{T_{\mathrm M}-1}\in[0,1].
+    \label{eq:normalized_motion_progress}
+\end{equation}
+并在$T_{\mathrm a}$个等间隔目标位置上对相邻观测值进行线性插值。于是，两类重采样序列写为
+\begin{equation}
+    \widetilde{\mathbf e}^{\mathrm I}
+    = \mathcal R_{T_{\mathrm a}}(\mathbf e^{\mathrm I}),
+    \qquad
+    \widetilde{\mathbf e}^{\mathrm V}
+    = \mathcal R_{T_{\mathrm a}}(\mathbf e^{\mathrm V}),
+    \label{eq:motion_sequence_resampling}
+\end{equation}
+且$\widetilde{\mathbf e}^{\mathrm I},\widetilde{\mathbf e}^{\mathrm V}\in\mathbb R^{B\times T_{\mathrm a}}$（$T_{\mathrm a}=32$）。该处理使序列起点和终点分别对应活动进程的开始与结束，中间位置则表示事件内部的相对进展。因而，后续使用的“对齐”是对活动进程比例的统一，而不是对传感器采集时钟或真实物理时刻的校准。
+
+在统一时间长度后，本文沿进程方向将每条变化序列等分为$P=4$个连续片段，每个片段包含$L=T_{\mathrm a}/P=8$个时间步。定义第$p$个片段的索引集合为
+\begin{equation}
+    \mathcal I_p
+    = \bigl\{(p-1)L+1,\ldots,pL\bigr\},
+    \qquad p=1,\ldots,P,
+    \label{eq:motion_segment_index_set}
+\end{equation}
+则样本$b$在模态$\mathrm M$下的第$p$个局部运动片段为
+\begin{equation}
+    \widetilde{\mathbf e}^{\mathrm M,(p)}_{b}
+    = \bigl[
+    \widetilde e^{\mathrm M}_{b,(p-1)L+1},\;\ldots,\;
+    \widetilde e^{\mathrm M}_{b,pL}
+    \bigr]^{\mathsf T}
+    \in\mathbb R^{L}.
+    \label{eq:local_motion_segment}
+\end{equation}
+将批次内全部样本和四个片段依次堆叠后，两种模态均得到尺寸为$B\times P\times L=B\times4\times8$的局部运动表示。
+
+分段不改变原有顺序，也不交叉组合不同片段。第$p$个IMU片段和第$p$个视频片段表示二者处于同一相对动作阶段，但其中第$l$个位置不必对应同一采集时刻。该确定性步骤将两类片段统一为长度8，为局部rFFT提供一致输入。
+
+
+\subsection{局部归一化共谱建模}
+\label{subsec:normalized_cross_spectral_description}
+
+经过重采样与分段，两类运动片段具有相同数量和长度。逐位置比较仍依赖局部索引，而对完整事件作一次频谱变换又会混合不同动作阶段。本文以八步片段为计算单位：先获得两类局部复频谱，再在相同片段和频率索引上计算交叉频谱。片段级能量归一化用于控制输入幅值尺度，随后提取其实部作为归一化共谱描述，以表征两类模态在对应局部频率上的同相协同变化。
+
+\subsubsection{局部频谱与交叉频谱}
+\label{subsubsec:local_spectrum_and_cross_spectrum}
+
+对于样本$b$的第$p$个片段，分别对$\widetilde{\mathbf e}^{\mathrm I,(p)}_{b}$和$\widetilde{\mathbf e}^{\mathrm V,(p)}_{b}$沿片段内部的时间维执行rFFT。对于任一模态$\mathrm M\in\{\mathrm I,\mathrm V\}$，第$j$个离散频率分量（$j=0,\ldots,J-1$）写为
+\begin{equation}
+    F^{\mathrm M,(p)}_{b,j}
+    = \sum_{\ell=0}^{L-1}
+    \widetilde e^{\mathrm M,(p)}_{b,\ell+1}
+    \exp\!\left(-\mathrm i\frac{2\pi j\ell}{L}\right),
+    \label{eq:local_motion_rfft}
+\end{equation}
+其中，$\mathrm i$为虚数单位。由于输入片段为实值序列，其离散傅里叶频谱满足共轭对称性，rFFT只需保留非负频率一侧的非冗余分量，本文取$L=8$，故$J=\lfloor L/2\rfloor+1=5$。式~\eqref{eq:local_motion_rfft}得到的$\mathbf F^{\mathrm I},\mathbf F^{\mathrm V}\in\mathbb C^{B\times P\times J}$分别表示四个IMU运动片段与四个视频运动片段的局部复频谱。其中，$j=0$对应直流分量，$j=4$对应八点变换的奈奎斯特分量，其余位置描述片段内部不同快慢尺度的变化。这里的频率索引建立在统一后的相对动作进程坐标上，主要用于比较两类模态在相同局部阶段中的变化结构，不直接等同于具有统一物理单位的传感器频率。
+
+在获得两类局部复频谱后，本文只在片段位置和频率索引均相同的元素之间计算复交叉频谱。具体地，第$p$个片段（$p=1,\ldots,P$）的跨模态频谱关系定义为
+\begin{equation}
+    \mathbf S_{\mathrm{IV}}^{(p)}
+    = \mathbf F_{\mathrm I}^{(p)}\odot
+    \operatorname{conj}\!\left(\mathbf F_{\mathrm V}^{(p)}\right),
+    \label{eq:local_complex_cross_spectrum}
+\end{equation}
+其中，$\operatorname{conj}(\cdot)$表示复共轭，$\odot$表示逐元素乘法，且$\mathbf S_{\mathrm{IV}}\in\mathbb C^{B\times P\times J}$。若将相同片段、相同频率位置上的两个复频谱分别写为$F^{\mathrm I}=A_{\mathrm I}\exp(\mathrm i\phi_{\mathrm I})$和$F^{\mathrm V}=A_{\mathrm V}\exp(\mathrm i\phi_{\mathrm V})$，则对应的交叉频谱为
+\begin{equation}
+    S_{\mathrm{IV}}
+    = A_{\mathrm I}A_{\mathrm V}
+    \exp\!\bigl[\mathrm i(\phi_{\mathrm I}-\phi_{\mathrm V})\bigr].
+    \label{eq:cross_spectrum_magnitude_phase}
+\end{equation}
+因此，交叉频谱的模长为$A_{\mathrm I}A_{\mathrm V}$，相角为$\phi_{\mathrm I}-\phi_{\mathrm V}$。该复数中间量为后续共谱提取提供基础，且计算始终限制在相同片段索引内。
+
+未经归一化的$\mathbf S_{\mathrm{IV}}$随两类输入的幅值和片段能量共同缩放。下一节使用两个片段频谱向量的范数乘积进行归一化，并提取其实部形成实值关系向量。
+
+\subsubsection{能量归一化与共谱实部表示}
+\label{subsubsec:energy_normalization_and_complex_representation}
+
+复交叉频谱的模长随两类输入同时缩放，传感器量纲、视觉特征尺度和动作幅度都会直接改变其数值范围。为避免这些尺度差异原样进入后续投影层，本文以两类局部频谱向量的$L_2$范数乘积作为片段级归一化因子。
+
+具体地，对于样本$b$的第$p$个片段，先分别计算IMU与视频局部频谱的能量尺度：
+\begin{equation}
+    \begin{aligned}
+        d^{\mathrm M,(p)}_b
+        &= \lVert\mathbf F^{\mathrm M,(p)}_b\rVert_2\\
+        &= \left(
+            \sum_{j=0}^{J-1}\lvert F^{\mathrm M,(p)}_{b,j}\rvert^2
+        \right)^{1/2},
+        \quad \mathrm M\in\{\mathrm I,\mathrm V\}.
+    \end{aligned}
+    \label{eq:local_spectral_energy_scale}
+\end{equation}
+据此，样本$b$的第$p$个片段的归一化复交叉频谱定义为
+\begin{equation}
+    \widetilde{\mathbf S}_{\mathrm{IV},b}^{(p)}
+    = \frac{\mathbf S_{\mathrm{IV},b}^{(p)}}
+    {\lVert\mathbf F_{\mathrm I,b}^{(p)}\rVert_2
+     \lVert\mathbf F_{\mathrm V,b}^{(p)}\rVert_2+\epsilon},
+    \label{eq:normalized_local_cross_spectrum}
+\end{equation}
+其中，$\epsilon>0$为防止分母为零而设置的数值稳定常数。式~\eqref{eq:normalized_local_cross_spectrum}中的两个范数均沿片段内$J=5$个频率分量计算，所得标量在该片段的五个频率位置上广播，而不是对每个频率分量分别归一化。批次内全部结果组成$\widetilde{\mathbf S}_{\mathrm{IV}}\in\mathbb C^{B\times P\times J}$。
+
+归一化分母为正实数，只改变交叉频谱的模长，不改变$\phi_{\mathrm I}-\phi_{\mathrm V}$。每个片段独立计算一个公共分母，并将其广播到五个频率位置；不同片段之间不共享能量统计量。
+
+后续网络采用实值参数，且事件级配对并不提供可验证的逐点领先--滞后关系。本文因此提取归一化交叉频谱的实部，即归一化共谱，作为跨模态关系描述。对样本$b$的第$p$个片段，有
+\begin{equation}
+    \mathbf q_b^{(p)}
+    = \operatorname{Re}\!\left(
+    \widetilde{\mathbf S}_{\mathrm{IV},b}^{(p)}
+    \right)
+    \in\mathbb R^{J},
+    \label{eq:real_imaginary_cross_spectral_vector}
+\end{equation}
+对于单个频率位置，式~\eqref{eq:cross_spectrum_magnitude_phase}对应的实部可写为
+\begin{equation}
+    \operatorname{Re}(\widetilde S_{\mathrm{IV}})
+    = \frac{A_{\mathrm I}A_{\mathrm V}}
+    {\lVert\mathbf F_{\mathrm I}\rVert_2
+     \lVert\mathbf F_{\mathrm V}\rVert_2+\epsilon}
+    \cos(\phi_{\mathrm I}-\phi_{\mathrm V}).
+    \label{eq:normalized_cospectrum_interpretation}
+\end{equation}
+其正负与大小共同反映归一化后的同相或反相协同变化。由于$J=5$，每个片段得到一个五维实值向量。将批次内所有片段堆叠后，可得跨频谱联合描述
+\begin{equation}
+    \mathbf Q_{\mathrm{IV}}
+    = \operatorname{Stack}\!\left(
+    \{\mathbf q_b^{(p)}\}_{b=1,p=1}^{B,P}
+    \right)
+    \in\mathbb R^{B\times P\times J},
+    \label{eq:cross_spectral_real_tensor_shape}
+\end{equation}
+其中 $P=4$、$J=5$，故 $\mathbf Q_{\mathrm{IV}}\in\mathbb R^{B\times4\times5}$。
+共谱实部无需显式计算相位角，因而避免了$-\pi$与$\pi$边界处的角度跳变，并可直接输入实值线性层。跨频谱路径最终输出$B\times4\times5$的关系张量，下一节将其映射为128维片段表示。完整实虚部表示作为候选配置在第六章消融实验中单独比较，不属于本文最终模型的默认前向路径。
+
+\subsection{跨域互补表示整合与分类输出}
+\label{subsec:cross_spectral_integration_and_classification}
+
+经过前述处理，时域路径与跨频谱关系路径均已按照四个相对动作片段组织，但二者的特征维度和数值含义仍不相同。时域路径输出$\mathbf Z_{\mathrm{time}}\in\mathbb R^{B\times P\times D}$，其中每个片段由$D=128$维编码特征表示；跨频谱关系路径输出$\mathbf Q_{\mathrm{IV}}\in\mathbb R^{B\times P\times J}$，其中每个片段由$J=5$维归一化共谱向量表示。本节采用局部共谱的事件级补充整合：先将跨频谱关系映射到时域语义空间，并与时域路径相加后在片段维汇聚。这样既保留时域分支对动作内容的描述，使局部同相协同变化能够作为事件级补充参与分类。
+
+\subsubsection{片段一致的跨域表示整合}
+\label{subsubsec:linear_projection_and_additive_integration}
+
+跨频谱向量的五个分量来自五个局部频率位置的归一化共谱，不能通过补零或重复扩展直接视为128维时域特征。本文采用一个在所有动作片段之间共享参数的线性层，对每个片段的跨频谱向量独立执行维度映射。对样本$b$的第$p$个片段，投影过程写为
+\begin{equation}
+    \mathbf r_{\mathrm{cs},b}^{(p)}
+    = \mathbf W_{\mathrm{cs}}\mathbf q_b^{(p)}
+    + \mathbf b_{\mathrm{cs}}.
+    \label{eq:cross_spectral_linear_projection}
+\end{equation}
+其中，$\mathbf W_{\mathrm{cs}}\in\mathbb R^{D\times J}$、$\mathbf b_{\mathrm{cs}}\in\mathbb R^D$为可学习参数。由于$J=5$且$D=128$，该线性层将每个五维跨频谱描述转换为128维片段表示。将全部样本和片段的投影结果堆叠后，有
+\begin{equation}
+    \mathbf R_{\mathrm{cs}}
+    = \mathbf Q_{\mathrm{IV}}\mathbf W_{\mathrm{cs}}^{\mathsf T}
+    + \mathbf b_{\mathrm{cs}},
+    \label{eq:cross_spectral_projected_tensor}
+\end{equation}
+其中偏置项沿批次维和片段维广播，所得$\mathbf R_{\mathrm{cs}}\in\mathbb R^{B\times P\times D}=\mathbb R^{B\times4\times128}$。各片段使用同一组投影参数，但映射过程彼此独立，不在该线性层中交换不同动作阶段的信息。投影层只负责把跨频谱描述转换到与时域路径相同的特征维度，其参数随客户端模型的其他参数一同通过分类目标进行学习。
+
+经过投影后，$\mathbf R_{\mathrm{cs}}$与$\mathbf Z_{\mathrm{time}}$具有相同的片段组织和特征维度，但二者保留不同的信息来源：前者表示局部跨模态运动关系，后者表示门控后的动作语义。本文据此在相同片段索引上执行逐元素整合。对于第$p$个动作片段（$p=1,\ldots,P$），其联合表示定义为
+\begin{equation}
+    \mathbf z_{\mathrm{fused},b}^{(p)}
+    = \mathbf z_{\mathrm{time},b}^{(p)}
+    + \mathbf r_{\mathrm{cs},b}^{(p)},
+    \label{eq:segmentwise_additive_integration}
+\end{equation}
+因此，批次级融合结果为
+\begin{equation}
+    \mathbf Z_{\mathrm{fused}}
+    = \mathbf Z_{\mathrm{time}}+\mathbf R_{\mathrm{cs}},
+    \label{eq:fused_segment_tensor}
+\end{equation}
+其中$\mathbf Z_{\mathrm{fused}}\in\mathbb R^{B\times P\times D}=\mathbb R^{B\times4\times128}$。
+式~\eqref{eq:segmentwise_additive_integration}采用加法作为整合算子，但其作用对象并非原始模态或未对齐特征。跨频谱关系已经过能量归一化、实值化和可学习投影，两条路径虽然保留相同的片段索引，但由于后续采用线性投影、逐片段相加和均值汇聚，已计算的共谱片段被重排后不改变事件级输出；因此，当前实现的阶段对应作用主要发生在两类运动序列的局部共谱构造阶段。
+
+\subsubsection{片段汇聚与分类输出}
+\label{subsubsec:segment_aggregation_and_classification}
+
+经过片段级整合后，$\mathbf Z_{\mathrm{fused}}$仍保留四个相对动作阶段的表示。分类任务需要为每个活动事件给出一个样本级预测，因此本文沿片段维执行均值汇聚。对于批次中的第$b$个样本，其事件级表示定义为
+\begin{equation}
+    \mathbf h_b
+    = \frac{1}{P}\sum_{p=1}^{P}
+    \mathbf z_{\mathrm{fused},b}^{(p)},
+    \label{eq:segment_mean_aggregation}
+\end{equation}
+其中$\mathbf h_b\in\mathbb R^D$，$P=4$、$D=128$。
+均值汇聚使四个片段以相同权重构成事件级表示，不引入片段注意力或其他可学习参数。每个被汇聚的片段已经包含时序编码上下文和同位置跨频谱关系，因此该步骤只完成从片段级到事件级的维度转换。
+
+本文分别训练二分类跌倒检测模型和11类细粒度活动识别模型。沿用第~\ref{subsec:problem_formulation}节问题定义的任务索引$\tau\in\{b,m\}$，记任务$\tau$的类别数为$C_{\tau}$，其中$C_b=2$、$C_m=11$。事件级表示经单层线性分类头得到类别得分
+\begin{equation}
+    \mathbf o_b^{(\tau)}
+    = \mathbf W_{\mathrm{cls}}^{(\tau)}\mathbf h_b
+    + \mathbf b_{\mathrm{cls}}^{(\tau)},
+    \label{eq:linear_classification_logits}
+\end{equation}
+其中，$\mathbf o_b^{(\tau)}\in\mathbb R^{C_{\tau}}$，$\mathbf W_{\mathrm{cls}}^{(\tau)}\in\mathbb R^{C_{\tau}\times D}$和$\mathbf b_{\mathrm{cls}}^{(\tau)}\in\mathbb R^{C_{\tau}}$为任务对应的分类权重与偏置。分类头不包含隐藏层。两项任务使用相同的输入组织和网络结构，但分别训练，输出维度和模型参数彼此独立。
+
+在预测阶段，对类别得分执行Softmax归一化可得
+\begin{equation}
+    \begin{aligned}
+        \widehat{\mathbf p}_b^{(\tau)}
+        &= \operatorname{Softmax}(\mathbf o_b^{(\tau)}),\\
+        \widehat y_b^{(\tau)}
+        &= \underset{1\le c\le C_{\tau}}{\arg\max}\;
+        \widehat p_{b,c}^{(\tau)}.
+    \end{aligned}
+    \label{eq:task_prediction_output}
+\end{equation}
+训练阶段使用式~\eqref{eq:linear_classification_logits}的类别得分计算第四章定义的本地分类损失。至此，客户端多模态前向接口完整闭合：输入为事件级配对的IMU序列和视频特征序列，输出为任务对应的类别得分，中间张量均保留在客户端。
+
+\subsection{算法实现流程与边界}
+\label{subsec:client_forward_process}
+
+算法~\ref{alg:macsf_forward}描述客户端模型的前向过程。其中，$\operatorname{NCS}(\cdot)$表示式~\eqref{eq:local_complex_cross_spectrum}和式~\eqref{eq:normalized_local_cross_spectrum}定义的交叉频谱计算与能量归一化。伪代码只保留数据变换顺序，具体张量定义以前文公式为准。右侧注释列说明各步数据的来源与去向，不改变伪代码逻辑。
+
+\begin{figure*}[!t]
+    \centering
+    \begin{minipage}{0.98\textwidth}
+    \scriptsize
+    \MACSFAlgorithmTitle{MACSF前向计算}{alg:macsf_forward}
+    \begin{tabular}{@{}r@{\hspace{0.5em}}p{\dimexpr\linewidth-0.30\linewidth-3.2em\relax}@{\hspace{0.6em}}>{\raggedright\arraybackslash\itshape\color{gray!65}}p{0.28\linewidth}@{}}
+        \multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{输入：}
+        $\mathbf X^{\mathrm I}$，$\mathbf X^{\mathrm V}$，任务索引$\tau$}\\
+        \multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{输出：}
+        $\mathbf O^{(\tau)}\in\mathbb R^{B\times C_{\tau}}$}\\[0.2em]
+        1 & $\mathbf H^m\leftarrow\operatorname{Enc}_m(\mathbf X^m)$，$m\in\{\mathrm I,\mathrm V\}$
+            & 模态专属时序编码：IMU与视频各自独立分支\\
+        2 & $\mathbf U^m\leftarrow\operatorname{SegPool}(\mathbf H^m;P)$，$m\in\{\mathrm I,\mathrm V\}$
+            & 片段池化：32步均分4片段并取段内均值\\
+        3 & $\mathbf G\leftarrow\operatorname{Gate}(\mathbf U^{\mathrm I},\mathbf U^{\mathrm V})$
+            & 由两模态片段表示估计逐片段门控权重\\
+        4 & $\mathbf Z_{\mathrm{time}}\leftarrow\mathbf U^{\mathrm V}+\mathbf G\odot\mathbf U^{\mathrm I}$
+            & 门控融合：视频主体加门控调节的IMU补充\\
+        5 & $\mathbf e^m\leftarrow\operatorname{Motion}_m(\mathbf X^m)$，$m\in\{\mathrm I,\mathrm V\}$
+            & 从原始输入构造一维运动变化强度序列\\
+        6 & $\widetilde{\mathbf e}^m\leftarrow\operatorname{ResampleSplit}(\mathbf e^m;T_{\mathrm a},P)$
+            & 按动作进程重采样至32步再划分为4片段\\
+        7 & \textbf{for} $p=1,\ldots,P$ \textbf{do}
+            & 依次处理每个相对动作阶段\\
+        8 & \quad$\mathbf F^{m,(p)}\leftarrow\operatorname{rFFT}(\widetilde{\mathbf e}^{m,(p)})$，$m\in\{\mathrm I,\mathrm V\}$
+            & 片段内8点rFFT，得各模态局部频谱\\
+        9 & \quad$\widetilde{\mathbf S}_{\mathrm{IV}}^{(p)}\leftarrow\operatorname{NCS}(\mathbf F^{\mathrm I,(p)},\mathbf F^{\mathrm V,(p)})$
+            & 能量归一化复交叉频谱，即式~\eqref{eq:normalized_local_cross_spectrum}\\
+        10 & \quad$\mathbf r_{\mathrm{cs}}^{(p)}\leftarrow\mathbf W_{\mathrm{cs}}\operatorname{Re}(\widetilde{\mathbf S}_{\mathrm{IV}}^{(p)})+\mathbf b_{\mathrm{cs}}$
+            & 共谱实部经线性投影映射到128维\\
+        11 & \quad$\mathbf z_{\mathrm{fused}}^{(p)}\leftarrow\mathbf z_{\mathrm{time}}^{(p)}+\mathbf r_{\mathrm{cs}}^{(p)}$
+            & 与时域片段表示按相同索引加性融合\\
+        12 & \textbf{end for}
+            & 四个片段的融合表示齐备\\
+        13 & $\mathbf H_{\mathrm{event}}\leftarrow P^{-1}\sum_{p=1}^{P}\mathbf z_{\mathrm{fused}}^{(p)}$
+            & 片段均值汇聚，得到事件级表示\\
+        14 & $\mathbf O^{(\tau)}\leftarrow\mathbf H_{\mathrm{event}}(\mathbf W_{\mathrm{cls}}^{(\tau)})^{\mathsf T}+\mathbf b_{\mathrm{cls}}^{(\tau)}$
+            & 单层线性分类头输出类别得分\\
+        15 & \textbf{return} $\mathbf O^{(\tau)}$
+            & 前向结束，交由本地损失计算\\
+    \end{tabular}
+    \MACSFAlgorithmEnd
+    \end{minipage}
+\end{figure*}
+
+算法~\ref{alg:macsf_federated_training}在此基础上给出所提方案的联邦训练过程。每个本地批次调用算法~\ref{alg:macsf_forward}，服务器端仅执行客户端选择、参数下发与加权聚合。$\mathcal A$表示实验协议指定的本地优化器。
+
+\begin{figure*}[!t]
+    \centering
+    \begin{minipage}{0.98\textwidth}
+    \scriptsize
+    \MACSFAlgorithmTitle{MACSF的联邦训练}{alg:macsf_federated_training}
+    \begin{tabular}{@{}r@{\hspace{0.5em}}p{\dimexpr\linewidth-0.30\linewidth-3.2em\relax}@{\hspace{0.6em}}>{\raggedright\arraybackslash\itshape\color{gray!65}}p{0.28\linewidth}@{}}
+        \multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{输入：}
+        $\boldsymbol\theta^0$，$\{\mathcal D_k^{(\tau)}\}_{k=1}^{K}$，$R$，$E$，$\mathcal A$}\\
+        \multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{输出：}
+        $\boldsymbol\theta^R$}\\[0.2em]
+        1 & \textbf{for} $r=0,\ldots,R-1$ \textbf{do}
+            & 服务器逐轮下发参数并聚合\\
+        2 & \quad$\mathcal S_r\leftarrow
+            \operatorname{ClientSelect}(\{1,\ldots,K\})$
+            & 每轮随机选择参与客户端（默认12/15）\\
+        3 & \quad\textbf{for each} $k\in\mathcal S_r$ \textbf{in parallel do}
+            & 各参与客户端并行执行本地更新\\
+        4 & \qquad$\boldsymbol\theta_k\leftarrow\boldsymbol\theta^r$
+            & 接收服务器下发的本轮全局参数\\
+        5 & \qquad\textbf{for} $e=1,\ldots,E$，$\mathcal B\in\operatorname{Batch}(\mathcal D_k^{(\tau)})$ \textbf{do}
+            & 在本地数据上做$E$轮小批量更新\\
+        6 & \qquad\quad$\mathbf O_{\mathcal B}^{(\tau)}\leftarrow\operatorname{MACSFForward}(\mathbf X_{\mathcal B}^{\mathrm I},\mathbf X_{\mathcal B}^{\mathrm V};\boldsymbol\theta_k)$
+            & 调用算法~\ref{alg:macsf_forward}完成前向\\
+        7 & \qquad\quad$\boldsymbol\theta_k\leftarrow\mathcal A(\boldsymbol\theta_k,\nabla\ell(\mathbf O_{\mathcal B}^{(\tau)},\mathbf y_{\mathcal B}^{(\tau)}))$
+            & 按本地损失梯度更新客户端参数\\
+        8 & \qquad\textbf{end for}；$n_k\leftarrow\lvert\mathcal D_k^{(\tau)}\rvert$
+            & 记录本地样本量，作为聚合权重依据\\
+        9 & \quad\textbf{end for}
+            & 所有参与客户端的本地更新完成\\
+        10 & \quad$n_r\leftarrow\sum_{j\in\mathcal S_r}n_j$
+            & 汇总本轮参与客户端的样本总量\\
+        11 & \quad$\boldsymbol\theta^{r+1}\leftarrow
+             \sum_{k\in\mathcal S_r}(n_k/n_r)\boldsymbol\theta_k$
+            & 按样本占比加权联邦平均（FedAvg）\\
+        12 & \textbf{end for}
+            & 达到通信轮数上限$R$后训练结束\\
+        13 & \textbf{return} $\boldsymbol\theta^R$
+            & 输出最终全局模型参数\\
+    \end{tabular}
+    \MACSFAlgorithmEnd
+    \end{minipage}
+\end{figure*}
+
+表~\ref{tab:macsf_tensor_shapes}汇总前向传播中的主要张量尺寸。除输入长度$T_{\mathrm I}$、$T_{\mathrm V}$和类别数$C_{\tau}$外，本文实现固定使用$T_{\mathrm a}=32$、$P=4$、$L=8$、$D=128$和$J=5$。表中同时标出复数频谱转换为实值神经网络输入的位置。
+
+\begin{table}[!t]
+    \centering
+    \caption{客户端前向传播中的主要张量及其尺寸}
+    \label{tab:macsf_tensor_shapes}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.10}
+    \begin{tabular}{@{}p{0.20\columnwidth}p{0.38\columnwidth}p{0.32\columnwidth}@{}}
+        \hline
+        计算阶段 & 张量符号 & 尺寸 \\
+        \hline
+        配对输入 & $\mathbf X^{\mathrm I}$；$\mathbf X^{\mathrm V}$ & $B\!\times\!T_{\mathrm I}\!\times\!6$；$B\!\times\!T_{\mathrm V}\!\times\!1280$ \\
+        时序编码 & $\mathbf H^{\mathrm I},\mathbf H^{\mathrm V}$ & $B\times32\times128$ \\
+        片段池化 & $\mathbf U^{\mathrm I},\mathbf U^{\mathrm V}$ & $B\times4\times128$ \\
+        时域融合 & $\mathbf G,\mathbf Z_{\mathrm{time}}$ & $B\times4\times128$ \\
+        运动变化 & $\mathbf e^{\mathrm I},\mathbf e^{\mathrm V}$ & $B\times T_{\mathrm I}$；$B\times T_{\mathrm V}$ \\
+        重采样分段 & $\widetilde{\mathbf e}^{\mathrm I},\widetilde{\mathbf e}^{\mathrm V}$ & $B\times4\times8$ \\
+        局部频谱 & $\mathbf F^{\mathrm I},\mathbf F^{\mathrm V},\widetilde{\mathbf S}_{\mathrm{IV}}$ & $B\times4\times5$（复数） \\
+        实部与投影 & $\mathbf Q_{\mathrm{IV}}$；$\mathbf R_{\mathrm{cs}}$ & $B\times4\times5$；$B\times4\times128$ \\
+        融合与分类 & $\mathbf Z_{\mathrm{fused}}$；$\mathbf O^{(\tau)}$ & $B\times4\times128$；$B\times C_{\tau}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+在局部频谱计算中，本文直接对每个八步运动片段执行rFFT，未额外施加汉宁窗或其他加权窗函数，因而等价于使用长度为8的矩形窗。变换结果保留$j=0,\ldots,4$的全部五个非冗余频率分量，其中包括反映片段平均变化水平的直流分量和八点变换对应的奈奎斯特分量。该设置与前文五维共谱实部表示保持一致；若去除直流分量或改变窗函数，跨频谱向量的统计含义和输入维度都会随之变化，属于不同的实现设置。
+
+两类时序编码器、片段级门控网络、跨频谱投影和任务分类头包含可学习参数。运动变化构造、线性重采样、局部分段、rFFT、频谱归一化、共谱实部提取及片段均值汇聚均按固定规则执行，不产生额外待聚合参数。因此，MACSF改变的是客户端内部的表示计算与模型参数，不改变第四章规定的通信轮次、客户端选择和服务器聚合公式；新增计算量与参数量将在实验章节中单独报告。
+
+% !TEX program = pdflatex
+% =====================================================================
+% 第6章 实验设计与结果分析（独立文件，由 manuscript 中文.tex 以
+% \input{chapter06_experiments} 接入；不单独成文，依赖主文档前导区）
+%
+% 口径约定：全章入表数值均为 200 轮锁定配置下的结果；凡尚未在统一
+% 配置下运行的对照，单元格一律为“待补”，正文不据占位作任何推断。
+% 早期配置（50 轮 / 开发阶段）的观测只在必要时以脚注/括注出现，
+% 不与 200 轮结果同表并列。
+% =====================================================================
+
+\section{实验设计与结果分析}
+\label{sec:experiments_and_results}
+
+本章在第五章提出的运动对齐交叉频谱融合（MACSF）框架上评价其识别能力与设计选择。实验覆盖两个任务：二分类跌倒检测衡量跌倒事件的检出能力，11 类细粒度活动识别比较不同融合结构对形态相近动作的区分能力。除了在同一批用户内部做参与客户端验证，本章还设置严格未见受试者测试与独立试次测试，前者把完全没有参与训练的受试者留作测试，后者考察同一批用户在另一轮试次上的稳定性。频谱表示、逐类错误、输入退化与通信代价则分别回答“每一个设计选择是否必要”和“性能以多大代价换取”。
+
+三类协议按不同目的分开统计，互不混用；各方法使用相同的客户端划分、评价事件与随机种子，但保留其可运行的优化器设置。MACSF使用Adam 5e-4及warm-up/余弦调度，FedMultimodal-Attention使用同样的Adam调度，TinyCFL使用Adam 1e-3恒定学习率，FL-FD使用SGD 1e-3。正文除特别说明外均取自200轮结果，选模规则在各协议内保持一致；已列入比较而结果尚未产生的对照（含零样本视觉语言模型 Action-R1 的复现）在表格中以“待补”占位，本文不据占位内容作推断。
+
+\subsection{实验设计}
+
+本节先说明数据如何切成客户端、三种协议各自评价什么、指标如何计算与报告，再给出对比方法与实现配置。后续各结果小节不再重复这些设置。
+
+\subsubsection{UP-Fall数据集、任务与联邦客户端构建}
+\label{subsubsec:dataset_and_clients}
+
+实验使用 UP-Fall Detection 数据集\UPFallDatasetCite。该数据集由 17 名健康成年人（9 男 8 女，18 至 24 岁）完成 11 类活动，每人每类重复 3 次，每一次重复称为一次试次（文中分别记作第 1、2、3 次试次）；11 类标签由 5 类模拟跌倒与 6 类日常活动构成。按照本文统一预处理协议的可用样本清单剔除受试者 S5 与 S9，其余 15 名受试者各对应一个联邦客户端。该映射在全部主体实验中保持不变，客户端划分的单位是受试者而不是打散后的事件样本。
+
+每个事件包含一段腰部 IMU 序列、与之配对的视频特征序列和活动标签。IMU 输入为三轴加速度与三轴角速度，预处理后的张量形状为 $140\times6$；视频不以原始图像直接进入联邦模型，而是使用视觉前端预先提取的 1280 维帧级特征，组织为 $32\times1280$ 的序列。两种模态只在活动事件层面配对，不假定 IMU 采样点与视频帧逐点同步。视觉前端在联邦训练期间保持固定，因此本章比较的是时序编码与融合模型本身，不包含视觉骨干网络的端到端更新。
+
+二分类任务把 5 类跌倒合并为正类、6 类日常活动合并为负类，记 $\mathrm{Fall}=1$、$\mathrm{ADL}=0$；11 类任务保留原始活动类别。两项任务共用客户端组织、输入预处理与联邦训练流程，但分别训练独立模型，不采用共享分类头的多任务设置。数据集在本章的使用概况见表~\ref{tab:upfall_usage_overview}。
+
+\begin{table*}[t]
+    \centering
+    \caption{UP-Fall数据在本章实验中的使用概况}
+    \label{tab:upfall_usage_overview}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.18\textwidth}p{0.78\textwidth}}
+        \hline
+        项目 & 内容 \\
+        \hline
+        原始数据集 & UP-Fall Detection数据集\UPFallDatasetCite：17名健康成年人（9男8女，18至24岁）完成11类活动，每类重复3次；同时采集多部位穿戴IMU（加速度计、陀螺仪等）、环境红外、相机与脑电等信号 \\
+        本文使用范围 & 仅使用腰部IMU序列（三轴加速度与三轴角速度）与视觉前端预提取的帧级视频特征；其余原始信号不进入联邦客户端的输入 \\
+        客户端构成 & 按统一预处理协议的可用样本清单剔除受试者S5与S9，其余15名受试者分别对应15个联邦客户端；该映射在所有实验中保持不变 \\
+        活动与试次 & 11类$=$5类模拟跌倒$+$6类日常活动；每位受试者对每类活动重复3次，分别记作第1、2、3次试次 \\
+        可用事件数 & 第1次试次165个事件、第2次试次164个事件、第3次试次164个事件；二分类与11类任务共用 \\
+        客户端输入张量 & 腰部IMU：$140\times6$；预提取视频特征：$32\times1280$ \\
+        配对方式 & IMU与视频特征在活动事件层面配对，不假定IMU采样点与视频帧逐点同步 \\
+        识别任务 & 二分类（$\mathrm{Fall}=1$、$\mathrm{ADL}=0$）与11类活动识别，两项任务分别训练独立模型 \\
+        \hline
+    \end{tabular*}
+\end{table*}
+
+\subsubsection{评价协议与数据边界}
+\label{subsubsec:evaluation_protocols}
+
+表~\ref{tab:evaluation_protocol_boundaries}给出三类协议及其可支持的结论。参与客户端验证用每位受试者的第 1 次试次训练、第 2 次试次验证，训练与验证都在同一组 15 名受试者内进行，用于统一条件下的方法开发与比较，模型由第 2 次试次的验证指标选定。它回答的是训练分布内任务是否可学、各方法在同条件开发集上的相对水平，不代表对未见用户或独立测试的承诺。
+
+严格未见受试者协议从受试者维度构造 5 个互斥外层折，每折用 12 名受试者训练、其余 3 名作为完全未见的测试对象；每折在训练受试者内部以第 2 次试次选择通信轮次，外层测试只评价一次，不依据外层结果选模。该协议是全文跨用户泛化的主要证据。
+
+独立试次协议用第 1、2 次试次训练，其中第 2 次试次用于选择通信轮次，第 3 次试次只评价一次；训练与测试仍来自同一组受试者，因而只反映同受试者条件下的跨试次变化，不作为未见用户泛化的依据。二分类与 11 类任务分别执行严格协议的 5 折，每折 5 个随机种子，每项任务共 25 次运行。测试受试者的样本不用于早停、阈值选择、超参数调整或模型版本选择。三种协议分别统计，不跨协议求平均。
+
+\begin{table*}[t]
+    \centering
+    \caption{三类评价协议及其设置}
+    \label{tab:evaluation_protocol_boundaries}
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{p{0.14\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.19\textwidth}}
+        \hline
+        协议 & 训练数据 & 评价数据 & 模型确定方式 & 可支持的结论 \\
+        \hline
+        参与客户端验证 & 15名受试者的第1次试次，共165个事件 & 同一组受试者的第2次试次，共164个事件 & 二分类按验证Accuracy、11类按验证Macro-F1保存最佳轮 & 参与训练用户构成不变时的开发验证表现；不代表未见用户或独立测试 \\
+        严格未见受试者测试 & 每个外层折中的12名训练受试者 & 该折中3名完全未见受试者；5折覆盖15名受试者 & 超参数由参与客户端实验预先固定；每折在训练受试者内部将第2次试次从本地训练样本中剔除，仅用于选轮；外层测试只评一次 & 跨受试者外推及其折间差异 \\
+        独立试次测试 & 15名受试者的第1、2次试次，共329个事件 & 同一组受试者的第3次试次，共164个事件 & 由第1、2次试次中划出的第2次试次选轮，第3次试次只评一次 & 同受试者条件下的跨试次变化；不代表未见受试者泛化 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\subsubsection{评价指标与统计报告}
+\label{subsubsec:metrics_and_statistics}
+
+11 类任务以 Macro-F1 为主要指标，Accuracy 作为对照一并统计。Macro-F1 先逐类计算 F1 再对 11 个类别等权平均，可以避免总体 Accuracy 掩盖少数类别（尤其是跌倒子类）的识别变化。二分类任务把跌倒设为正类，除 Accuracy 外报告 Fall-F1、Sensitivity、Specificity、PPV、NPV、Balanced Accuracy 与 MCC。设 $TP$、$TN$、$FP$、$FN$ 分别表示真正例、真负例、假正例与假负例，主要事件级指标定义为
+\begin{equation}
+    \begin{aligned}
+        \mathrm{Sensitivity} &= \frac{TP}{TP+FN},\\
+        \mathrm{Specificity} &= \frac{TN}{TN+FP},\\
+        \mathrm{PPV} &= \frac{TP}{TP+FP},\\
+        \mathrm{NPV} &= \frac{TN}{TN+FN},\\
+        \mathrm{Balanced\ Accuracy}
+        &=\frac{\mathrm{Sensitivity}+\mathrm{Specificity}}{2},\\
+        \mathrm{Fall\mbox{-}F1}
+        &=\frac{2TP}{2TP+FP+FN}.
+    \end{aligned}
+    \label{eq:binary_event_metrics}
+\end{equation}
+MCC 按二分类混淆矩阵的标准定义计算；AUROC 与 AUPRC 由模型输出的跌倒概率得到，不由离散预测反推。二分类主结果统一使用预先固定的 $0.5$ 阈值（或与之等价的二类最大概率规则）；阈值 $0.1$ 至 $0.9$ 的变化只作敏感性分析，不在测试集上挑选“最佳”阈值。
+
+为了直观反映误报与漏检的规模，另报告每 100 个事件折算的误报数与漏检数：
+\begin{equation}
+    \begin{aligned}
+        E_{\mathrm{FP},100}
+        &=100\times\frac{FP}{TN+FP},\\
+        E_{\mathrm{FN},100}
+        &=100\times\frac{FN}{TP+FN},
+    \end{aligned}
+    \label{eq:event_error_burden}
+\end{equation}
+其中 $E_{\mathrm{FP},100}$ 是每 100 个非跌倒事件中的误报数，$E_{\mathrm{FN},100}$ 是每 100 个跌倒事件中的漏检数。本实验以单个活动事件为统计单位，这两个数值不能直接换算成单位时间内的误报率或告警延迟。
+
+Accuracy、Macro-F1、Fall-F1、Sensitivity、Specificity、PPV、NPV 与 Balanced Accuracy 统一以百分数报告，MCC、AUROC 与 AUPRC 使用 $0$ 至 $1$ 的范围。表中的百分点差异由未四舍五入的原始值计算，显示值统一保留两位小数。重复实验以均值 $\pm$ 样本标准差汇总；设第 $s$ 个种子的指标为 $m_s$、种子数为 $n$，则
+\begin{equation}
+    \bar m=\frac{1}{n}\sum_{s=1}^{n}m_s,
+    \qquad
+    s_m=\sqrt{\frac{1}{n-1}\sum_{s=1}^{n}(m_s-\bar m)^2}.
+    \label{eq:sample_standard_deviation}
+\end{equation}
+
+严格未见受试者的 25 次运行可以汇总为均值和样本标准差，但每次运行同时包含受试者折差异与训练随机性，不应把这 25 个数当作 25 个独立受试者的表现。方法间的正式比较采用相同外层折、相同随机种子的配对差值，并按受试者折聚类计算置信区间：先在每个外层折内对 5 个种子取均值，再对 5 个折的配对差计算 95\% 置信区间。未执行正式检验的差异不使用“显著”一词。
+
+\subsubsection{对比方法与公平性说明}
+\label{subsubsec:comparison_methods_and_fairness}
+
+本文自己的方法族共享同一套客户端划分、编码器规模、训练轮数与随机种子。时域门控是与 MACSF 同规模的融合基线：它保留模态时序编码与片段级门控，去掉归一化共谱实部这一支；MACSF 在其上增加 768 个可训练参数。仅 IMU、仅视频与特征拼接属于输入级消融，用于检验双模态与融合结构各自的必要性，不进入总体方法比较表。外部基线中，TinyCFL 保留其面向资源受限终端的轻量跨模态网络与集中预训练的冻结特征前端，FedMultimodal-Attention 与 FL-FD 在本文的统一协议下按同一划分与配置运行。MFedMC~\cite{yuan2024mmfedmc} 在本协议下训练不稳定（最佳验证轮次过早），不构成可信基线，只在此说明。零样本视觉语言模型基线 Action-R1 按复现口径处理：不参与任何联邦训练，在权重就绪后对 11 类与二分类任务都计划评价，其对应行在主表中以“待补”占位。
+
+与既往工作的比较需要先说明口径。表~\ref{tab:comparison_with_prior_studies} 选择与本文关系最直接的几项研究，作为实验设置的对照而不是结果排行榜：与本文同数据集（UP-Fall）的报告各保留一到两项，再保留一项异质数据集的联邦跌倒检测作参照。表中除本文外各行的结果均取自原论文，采用的往往是随机划分、不同的输入或不同任务，各数值只能在各自协议内解释，不能与本文的受试者级未见受试者结果合并成统一排行榜。以 FL-FD 为例，其原文在 11 类任务上报告 $89.75\%$ 的 F1（随机划分），本文在受试者级划分与统一配置下重新实现的参与客户端 Macro-F1 为 $62.04\%$，两者不可直接比较；TinyCFL 与 FedFall 同样采用随机划分或不同数据集。本文与这些工作的可对照之处在于实验设置本身——受试者级客户端、IMU--视频联合输入、11 类活动识别与五折未见受试者测试，真正的同条件比较在下面各节的统一协议表中给出。
+
+\begin{table*}[t]
+    \centering
+    \caption{本文与代表性跌倒检测研究的实验设置对照（表中除本文外各行的结果取自原论文，与本文协议不可比）}
+    \label{tab:comparison_with_prior_studies}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.16}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.14\textwidth}p{0.14\textwidth}p{0.18\textwidth}p{0.24\textwidth}p{0.18\textwidth}}
+        \hline
+        方法 & 训练范式 & 输入 & 任务与数据划分 & 报告结果 \\
+        \hline
+        Galv\~ao等~\cite{galvao2021multimodal} & 集中式训练 & RGB与加速度计 & UP-Fall 30次70/30随机划分；跌倒检测 & Accuracy $99.99\%$ \\
+        FL-FD~\cite{qi2023flfd} & 联邦学习 & 可穿戴传感器、双摄像机 & UP-Fall随机划分；11类活动识别 & F1 $89.75\%$ \\
+        TinyCFL~\cite{ibrar2026tinycfl} & 跨模态联邦TinyML & 传感器或图像客户端 & UP-Fall随机75/25划分；跌倒检测 & 传感器客户端F1 $98.95\%$ \\
+        FedFall~\cite{pathan2025fedfall} & 联邦学习 & 三类惯性传感器 & UMAFall三类跌倒子类型 & 最高Accuracy $79.17\%$ \\
+        MACSF（本文） & 用户级FedAvg & Belt IMU与视频特征 & UP-Fall五折未见受试者；11类活动识别 & 严格协议Macro-F1 $87.09\pm3.95\%$ \\
+        \hline
+    \end{tabular*}
+\end{table*}
+
+\subsubsection{训练配置与实现环境}
+\label{subsubsec:training_configuration}
+
+主体实验使用同步 FedAvg。服务器维护 15 个受试者客户端，每轮随机选择 12 个参与；各客户端从当前全局模型出发执行 3 个本地 epoch，服务器按有效训练样本数加权聚合。两个任务都训练 200 个通信轮次，批量大小为 4，优化器为 Adam，初始学习率 $5\times10^{-4}$，前 5 轮线性 warm-up 后按余弦调度衰减到 $10^{-5}$，权重衰减为 0，梯度裁剪阈值为 1.0。分类头是把 128 维事件表示映射到任务类别数的单层线性层。MACSF 的默认实现把两条运动变化序列重采样到 32 步，划分为 4 个八步片段，对每段执行八点 rFFT，使用矩形窗并保留直流分量。该配置在开发验证集上锁定后不再调整；早期协议固定取第 50 轮检查点的做法已被各协议自身的选轮规则取代。五个随机种子同时控制参数初始化、每轮客户端抽样与批次顺序。正式运行保存代码提交标识、完整命令行、数据划分清单、依赖版本与硬件信息；随机种子相同但配置哈希不同的运行不合并统计。若某对比方法因原实现需要不同优化器或学习率，其结果在对应表注中单独标明。统一配置与统计口径汇总于表~\ref{tab:training_and_environment_settings}。
+
+\begin{table*}[t]
+    \centering
+    \caption{统一训练配置、统计口径与实现环境}
+    \label{tab:training_and_environment_settings}
+    \small
+    \renewcommand{\arraystretch}{1.16}
+    \begin{tabular}{p{0.20\textwidth}p{0.26\textwidth}p{0.45\textwidth}}
+        \hline
+        配置类别 & 项目 & 设置 \\
+        \hline
+        数据与任务 & 输入形状 & IMU：$140\times6$；视频特征：$32\times1280$ \\
+        数据与任务 & 任务 & 二分类跌倒检测与11类细粒度活动识别，分别训练 \\
+        联邦训练 & 客户端与参与率 & 15个受试者客户端；每轮选择12个客户端 \\
+        联邦训练 & 通信轮次与本地训练 & 200轮；每轮每客户端3个本地epoch \\
+        优化设置 & 批量、优化器与学习率 & batch size为4；Adam；$\mathrm{lr}=5\times10^{-4}$；前5轮warm-up；余弦衰减至$10^{-5}$ \\
+        模型设置 & 分类头 & 单层线性分类头，$128\rightarrow C_{\tau}$ \\
+        MACSF默认设置 & 对齐、分段与频谱 & 32步；4个八步片段；八点rFFT；矩形窗；保留DC；归一化共谱实部经线性投影 \\
+        随机性控制 & 训练随机种子 & $\{42,43,44,45,46\}$ \\
+        检查点 & 参与客户端协议 & 二分类保存验证Accuracy最高轮，11类保存验证Macro-F1最高轮 \\
+        检查点 & 严格未见受试者与独立试次协议 & 训练受试者内部以第2次试次选轮；外层测试/试次只评一次 \\
+        统计口径 & 重复实验汇总 & 均值$\pm$样本标准差；方法间配对差按受试者折聚类计算95\%置信区间 \\
+        视觉前端 & 联邦训练状态 & 预提取视频特征；视觉前端冻结且不参与参数聚合 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\subsection{总体性能：三种协议下的跨方法比较}
+
+主结果把参与客户端验证、严格未见受试者和独立试次三种协议的数值并排放在同一张表中，使各列的方法行集合完全一致，避免同一方法出现在一张表而不出现在另一张的歧义。单模态与直接拼接属于输入级消融，其位置在第~\ref{subsubsec:modality_and_fusion_ablation} 节的消融部分，不设为主表的额外行。二分类接近饱和，不占用主表面板，单独在第~\ref{subsubsec:binary_detection} 节说明。
+
+\subsubsection{三种协议下的总体性能}
+\label{subsubsec:overview_performance}
+
+表~\ref{tab:main_protocol_comparison} 给出五种融合方法在三种协议下的 11 类 Macro-F1。参与客户端列是各方法按自身验证指标保存的最佳检查点，样本数 $n=5$；严格列由训练受试者内部剔除第2次试次后选轮，外层测试只评一次，样本数 $n=25$。除 Action-R1 外，表中数值均在 200 轮统一配置下产生。参与客户端验证只刻画训练分布内的可达水平，表内排序是否代表跨用户能力，要由严格协议判断。
+
+\begin{table*}[t]
+    \centering
+    \caption{统一协议下各融合方法在三种协议下的11类Macro-F1（\%）}
+    \label{tab:main_protocol_comparison}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{lccc}
+        \hline
+        方法 & P1 参与客户端（$n=5$） & P2 严格未见受试者（$n=25$） & P3 独立试次（$n=5$） \\
+        \hline
+        时域门控 & $95.38\pm1.19$ & $86.38\pm4.30$ & $92.34\pm0.81$ \\
+        TinyCFL~\cite{ibrar2026tinycfl} & $95.74\pm1.15$ & $79.39\pm4.76$ & $92.04\pm1.76$ \\
+        FedMultimodal-Attention~\cite{feng2023fedmultimodal} & $86.71\pm1.49$ & $73.97\pm6.18$ & $85.07\pm2.02$ \\
+        FL-FD~\cite{qi2023flfd} & $62.04\pm5.50$ & $65.11\pm7.86$ & $59.37\pm3.34$ \\
+        MACSF（本文） & $\mathbf{96.47\pm0.51}$ & $\mathbf{87.09\pm3.95}$ & $\mathbf{92.09\pm1.15}$ \\
+        Action-R1 & 待补 & 待补 & 待补 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\noindent\textit{注：各方法共用同一客户端划分与训练预算；参与客户端列来自各方法自身最佳验证检查点，严格列由训练受试者内部剔除第2次试次后，以该试次选轮。Accuracy与Macro-F1的排序一致，正文以Macro-F1为主要比较指标。Action-R1为零样本视觉语言模型基线，按复现口径在11类与二分类任务均计划评价，权重就绪后回填。}
+
+在参与客户端验证下，MACSF 的 Macro-F1 为 $96.47\pm0.51\%$，均值最高、波动也最小；它比同规模的时域门控高 $1.09$ 个百分点（$95.38\pm1.19\%$），比轻量外部方法 TinyCFL 高 $0.73$ 个百分点（$95.74\pm1.15\%$）。FedMultimodal-Attention 与 FL-FD 明显偏低，分别为 $86.71\pm1.49\%$ 与 $62.04\pm5.50\%$。差异在这里并不大——三种融合设计在训练分布内都能到达较高水平，这一分布内的排序本身不构成跨用户结论。
+
+进入严格未见受试者测试后，方法之间的差距被拉开。MACSF 仍为最高（$87.09\pm3.95\%$），与同规模时域门控基本并列（$86.38\pm4.30\%$），但比 TinyCFL 高出 $7.70$ 个百分点（$79.39\pm4.76\%$），也比 FedMultimodal-Attention（$73.97\%$）与 FL-FD（$65.11\%$）明显更高。从参与客户端到严格协议，MACSF 与时域门控的回落分别为 $9.38$ 与 $9.00$ 个百分点，TinyCFL 则回落 $16.35$ 个百分点。轻量外部方法在开发集上的接近没有延续到未见受试者，这是第~\ref{subsubsec:strict_fold_and_paired} 节要量化处理的主要现象。FL-FD 的严格结果（$65.11\%$）反而高于其参与客户端结果（$62.04\%$），与其跨折高方差（$\pm7.86$）有关，本文不对此作进一步解读。TinyCFL 在 400 轮下的结果（参与客户端 $95.76\pm1.13\%$、严格 $79.10\pm4.45\%$）与其 200 轮几乎一致，说明 200 轮预算内已经接近它的性能上限，上表的比较没有低估该基线。
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig3_participant_11class}
+    \caption{参与客户端验证（开发集，5个随机种子，200轮）下各融合方法的11类Macro-F1。MACSF均值最高且波动最小，时域门控与TinyCFL紧随其后，FedMultimodal-Attention与FL-FD明显较低。}
+    \label{fig:participant_11class_comparison}
+\end{figure}
+
+\subsubsection{严格未见受试者：折间分布与配对比较}
+\label{subsubsec:strict_fold_and_paired}
+
+表~\ref{tab:strict_fold_variation} 把严格协议的结果展开到外层折。每个折内的数值先把该折的 5 个训练种子取平均（折均值），用于比较方法之间的折间分布；末列是 5 个折均值的均值与折间样本标准差，反映方法自身的跨用户稳定性。折间标准差与主表以 25 次运行为单位的总体标准差口径不同，二者不可混用。
+
+\begin{table*}[t]
+    \centering
+    \caption{严格未见受试者协议下各融合方法的折级11类Macro-F1（\%）}
+    \label{tab:strict_fold_variation}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.16}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.20\textwidth}ccccc c}
+        \hline
+        方法 & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Fold 4 & 总体（折均值$\pm$折间标准差） \\
+        \hline
+        时域门控 & $89.17$ & $86.35$ & $84.23$ & $90.12$ & $82.01$ & $86.38\pm3.37$ \\
+        TinyCFL~\cite{ibrar2026tinycfl} & $78.73$ & $83.72$ & $80.10$ & $76.04$ & $78.38$ & $79.39\pm2.83$ \\
+        FedMultimodal-Attention~\cite{feng2023fedmultimodal} & $83.81$ & $74.70$ & $72.42$ & $72.24$ & $66.68$ & $73.97\pm6.24$ \\
+        FL-FD~\cite{qi2023flfd} & $70.68$ & $63.11$ & $67.57$ & $70.95$ & $53.25$ & $65.11\pm7.35$ \\
+        MACSF（本文） & $90.26$ & $87.36$ & $84.18$ & $88.98$ & $84.70$ & $87.09\pm2.64$ \\
+        \hline
+    \end{tabular*}
+\end{table*}
+
+\noindent\textit{注：折内数值为该折5个随机种子的均值，末列为5个折均值的均值与折间样本标准差；与主表以25次运行为单位的总体标准差（MACSF为$3.95$、时域门控为$4.30$）口径不同，不可混用。}
+
+MACSF 与时域门控的折间分布相互交错：前者在 Fold 0、1、4 更高，后者在 Fold 2、3 更高。两方法同折同种子的配对差为 $+0.72\pm1.43$ 个百分点（按受试者折聚类），95\% 置信区间为 $[-1.05,2.49]$，跨越 0，未达到统计显著；25 次运行中 MACSF 赢 16 次、输 9 次。MACSF 的折间标准差为 $2.64$，低于时域门控的 $3.37$。合起来看，频谱分支在同规模主干上的作用主要体现在跨用户的均值与稳定性上，幅度不大、方向稳定，不与“所有协议全面领先”的表述相符。
+
+三种外部方法在每一个外层折上都低于 MACSF。TinyCFL 与 MACSF 的差距为 $3.6$ 至 $12.9$ 个百分点（Fold 1 最接近、Fold 3 最大），这正是在第~\ref{subsubsec:overview_performance} 节看到的 $7.70$ 个百分点总体差值的来源——它不是少数折的偶然，而是折折都落后。FedMultimodal-Attention 与 FL-FD 整体更低，其中 FL-FD 在 Fold 4 出现 $53.25\%$ 的低值，折间标准差达 $7.35$，跨折最不稳定。折间差异主要反映受试者折划分的影响，其类别层面的来源在第~\ref{subsubsec:class_level_errors} 节展开。
+
+\subsubsection{同受试者跨试次（独立试次）结果}
+\label{subsubsec:trial3_results}
+
+独立试次协议检验同受试者条件下的跨试次稳定性。表~\ref{tab:trial3_results} 给出五种融合方法在该协议下的结果：MACSF 为 $92.09\pm1.15\%$，时域门控为 $92.34\pm0.81\%$，TinyCFL 为 $92.04\pm1.76\%$；MACSF 与时域门控、TinyCFL 接近。两种方法在该协议下都低于各自参与客户端验证约 3 至 4 个百分点，说明换一批动作试次会带来事件构成与采样上的差异，这一回落是跨试次测试特有的，不与跨用户结论混淆。由于训练与测试包含同一组受试者身份，本表只作为同受试者跨试次的补充证据，不作为未见用户泛化依据。
+
+\begin{table}[t]
+    \centering
+    \caption{时域门控与MACSF在独立试次（第3次试次）协议下的11类结果}
+    \label{tab:trial3_results}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{lcc}
+        \hline
+        方法 & 11类Macro-F1（\%） & 11类Accuracy（\%） \\
+        \hline
+        时域门控 & $92.34\pm0.81$ & $92.32\pm0.82$ \\
+        TinyCFL & $92.04\pm1.76$ & $92.07\pm1.67$ \\
+        FedMultimodal-Attention & $85.07\pm2.02$ & $85.00\pm1.96$ \\
+        FL-FD & $59.37\pm3.34$ & $61.10\pm2.77$ \\
+        MACSF（本文） & $92.09\pm1.15$ & $92.07\pm1.14$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{二分类跌倒检测性能}
+\label{subsubsec:binary_detection}
+
+二分类任务的识别指标按第~\ref{subsubsec:metrics_and_statistics} 节定义。两类动作在特征空间上分离度高，多种方法在早期配置的开发观测中均已接近饱和（Accuracy 高于 $99\%$，早期口径），难以作为区分融合结构的依据；事件级指标的意义在于检验跌倒检出能力与误报漏检规模，而不是比较融合结构。统一200轮配置下的二分类结果已补齐核心联邦方法。P2严格测试中，MACSF的Accuracy/Fall-F1为$98.29\pm1.57\%$/$98.09\pm1.76\%$，TinyCFL为$98.30\pm1.91\%$/$98.15\pm1.96\%$，FedMultimodal-Attention为$97.08\pm1.10\%$/$96.80\pm1.17\%$，FL-FD为$97.57\pm1.65\%$/$97.41\pm1.73\%$。P3中，MACSF为$98.66\pm0.51\%$/$98.51\pm0.57\%$，TinyCFL为$99.51\pm0.51\%$/$99.46\pm0.56\%$，FedMultimodal-Attention为$99.02\pm0.82\%$/$98.92\pm0.91\%$，FL-FD为$96.95\pm1.67\%$/$96.78\pm1.70\%$。这些结果显示二分类接近饱和，主要结构差异仍以11类Macro-F1及受控消融为依据。
+
+\subsection{设计必要性：输入、融合结构与频谱表示}
+
+本节用受控消融回答一个方法内部的每个设计选择是否必要：双模态输入是否缺一不可，结构化融合相对直接拼接带来什么，能量归一化与共谱实部在频谱表示中各自承担什么。所有消融都在 200 轮统一配置下进行，除被比较的因素外其余设置保持一致。时域门控行即“去掉频谱分支”的融合基线，其与完整 MACSF 的数值已在主表（表~\ref{tab:main_protocol_comparison}）给出，本节作为锚重复列出以便同表比较。尚未运行的输入级与频谱变体在表中以“待补”标注，正文不据占位内容下结论，待统一配置复核完成后按数值更新相应表述。
+
+\subsubsection{多模态输入与融合路径}
+\label{subsubsec:modality_and_fusion_ablation}
+
+表~\ref{tab:modality_and_fusion_necessity} 比较五种输入设置：只用 IMU、只用视频、把两路特征直接拼接，以及经过片段级门控与频谱加性整合的完整模型。前三行验证两种模态各自的贡献和“先拼接再分类”这一朴素融合的基线水平，时域门控行与完整 MACSF 行提供结构化融合的参照。仅 IMU 与仅视频输入下的P2结果也已补充；特征拼接目前只保留P1结果，未将其扩展为完整跨协议比较。
+
+\begin{table*}[t]
+    \centering
+    \caption{多模态输入与融合方式在统一配置下的11类Macro-F1（\%）}
+    \label{tab:modality_and_fusion_necessity}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{lccc}
+        \hline
+        方法 & P1 参与客户端（$n=5$） & P2 严格未见受试者（$n=25$） & P3 独立试次（$n=5$） \\
+        \hline
+        仅IMU & $77.92\pm2.40$ & $54.07\pm9.67$ & -- \\
+        仅视频 & $92.85\pm0.65$ & $81.13\pm4.85$ & -- \\
+        特征拼接 & $94.45\pm1.36$ & -- & -- \\
+        时域门控 & $95.38\pm1.19$ & $86.38\pm4.30$ & $92.34\pm0.81$ \\
+        MACSF（本文） & $96.47\pm0.51$ & $87.09\pm3.95$ & $92.09\pm1.15$ \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\noindent\textit{注：时域门控与MACSF两行重复主表数值，作为结构化融合的同表参照；仅IMU与仅视频已给出P1/P2结果，特征拼接仅给出P1结果，P3均未执行（--）。}
+
+该表要回答两个递进的问题。其一，两种模态是否都提供必要信息：如果只用单一模态时性能明显低于融合，说明另一路模态携带了不可替代的判别信号。其二，融合方式本身是否值得：如果结构化融合高于直接拼接，说明跨模态关系需要在时间与语义结构上建模，而不是简单拼接到分类器前。UP-Fall 的跌倒子类在形态上彼此接近，视觉运动特征对细粒度判别起主导作用，而 IMU 提供了与身体姿态变化直接对应的运动强度信号，两者的互补性正是第~\ref{subsubsec:cross_modal_motion_change} 节把融合对象放在运动变化层的原因。这些预期是否成立、幅度多大，以统一配置复核后的数值为准。
+
+\subsubsection{能量归一化与共谱实部选择}
+\label{subsubsec:normalization_and_real_component}
+
+第五章第~\ref{subsubsec:local_spectrum_and_cross_spectrum} 与第~\ref{subsubsec:energy_normalization_and_complex_representation} 节定义了局部交叉频谱、能量归一化与共谱实部表示。表~\ref{tab:normalization_and_component_ablation} 比较三种频谱变体：不做能量归一化的原始交叉频谱、保留实部与虚部的归一化完整复谱，以及只保留实部、直接投影的五维表示（即最终实现）。除待比较的频谱处理外，三种变体共用相同的编码器、融合结构与训练设置。
+
+\begin{table*}[t]
+    \centering
+    \caption{能量归一化、频谱分量与余弦替代的11类Macro-F1（\%）}
+    \label{tab:normalization_and_component_ablation}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{p{0.36\textwidth}ccc}
+        \hline
+        方法变体 & P1 参与客户端（$n=5$） & P2 严格未见受试者（$n=25$） & P3 独立试次（$n=5$） \\
+        \hline
+        未归一化交叉频谱（实部+虚部，10维） & $50.90\pm1.99$ & $52.78\pm6.93$ & -- \\
+        归一化完整复谱（实部+虚部，10维） & $95.23\pm1.18$ & $86.50\pm3.26$ & -- \\
+        归一化仅实部（最终实现，5维） & $96.47\pm0.51$ & $87.09\pm3.95$ & $92.09\pm1.15$ \\
+        A4COS（片段余弦，1维） & $96.71\pm0.70$ & $86.60\pm3.69$ & $92.58\pm0.79$ \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\noindent\textit{注：最终实现行重复主表数值；前两行在P1/P2已完成，P3未执行。开发阶段在早期配置上曾观测到未归一化谱表示的稳定性明显偏低、归一化后大幅回升，该早期观测需在最终配置上复核后才可引用，本稿不作结论。}
+
+能量归一化的作用是消除两路运动变化序列在局部幅度上的差异：若不归一化，交叉频谱的尺度会随模态内信号强度变化，难以形成稳定的跨模态关系表示。实部与虚部的取舍则与配对方式有关——IMU 与视频只在事件层面对应，不假定采样点逐点同步，虚部编码的正交相位关系更容易受模态内时间尺度、局部起点与重采样差异影响，而共谱实部主要保留同频变化的一致或相反关系。这一机制解释来自第五章的表示构造与上表拟测量的对比，在P1/P2的统一配置对照中，同为10维的归一化完整复谱分别比未归一化版本高44.33和33.72个百分点；这一结果支持尺度控制有助于训练稳定，但不证明该归一化形式最优。需要说明，本文没有与其他归一化形式作系统比较，不把当前能量归一化表述为最优；虚部相位对性能的确切作用仍属机制假设，需要专门控制模态间同步误差的实验验证。
+
+频率参数（片段数、rFFT 长度、窗函数与直流分量）的敏感性同样需要在最终五维模型上复核。这些设置决定频谱表示的时间分辨率与频率覆盖，默认取 4 个八步片段、八点 rFFT、矩形窗并保留直流分量；在早期配置上对九种组合做过开发集观测，结果位于 $89.68\%$ 至 $91.61\%$ 之间，未见某种非默认配置稳定占优，因而主方法保持冻结的默认设置。统一配置下的复核结果待补，以确认默认设置不落在明显退化区间。
+
+\subsection{深入分析：类别级错误与输入鲁棒性}
+\label{subsec:error_robustness}
+
+总体均值无法说明性能是否由少数容易的折或容易的类别主导。本节在严格未见受试者检查点上做两类只改推理、不重训练的分析：其一按类别汇总错误分布，其二在缺失、噪声与时间错位等输入扰动下观察性能变化。两类分析都在相同折划分下与外部方法对照，保证“错误集中在哪、谁更怕哪种扰动”是可比较的结论。相关推理结果在统一检查点上生成后以并列方式并入本节，生成前不据单方法观测声称鲁棒性优势。
+
+\subsubsection{类别级错误结构}
+\label{subsubsec:class_level_errors}
+
+表~\ref{tab:strict_per_class_metrics} 汇总各方法在严格未见受试者测试上的逐类 F1。类别统计把 5 个外层折和 5 个随机种子的逐事件预测合并；同一测试事件会在不同种子下重复评价，合计计数刻画的是模型错误分布而不是新增的独立受试者。逐类结果用于定位两类现象：所有方法都难分的是否集中在形态相近的跌倒子类之间；外部方法的跨用户缺口是否主要落在跌倒子类（例如 TinyCFL 的落后是否集中在少数难类）。若前者成立，说明该任务是跌倒姿态细粒度边界问题；若后者成立，则说明轻量方法在难类上的表示能力不足。
+
+\begin{table*}[t]
+    \centering
+    \caption{严格未见受试者协议下各方法的11类逐类F1均值（\%）}
+    \label{tab:strict_per_class_metrics}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{p{0.24\textwidth}ccccc}
+        \hline
+        类别 & MACSF & 时域门控 & TinyCFL & FedMultimodal-Attention & FL-FD \\
+        \hline
+        向前跌倒（手撑） & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        向前跌倒（膝着地） & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        向后跌倒 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        侧向跌倒 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        坐姿跌落（空椅） & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        行走 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        站立 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        坐姿 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        捡拾物品 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        跳跃 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        躺卧 & 待补 & 待补 & 待补 & 待补 & 待补 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\noindent\textit{注：表中各方法共用相同的5折划分；逐类结果在统一检查点上对25次运行逐事件聚合后回填，回填前不据单方法观测作类别级比较。}
+
+\subsubsection{模态缺失、噪声与时间错位下的输入鲁棒性}
+\label{subsubsec:input_robustness}
+
+输入退化实验固定各方法在严格未见受试者上的模型参数，只改变推理输入，因此不需要重训练。模态缺失通过稳定随机规则选取一定比例的测试事件并把对应整段模态置零；噪声实验在 IMU 或视频特征上分别加入 20、10、5~dB 高斯噪声；时间错位把视频特征相对 IMU 平移 $-8$、$-4$、$-2$、0、$+2$、$+4$、$+8$ 步并用零填充空出的位置。各方法在完全相同的扰动条件下评价，比较以相对自身干净输入的变化为主，避免不同方法干净水平不同带来的读数偏差。表~\ref{tab:strict_input_degradation_comparison} 给出MACSF的代表扰动点；时域门控与外部方法对照尚未完整。
+
+\begin{table*}[t]
+    \centering
+    \caption{严格未见受试者条件下MACSF的输入退化结果（11类Macro-F1，\%）}
+    \label{tab:strict_input_degradation_comparison}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{lccc}
+        \hline
+        输入条件 & MACSF & 时域门控 & TinyCFL \\
+        \hline
+        干净输入 & $87.09$ & 待补 & 待补 \\
+        IMU缺失75\% & $53.60$ & 待补 & 待补 \\
+        IMU缺失100\% & $36.97$ & 待补 & 待补 \\
+        视频缺失75\% & $54.43$ & 待补 & 待补 \\
+        视频缺失100\% & $39.74$ & 待补 & 待补 \\
+        IMU噪声5~dB & $74.64$ & 待补 & 待补 \\
+        视频噪声5~dB & $86.34$ & 待补 & 待补 \\
+        视频平移$-8$步 & $68.42$ & 待补 & 待补 \\
+        视频平移$+8$步 & $84.42$ & 待补 & 待补 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\noindent\textit{注：结果在200轮严格检查点上推理生成后回填；比较以各方法相对自身干净输入的变化为主。完整缺失比例、噪声档位与平移步数的曲线在回填后以图的形式补充。}
+
+这里存在一个需要明确边界的解读问题：整段置零、加性高斯噪声和离散平移分别模拟模态缺失、输入噪声与起点偏差，并不覆盖真实相机断流、传感器漂移、无线丢包或异步采样；若把部署范围扩展到这些场景，需要在训练阶段显式建模模态可用性，并在真实采集故障或外部数据上重新评价，而不能只依赖测试期的扰动曲线。对缺失模态的敏感性还存在训练与推理分布不一致的解释：训练过程从未向模型呈现整段缺失的输入，整段置零在模型看来属于分布外输入，因此即使某种模态对某些类别不是必需的，测试期缺失仍会带来系统性下降。这两个层面的区分，需要结合跨方法的相对变化一起讨论，本稿在数据回填前不预先给定论。
+
+\subsection{代价与权衡}
+
+性能变化需要与附加代价一起说明。本节从参数量与存储、推理时延、联邦通信三个维度统计代价。统计对象是接收预处理 IMU 张量与预提取视频特征的客户端融合分类模型；原始视频解码、图像预处理与视觉特征提取属于固定视觉前端，不计入模型复杂度。模型结构在 200 轮训练前已锁定，因此参数与时延数值不随通信轮数变化。
+
+\subsubsection{参数量、存储与推理时延}
+\label{subsubsec:parameters_storage_latency}
+
+时域门控与 MACSF 共享两类模态编码器、片段级门控与任务分类头，参数差异只来自最终的共谱实部投影。第五章把每个片段的五维归一化共谱实部映射到 128 维时域表示，新增 $5\times128$ 个权重与 128 个偏置，共 768 个可训练参数；rFFT、能量归一化、实部提取、片段划分与均值汇聚都是固定计算，不引入待聚合参数。按第五章结构逐层核算，时域门控的 11 类模型含 $415{,}008+82{,}176+1{,}419=498{,}603$ 个可训练参数，MACSF 为 $499{,}371$ 个，增量对应 $0.154\%$。
+
+TinyCFL 的通信口径需要单独说明。它面向资源受限终端，联邦平均只交换约 66,435 个可训练参数，每轮通信约为本文模型的 $1/7.5$；但这一轻量性建立在输入侧的冻结特征前端上，该前端是与主流程同一规模的 IMU 与视频编码器（合计约 41.5 万参数），在训练受试者数据上集中预训练后预先部署到客户端，不在每轮联邦交换中计数。因此在完整模型口径下两者规模接近（约 $1.04{:}1$），TinyCFL 的比较对象是“集中预训练特征提取器 $+$ 联邦微调分类头”的管线，而不是完全在联邦循环内端到端训练的模型。
+
+表~\ref{tab:model_complexity_and_latency} 汇总参数量、FP32 存储与单样本前向时延。参数统计来自最终可加载模型，存储按每参数 4 字节折算；时延在相同软硬件环境下以 batch size 为 1 测量，先预热 10 次再执行 1,000 次前向计算。MACSF 相对时域门控在参数量和存储上几乎不增加，但 CPU 前向时延由 3.007~ms 增加到 16.875~ms（约 5.6 倍），GPU 时延由 0.617~ms 增加到 1.086~ms。FFT 与交叉谱运算带来的是计算时延而不是参数量，因此不能仅依据参数量把频谱分支描述为无成本模块。TinyCFL 未在相同环境下完成时延测量，表中不补写估计值。神经网络 MACs 与 rFFT 调用规模作为辅助结构量另行统计；rFFT 若不被分析器原生支持，则单独报告其调用规模，不把未计入 FFT 的神经网络 MACs 写成完整模型计算量。参数存储不等于训练峰值内存，客户端本地训练还需保存梯度、优化器状态与中间激活。
+
+\begin{table*}[t]
+    \centering
+    \caption{各融合模型的参数规模与单样本推理时延}
+    \label{tab:model_complexity_and_latency}
+    \small
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.235\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.17\textwidth}p{0.165\textwidth}}
+        \hline
+        方法 & 11类可训练参数 & FP32参数存储（MiB） & CPU时延（ms） & GPU时延（ms） \\
+        \hline
+        TinyCFL（可训练部分） & 66,435 & 0.2534 & -- & -- \\
+        特征拼接 & 417,835 & 1.5939 & 2.489 & 0.512 \\
+        片段级时域门控 & 498,603 & 1.9020 & 3.007 & 0.617 \\
+        五维MACSF & 499,371 & 1.9049 & 16.875 & 1.086 \\
+        \hline
+    \end{tabular*}
+\end{table*}
+
+\noindent\textit{注：TinyCFL的可训练参数不包含其冻结的集中预训练特征前端（约41.5万参数），该行只反映每轮联邦交换载荷。}
+
+\subsubsection{联邦通信开销}
+\label{subsubsec:communication_cost}
+
+MACSF 在客户端内部计算运动变化、交叉频谱与融合表示，这些中间张量不上传服务器；相对时域门控，它不增加通信阶段，也不改变每轮参与客户端数与通信轮数，通信量变化只来自新增投影参数随全局模型一起下发与上传。若每轮向 $K=12$ 个参与客户端传输完整 FP32 模型，设可训练参数量为 $N_{\theta}$、每参数 $b=4$ 字节、通信轮数 $R=200$，则单模型字节数、每客户端每轮双向流量、每轮总量与累计总量分别为
+\begin{equation}
+    B_{\mathrm{model}}=bN_{\theta},
+    \qquad
+    C_{\mathrm{client,round}}=2B_{\mathrm{model}},
+    \label{eq:model_and_client_communication_bytes}
+\end{equation}
+\begin{equation}
+    C_{\mathrm{round}}=2KB_{\mathrm{model}},
+    \qquad
+    C_{\mathrm{total}}=2RKB_{\mathrm{model}}.
+    \label{eq:round_and_total_communication_bytes}
+\end{equation}
+式~\eqref{eq:model_and_client_communication_bytes} 的系数 2 对应服务器下发与客户端上传。表~\ref{tab:federated_communication_cost} 给出按上式计算的结果：11 类 MACSF 在 200 轮训练中的累计双向通信为 $9{,}143.8$~MiB，单轮约 45.72~MiB，与按 499,371 个 FP32 参数计算的理论值一致；相对时域门控累计增加约 14.1~MiB（约 $0.154\%$）。
+
+\begin{table*}[t]
+    \centering
+    \caption{11类模型的联邦通信量（完整FP32模型，200轮累计）}
+    \label{tab:federated_communication_cost}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.24\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+        \hline
+        方法 & 每客户端每轮双向 & 12客户端每轮双向 & 200轮累计双向 \\
+        \hline
+        TinyCFL（可训练部分） & 0.5069~MiB & 6.0823~MiB & 1,216.5~MiB \\
+        片段级时域门控 & 3.8040~MiB & 45.6485~MiB & 9,129.7~MiB \\
+        五维MACSF & 3.8099~MiB & 45.7188~MiB & 9,143.8~MiB \\
+        \hline
+    \end{tabular*}
+\end{table*}
+
+\noindent\textit{注：该表只统计每轮传输的完整FP32模型，不含协议头、序列化元数据、失败重传与网络拥塞；TinyCFL行只计可训练参数，其冻结前端一次性分发、不在每轮计数。}
+
+通信量的解读需要区分两个比较轴。与 TinyCFL 的比较回答“以更小的通信模型能否取得更高精度”：每轮联邦载荷约为 TinyCFL 的 $7.5$ 倍（可训练口径），但第~\ref{subsubsec:overview_performance} 节已表明，这一压缩在未见受试者条件下付出了 $7.70$ 个百分点（严格协议）的代价，完整模型口径下两者规模其实接近。与同规模时域门控的比较回答“融合结构本身是否值得付出增量”：MACSF 的通信增量约 $0.154\%$，换来的是严格协议下均值略高、折间更稳。本文不主张在通信量上优于 TinyCFL，也不把半精度、模型差值、稀疏更新或压缩协议等未实现的优化当作已经取得的通信效率。
+
+\subsubsection{部署边界}
+\label{subsubsec:deployment_boundary}
+
+从融合模型看，MACSF 只增加一个小型线性投影，参数与理论通信增量都低于 $0.2\%$；但这不足以单独证明整套跌倒检测系统轻量或实时。视频特征由固定视觉前端预先提取，原始视频处理的参数、计算、能耗与时延都不在当前比较内；持续监测系统还需要考虑摄像头采集、IMU 缓冲、跨模态事件构建、网络传输与告警决策等开销。因此，“轻量增量”只限定为 MACSF 相对相同编码器与时域门控基线的参数与通信增量，不扩展为完整视觉系统的端侧资源结论。现有结果显示参数与通信增量约 $0.154\%$，而 CPU 前向时延由 3.007~ms 增加到 16.875~ms，是否满足特定设备的实时性、内存与能耗约束，仍需结合视觉前端、峰值内存与目标硬件能耗做端到端测量。
+
+在部署目标上，若只服务已知用户且带宽严格受限，TinyCFL 是合理选择；但联邦跌倒检测的典型目标是把模型推广到新用户，本文在未见受试者条件下相对 TinyCFL 的跨用户优势是实质性的。MACSF 因此被定位为同规模融合主干上的低参数增量改进，而不是通信量最小的模型。为实际部署引入更新压缩、选择性模态通信或异构客户端调度时，需要重新评价，本文不把这类兼容性表述为已经实现的通信效率贡献。
+
+\subsection*{本章小结与研究局限}
+
+综合本章结果，MACSF 在 11 类任务上相对同规模时域门控基线的提升主要体现在未见受试者协议上：两者在参与客户端验证上分别为 $96.47\%$ 与 $95.38\%$，在严格未见受试者测试上分别为 $87.09\%$ 与 $86.38\%$，配对差 $+0.72$ 个百分点、95\% 置信区间 $[-1.05,2.49]$，MACSF 均值略高、折间更稳但未达统计显著。相对轻量外部方法 TinyCFL，MACSF 在参与客户端验证上仅高 $0.73$ 个百分点，在严格未见受试者上高 $7.70$ 个百分点（五个外层折全部领先），说明 TinyCFL 的开发集竞争力没有迁移到未见受试者。独立试次协议下 MACSF 与时域门控相当（$92.09\%$ 对 $92.34\%$）。这些性能以约 $0.154\%$ 的参数与通信增量取得，主要代价集中在 CPU 前向时延。
+
+消融与深入分析部分界定了这些结论成立的范围：单模态与频谱变体已在统一配置下补齐；逐类错误与输入鲁棒性目前以MACSF自身结果为主，外部方法对照尚未完整，不据占位比较。研究局限包括：实验只在 UP-Fall 的 15 名有效受试者与模拟跌倒上完成，未见外部数据集验证；严格未见受试者划分避免了同一用户出现在训练与测试中，但仍是单一数据集内部的评价；复杂度统计不包含视觉前端与视频解码；输入退化只模拟置零、加性噪声与离散平移，不覆盖真实相机断流、传感器漂移、无线丢包或异步采样；通信比较以每轮联邦传输字节为口径，未计入 TinyCFL 集中预训练阶段的数据与计算。逐受试者级结果、端到端资源测量与外部数据验证是后续工作应优先补足的部分。
+
+
+\section{结论}
+
+本文面向用户级联邦多模态跌倒检测问题，构建了以 IMU 运动序列和预提取视频特征为输入的时域融合模型，并在此基础上引入运动变化对齐的归一化复交叉频谱描述。该描述将频域建模对象从单一模态或高维隐空间转移到具有共同运动含义的跨模态变化序列：两类序列先在归一化动作进程上重采样分段，再对位置对应的片段计算能量归一化交叉频谱并提取实部，得到每个片段五维的局部共谱关系。该关系经共享线性投影映射到时域语义空间，按相同动作阶段与时域表示进行加性整合，最终经均值汇聚和线性分类头得到类别输出。整个计算均位于客户端本地，不改变服务器端的联邦平均流程。
+
+在参与客户端验证中，最终模型在 11 类任务上取得 $96.47\pm0.51\%$ 的 Macro-F1，较同主干时域门控基线提高 $1.09$ 个百分点且波动更小（$0.51$ 对 $1.19$）；二分类任务接近饱和，其融合结构差异主要通过 11 类任务体现。严格未见受试者测试中，11 类 Macro-F1 为 $87.09\pm3.95\%$，同折同种子的配对差为 $+0.72\pm1.43$ 个百分点（按受试者折聚类，95\% 置信区间为 $[-1.05,2.49]$），折间波动更小且折级置信区间窄约 $22\%$；较外部轻量方法 TinyCFL 高 $7.70$ 个百分点，且五个外层折全部领先。独立试次测试进一步取得 $92.09\pm1.15\%$ 的 11 类 Macro-F1，与同主干时域门控基线相当。
+
+归一化共谱实部、A4COS、单模态和输入扰动结果已用于界定设计收益与失败条件；尚未完成的跨方法鲁棒性对照不作排名结论。复杂度方面，最终投影仅新增 768 个参数，相对同主干时域门控的参数增幅与 200 轮累计通信增量均约为 $0.154\%$，但 FFT 与交叉谱运算会相应增加 CPU 前向时延。
+
+本文结论适用于当前 UP-Fall 数据和所采用的用户级联邦实验协议。后续工作可在更多数据集、真实端侧设备、原始视频质量变化及面向缺失模态的训练协议下，进一步验证模型的泛化能力与鲁棒性。
+
+
+
+% argument is your BibTeX string definitions and bibliography database(s)
+%\bibliography{IEEEabrv,../bib/paper}
+%
+
+\bibliographystyle{IEEEtran.bst}
+\bibliography{forecastSleep}
+
+\vfill
+\end{document}
+
+

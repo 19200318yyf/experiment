@@ -1,0 +1,78 @@
+{
+  "environment": {
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+    "python": "3.13.5",
+    "pytorch": "2.12.0+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA L20",
+    "batch_size": 1,
+    "warmup_iterations": 30,
+    "measurement_iterations": 200
+  },
+  "models": [
+    {
+      "method": "a1l",
+      "method_name": "时域门控融合",
+      "trainable_parameters": 498603,
+      "fp32_parameter_storage_mib": 1.9020195007324219,
+      "cpu_latency_ms": 1.8266923550982028,
+      "gpu_latency_ms": 0.570862214663066
+    },
+    {
+      "method": "a4pl",
+      "method_name": "普通直接频域注入",
+      "trainable_parameters": 500268,
+      "fp32_parameter_storage_mib": 1.9083709716796875,
+      "cpu_latency_ms": 9.811797270085663,
+      "gpu_latency_ms": 0.941233835183084
+    },
+    {
+      "method": "a4ln",
+      "method_name": "归一化直接频域注入",
+      "trainable_parameters": 500267,
+      "fp32_parameter_storage_mib": 1.9083671569824219,
+      "cpu_latency_ms": 12.836092449724674,
+      "gpu_latency_ms": 0.8621036499971524
+    },
+    {
+      "method": "a4l",
+      "method_name": "受控频域残差",
+      "trainable_parameters": 500268,
+      "fp32_parameter_storage_mib": 1.9083709716796875,
+      "cpu_latency_ms": 11.789836254902184,
+      "gpu_latency_ms": 0.9328276797896251
+    },
+    {
+      "method": "a4plu",
+      "method_name": "未归一化复交叉频谱",
+      "trainable_parameters": 500268,
+      "fp32_parameter_storage_mib": 1.9083709716796875,
+      "cpu_latency_ms": 15.05286598985549,
+      "gpu_latency_ms": 0.7591897901147604
+    },
+    {
+      "method": "a4plr",
+      "method_name": "归一化交叉频谱仅实部",
+      "trainable_parameters": 500268,
+      "fp32_parameter_storage_mib": 1.9083709716796875,
+      "cpu_latency_ms": 14.983802399947308,
+      "gpu_latency_ms": 0.8671912603313103
+    },
+    {
+      "method": "imul",
+      "method_name": "仅惯性模态",
+      "trainable_parameters": 153131,
+      "fp32_parameter_storage_mib": 0.5841484069824219,
+      "cpu_latency_ms": 0.9857791347894818,
+      "gpu_latency_ms": 0.3431578550953418
+    },
+    {
+      "method": "videol",
+      "method_name": "仅视觉模态",
+      "trainable_parameters": 264715,
+      "fp32_parameter_storage_mib": 1.0098075866699219,
+      "cpu_latency_ms": 0.9026359749259427,
+      "gpu_latency_ms": 0.14981104992330074
+    }
+  ]
+}

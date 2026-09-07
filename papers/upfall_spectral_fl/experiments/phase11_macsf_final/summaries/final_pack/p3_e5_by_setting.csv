@@ -1,0 +1,9 @@
+setting,n,macro_f1_mean,macro_f1_std_ddof1,best_macro_f1,best_job_id,note
+dropdc,5,91.25583672122755,0.89556615741291,92.11918967202615,E5_dropdc_multiclass_s42,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+fft16,5,89.67758615339261,1.3822085366615071,91.55832518735744,E5_fft16_multiclass_s45,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+fft32,5,90.03788244803516,1.3856351999883467,92.26409100612763,E5_fft32_multiclass_s46,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+hamming,5,91.08239987307341,0.4015295891682554,91.59065628476083,E5_hamming_multiclass_s43,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+hann,5,91.61059170938834,0.7922768841694295,92.69352912567595,E5_hann_multiclass_s42,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+segments1,5,91.44431499537589,2.129247132561791,94.56365658812823,E5_segments1_multiclass_s46,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+segments2,5,90.02041669262825,1.5846998892496291,92.08355002431755,E5_segments2_multiclass_s45,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择
+segments8,5,90.5017141607545,1.411893824916832,92.66050563856206,E5_segments8_multiclass_s45,默认 MACSF 仍是 4 segments / rectangular / keep DC；本表不作最终方案选择

@@ -1,0 +1,11 @@
+{
+  "job_id": "P20_SMOKE_P2_f0_A4SCG_s42_r3",
+  "variant": "A4SCG",
+  "protocol_tag": "P2",
+  "protocol": "protocol_subject_heldout_strict_fold0_v1_fallpos",
+  "eval_split": "test",
+  "fold": 0,
+  "seed": 42,
+  "rounds": 3,
+  "smoke": true
+}

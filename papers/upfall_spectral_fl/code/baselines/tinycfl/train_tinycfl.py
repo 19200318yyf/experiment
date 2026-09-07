@@ -334,4 +334,12 @@ def run_tinycfl(
     with open(run_dir / "result.json", "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
     comm.save(run_dir / "comm_profile.json")
+    torch.save(
+        {
+            "global": {key: value.cpu() for key, value in global_m.state_dict().items()},
+            "imu_stack": {key: value.cpu() for key, value in imu_stack.state_dict().items()},
+            "vid_stack": {key: value.cpu() for key, value in vid_stack.state_dict().items()},
+        },
+        run_dir / "model.pt",
+    )
     return {"run_dir": str(run_dir), "result": result}

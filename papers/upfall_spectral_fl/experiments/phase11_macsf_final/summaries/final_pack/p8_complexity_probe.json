@@ -1,0 +1,23 @@
+[
+  {
+    "variant": "A1L",
+    "trainable_params": 498603,
+    "fp32_storage_mib": 1.9020195007324219,
+    "device": "cpu",
+    "latency_ms": 4.208530918695033
+  },
+  {
+    "variant": "A4PL",
+    "trainable_params": 500011,
+    "fp32_storage_mib": 1.9073905944824219,
+    "device": "cpu",
+    "latency_ms": 85.78591565834358
+  },
+  {
+    "variant": "A4PLR",
+    "trainable_params": 500011,
+    "fp32_storage_mib": 1.9073905944824219,
+    "device": "cpu",
+    "latency_ms": 72.963702310808
+  }
+]

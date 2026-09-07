@@ -1,0 +1,117 @@
+# Phase18 priority: B2 11-class P3 then B1 binary (115 jobs)
+job_id	stage	method	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	clients_per_round	selection_metric	lr_schedule	warmup_rounds	inner_val_trial	frontend_ckpt_dir
+B2_P3_FedMM_multiclass_s42	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s43	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s44	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s45	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s46	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FLFD_multiclass_s42	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s43	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s44	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s45	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s46	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_TinyCFL_multiclass_s42	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s43	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s44	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s45	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s46	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B1_P1_TinyCFL_binary_s42	P1	tinycfl_full	TinyCFL	binary	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.001	12	accuracy	constant	0		
+B1_P1_TinyCFL_binary_s43	P1	tinycfl_full	TinyCFL	binary	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.001	12	accuracy	constant	0		
+B1_P1_TinyCFL_binary_s44	P1	tinycfl_full	TinyCFL	binary	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.001	12	accuracy	constant	0		
+B1_P1_TinyCFL_binary_s45	P1	tinycfl_full	TinyCFL	binary	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.001	12	accuracy	constant	0		
+B1_P1_TinyCFL_binary_s46	P1	tinycfl_full	TinyCFL	binary	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.001	12	accuracy	constant	0		
+B1_P1_FedMM_binary_s42	P1	fedmm_attn	FedMultimodal-Attention	binary	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	12	accuracy	cosine	5		
+B1_P1_FedMM_binary_s43	P1	fedmm_attn	FedMultimodal-Attention	binary	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	12	accuracy	cosine	5		
+B1_P1_FedMM_binary_s44	P1	fedmm_attn	FedMultimodal-Attention	binary	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	12	accuracy	cosine	5		
+B1_P1_FedMM_binary_s45	P1	fedmm_attn	FedMultimodal-Attention	binary	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	12	accuracy	cosine	5		
+B1_P1_FedMM_binary_s46	P1	fedmm_attn	FedMultimodal-Attention	binary	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	12	accuracy	cosine	5		
+B1_P2_f0_FedMM_binary_s42	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f0_FedMM_binary_s43	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f0_FedMM_binary_s44	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f0_FedMM_binary_s45	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f0_FedMM_binary_s46	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f0_FLFD_binary_s42	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f0_FLFD_binary_s43	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f0_FLFD_binary_s44	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f0_FLFD_binary_s45	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f0_FLFD_binary_s46	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f0_TinyCFL_binary_s42	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	42	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold0_binary
+B1_P2_f0_TinyCFL_binary_s43	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	43	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold0_binary
+B1_P2_f0_TinyCFL_binary_s44	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	44	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold0_binary
+B1_P2_f0_TinyCFL_binary_s45	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	45	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold0_binary
+B1_P2_f0_TinyCFL_binary_s46	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold0_v1_fallpos	test	0	46	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold0_binary
+B1_P2_f1_FedMM_binary_s42	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f1_FedMM_binary_s43	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f1_FedMM_binary_s44	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f1_FedMM_binary_s45	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f1_FedMM_binary_s46	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f1_FLFD_binary_s42	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f1_FLFD_binary_s43	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f1_FLFD_binary_s44	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f1_FLFD_binary_s45	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f1_FLFD_binary_s46	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f1_TinyCFL_binary_s42	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	42	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold1_binary
+B1_P2_f1_TinyCFL_binary_s43	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	43	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold1_binary
+B1_P2_f1_TinyCFL_binary_s44	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	44	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold1_binary
+B1_P2_f1_TinyCFL_binary_s45	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	45	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold1_binary
+B1_P2_f1_TinyCFL_binary_s46	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold1_v1_fallpos	test	1	46	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold1_binary
+B1_P2_f2_FedMM_binary_s42	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f2_FedMM_binary_s43	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f2_FedMM_binary_s44	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f2_FedMM_binary_s45	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f2_FedMM_binary_s46	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f2_FLFD_binary_s42	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f2_FLFD_binary_s43	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f2_FLFD_binary_s44	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f2_FLFD_binary_s45	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f2_FLFD_binary_s46	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f2_TinyCFL_binary_s42	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	42	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold2_binary
+B1_P2_f2_TinyCFL_binary_s43	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	43	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold2_binary
+B1_P2_f2_TinyCFL_binary_s44	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	44	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold2_binary
+B1_P2_f2_TinyCFL_binary_s45	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	45	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold2_binary
+B1_P2_f2_TinyCFL_binary_s46	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold2_v1_fallpos	test	2	46	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold2_binary
+B1_P2_f3_FedMM_binary_s42	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f3_FedMM_binary_s43	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f3_FedMM_binary_s44	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f3_FedMM_binary_s45	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f3_FedMM_binary_s46	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f3_FLFD_binary_s42	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f3_FLFD_binary_s43	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f3_FLFD_binary_s44	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f3_FLFD_binary_s45	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f3_FLFD_binary_s46	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f3_TinyCFL_binary_s42	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	42	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold3_binary
+B1_P2_f3_TinyCFL_binary_s43	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	43	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold3_binary
+B1_P2_f3_TinyCFL_binary_s44	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	44	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold3_binary
+B1_P2_f3_TinyCFL_binary_s45	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	45	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold3_binary
+B1_P2_f3_TinyCFL_binary_s46	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold3_v1_fallpos	test	3	46	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold3_binary
+B1_P2_f4_FedMM_binary_s42	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f4_FedMM_binary_s43	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f4_FedMM_binary_s44	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f4_FedMM_binary_s45	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f4_FedMM_binary_s46	P2	fedmm_attn	FedMultimodal-Attention	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P2_f4_FLFD_binary_s42	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f4_FLFD_binary_s43	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f4_FLFD_binary_s44	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f4_FLFD_binary_s45	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f4_FLFD_binary_s46	P2	flfd	FL-FD	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P2_f4_TinyCFL_binary_s42	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	42	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold4_binary
+B1_P2_f4_TinyCFL_binary_s43	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	43	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold4_binary
+B1_P2_f4_TinyCFL_binary_s44	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	44	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold4_binary
+B1_P2_f4_TinyCFL_binary_s45	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	45	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold4_binary
+B1_P2_f4_TinyCFL_binary_s46	P2	tinycfl_full	TinyCFL	binary	protocol_subject_heldout_strict_fold4_v1_fallpos	test	4	46	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_fold4_binary
+B1_P3_FedMM_binary_s42	P3	fedmm_attn	FedMultimodal-Attention	binary	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P3_FedMM_binary_s43	P3	fedmm_attn	FedMultimodal-Attention	binary	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P3_FedMM_binary_s44	P3	fedmm_attn	FedMultimodal-Attention	binary	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P3_FedMM_binary_s45	P3	fedmm_attn	FedMultimodal-Attention	binary	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P3_FedMM_binary_s46	P3	fedmm_attn	FedMultimodal-Attention	binary	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.0005	12	accuracy	cosine	5	2	
+B1_P3_FLFD_binary_s42	P3	flfd	FL-FD	binary	protocol_final_v2_fallpos	test	-1	42	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P3_FLFD_binary_s43	P3	flfd	FL-FD	binary	protocol_final_v2_fallpos	test	-1	43	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P3_FLFD_binary_s44	P3	flfd	FL-FD	binary	protocol_final_v2_fallpos	test	-1	44	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P3_FLFD_binary_s45	P3	flfd	FL-FD	binary	protocol_final_v2_fallpos	test	-1	45	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P3_FLFD_binary_s46	P3	flfd	FL-FD	binary	protocol_final_v2_fallpos	test	-1	46	200	3	4	sgd	0.001	12	accuracy	constant	0	2	
+B1_P3_TinyCFL_binary_s42	P3	tinycfl_full	TinyCFL	binary	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_p3_binary
+B1_P3_TinyCFL_binary_s43	P3	tinycfl_full	TinyCFL	binary	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_p3_binary
+B1_P3_TinyCFL_binary_s44	P3	tinycfl_full	TinyCFL	binary	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_p3_binary
+B1_P3_TinyCFL_binary_s45	P3	tinycfl_full	TinyCFL	binary	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_p3_binary
+B1_P3_TinyCFL_binary_s46	P3	tinycfl_full	TinyCFL	binary	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.001	12	accuracy	constant	0	2	checkpoints/tinycfl_p3_binary

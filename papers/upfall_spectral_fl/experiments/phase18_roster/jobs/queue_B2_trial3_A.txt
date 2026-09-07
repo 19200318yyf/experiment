@@ -1,0 +1,17 @@
+# Phase18 B2: TinyCFL/FedMM/FL-FD 11-class P3
+job_id	stage	method	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	clients_per_round	selection_metric	lr_schedule	warmup_rounds	inner_val_trial	frontend_ckpt_dir
+B2_P3_FedMM_multiclass_s42	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s43	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s44	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s45	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FedMM_multiclass_s46	P3	fedmm_attn	FedMultimodal-Attention	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.0005	12	macro_f1	cosine	5	2	
+B2_P3_FLFD_multiclass_s42	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s43	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s44	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s45	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_FLFD_multiclass_s46	P3	flfd	FL-FD	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	sgd	0.001	12	macro_f1	constant	0	2	
+B2_P3_TinyCFL_multiclass_s42	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	42	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s43	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	43	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s44	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	44	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s45	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	45	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3
+B2_P3_TinyCFL_multiclass_s46	P3	tinycfl_full	TinyCFL	multiclass	protocol_final_v2_fallpos	test	-1	46	200	3	4	adam	0.001	12	macro_f1	constant	0	2	checkpoints/tinycfl_p3

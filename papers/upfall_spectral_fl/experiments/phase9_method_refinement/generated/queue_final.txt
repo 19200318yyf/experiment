@@ -1,0 +1,4 @@
+# 由开发集结果自动生成；final v2 不参与方法选择
+a4pl multiclass 42 final_v2 r50lin_refine_finalv2
+a4pl multiclass 43 final_v2 r50lin_refine_finalv2
+a4pl multiclass 44 final_v2 r50lin_refine_finalv2

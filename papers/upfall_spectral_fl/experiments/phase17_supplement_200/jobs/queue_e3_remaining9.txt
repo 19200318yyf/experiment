@@ -1,0 +1,11 @@
+# Phase17 E3 remaining 9 jobs
+job_id	experiment	stage	fed_method	method_internal	method_paper	task	protocol_dir	eval_split	fold	seed	rounds	local_epochs	batch_size	optimizer	learning_rate	num_clients	clients_per_round	selection_metric	require_disjoint_clients	num_segments	fft_length	window	keep_dc	lr_schedule	warmup_rounds	min_learning_rate	weight_decay	fedprox_mu	inner_val_trial
+E3_hann_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hann	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_hamming_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		hamming	1	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s42	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	42	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s43	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	43	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s44	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	44	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s45	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	45	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	
+E3_dropdc_A4PLR_s46	E3	A1	fedavg	A4PLR	MACSF	multiclass	protocol_dev_v2_fallpos	val	-1	46	200	3	4	adam	0.0005	15	12	macro_f1	1	4		rectangular	0	cosine	5	1e-5	0	0.0	

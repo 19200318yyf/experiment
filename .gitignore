@@ -1,8 +1,15 @@
-# Python environments and caches
+# =============================================================================
+# 上传原则（给 Gitee / Git 用）
+#   要传：代码、脚本、配置、队列、说明文档、实验规划/结果/总结、分析表
+#   不传：实验自动出图、原始数据、训练权重、runs、日志、密钥、虚拟环境、第三方论文 PDF
+# =============================================================================
+
+# ----- Python 环境与缓存 -----
 .venv/
 venv/
 env/
 **/__pycache__/
+**/_bytecode_backup/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
@@ -11,14 +18,18 @@ env/
 .coverage
 htmlcov/
 
-# Editors and operating-system files
+# ----- 编辑器 / 系统杂文件 / 备份 -----
 .cursor/
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+*~
+*.bak
+*.bak_*
+*.swp
 
-# Local credentials and connection state
+# ----- 本地密钥与连接状态 -----
 .env
 .env.*
 !.env.example
@@ -32,34 +43,34 @@ id_ed25519
 .gitee_known_hosts
 .gitee_known_hosts.tmp
 
-# Raw datasets, processed tensors, and legacy copies
+# ----- 原始数据、预处理张量、历史拷贝（体积很大，不进仓库） -----
 /dataset/
-!/dataset/.gitkeep
 /outputs/
 /legacy/
 /newfolder/
 /papers/upfall_spectral_fl/data/
 
-# Training runs, caches, checkpoints, and transient job state
+# ----- 训练过程产物：权重目录、日志、锁文件（汇总结果不在这里） -----
 **/runs/
 **/checkpoints/
 **/pretrain/
 **/logs/
 **/pids/
-papers/upfall_spectral_fl/experiments/phase9_method_refinement/generated/
-papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/generated/
-papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/generated_adam_aligned/
-papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/runs_adam_aligned/
 **/wandb/
 **/tensorboard/
 **/hf_cache/
 **/.lock/
+**/claims/
+**/state/
+**/smoke/
 *.pid
 nohup.out
-*.out
 *.log
 
-# Model weights and generated binary arrays
+# Phase10 的 runs 目录名不是 runs/，单独排除
+papers/upfall_spectral_fl/experiments/phase10_reviewer_revision/runs_adam_aligned/
+
+# ----- 模型权重与二进制数组 -----
 *.pt
 *.pth
 *.ckpt
@@ -71,14 +82,22 @@ nohup.out
 *.npy
 *.npz
 
-# Download archives and third-party reference paper
+# ----- 实验自动出图不传（混淆矩阵/收敛曲线/鲁棒性等 png、svg、pdf） -----
+# 根目录 figures/ 里已经入库的论文用图不受影响；这里只挡实验目录里新生成的图。
+papers/**/experiments/**/*.png
+papers/**/experiments/**/*.svg
+papers/**/experiments/**/*.pdf
+papers/**/experiments/**/figures/
+
+# ----- 压缩包；第三方参考论文 PDF（版权 + 体积） -----
 *.zip
 *.7z
 *.tar
 *.tar.gz
 /FL-FD Federatedlearning-based fall detection with multimodaldatafusion.pdf
+涉及论文/*.pdf
 
-# LaTeX temporary files
+# ----- LaTeX 中间文件（源码 .tex / .bib 会上传） -----
 .latex-build/
 *.aux
 *.bbl
@@ -86,26 +105,18 @@ nohup.out
 *.blg
 *.fdb_latexmk
 *.fls
-*.log
 *.out
 *.run.xml
 *.synctex.gz
 *.toc
 
-# Local handoff notes and scratch probes (do not upload to the experiment repo)
+# ----- 本地草稿目录：只上传文稿源码，其它当草稿纸 -----
 /NEW_SESSION_*/
 /tmp/
-
-# Phase11 runtime products are generated on the server. Keep the directory
-# skeleton and source-controlled templates, but never commit checkpoints,
-# logs, summaries, figures, state or release archives.
-papers/upfall_spectral_fl/experiments/phase11_macsf_final/
-papers/upfall_spectral_fl/experiments/phase12_thesis_final_real5d/
-papers/upfall_spectral_fl/experiments/phase14_macsf_search_r200/
-papers/upfall_spectral_fl/experiments/phase16_external_methods/
-papers/upfall_spectral_fl/experiments/phase15_macsf_o2_locked/
-papers/upfall_spectral_fl/experiments/phase17_supplement_200/analysis/
-papers/upfall_spectral_fl/experiments/phase17_supplement_200/jobs/
-papers/upfall_spectral_fl/experiments/phase17_supplement_200/state/claims/
-papers/upfall_spectral_fl/experiments/phase17_supplement_200/state/e8_claims/
-zzz/
+zzz/*
+!zzz/*.tex
+!zzz/*.bib
+!zzz/*.md
+zzz/*.pdf
+zzz/*.bak
+zzz/*.bak_*

@@ -1,0 +1,30 @@
+# Phase20: stage-conditioned MACSF audit
+
+Date: 2026-09-06
+Status: PLANNED, smoke test not started
+
+## Question
+Does making the spectral residual weight depend on the paired temporal/spectral segment improve strict unseen-subject recognition, and does shuffling the spectral segments change predictions?
+
+## Hypothesis
+A bounded segment-conditioned residual gate should improve or preserve P2 Macro-F1 relative to A4PLR. A fixed-checkpoint segment-shuffle test should change outputs if segment correspondence is actually used.
+
+## Variants
+- A4PLR: existing MACSF, unchanged historical reference.
+- A4SCG: A4PLR plus bounded per-segment gate alpha_p = sigmoid(MLP([z_time_p, r_cs_p])); residual contribution is 0.1 * alpha_p * r_cs_p.
+
+## Protocol
+1. Smoke: P2 fold0, seed42, multiclass, 3 rounds only, output must include checkpoint and metrics.
+2. Full: only after smoke passes, P2 5 folds x 5 seeds, then P1/P3 5 seeds each.
+3. Same data manifests, optimizer, seed set, selection metric, and 200-round O2 budget as A4PLR.
+4. No external baseline or SCAFFOLD launch in this phase.
+
+## Acceptance gates
+- Existing A4PLR checkpoint loads without modification.
+- A4SCG forward shape and backward pass pass on synthetic input.
+- Parameter delta is documented.
+- Segment shuffle changes A4SCG logits by a nonzero, recorded amount.
+- Report every job, command, GPU, start/end time, status, and output path in RUN_LOG.md.
+
+## Evidence boundary
+The smoke result is not a paper result. Full claims require all planned P2/P1/P3 jobs and the shuffle audit.

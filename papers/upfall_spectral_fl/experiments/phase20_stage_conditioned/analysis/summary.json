@@ -1,0 +1,182 @@
+{
+  "status": "COMPLETE",
+  "n_completed": 70,
+  "n_planned": 70,
+  "time": "2026-09-06T22:10:23.775193+00:00",
+  "groups": {
+    "A4SCG_P1": {
+      "n": 5,
+      "expected": 5,
+      "mean": 96.71328393800333,
+      "std": 0.5506615013235725,
+      "runs": [
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4SCG_s42/20260907_044422_fedavg_A4SCG_multiclass_s42_P20_P1_f-1_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4SCG_s43/20260907_045322_fedavg_A4SCG_multiclass_s43_P20_P1_f-1_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4SCG_s44/20260907_050225_fedavg_A4SCG_multiclass_s44_P20_P1_f-1_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4SCG_s45/20260907_051129_fedavg_A4SCG_multiclass_s45_P20_P1_f-1_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4SCG_s46/20260907_052033_fedavg_A4SCG_multiclass_s46_P20_P1_f-1_A4SCG_s46"
+      ],
+      "shuffle_mean": {
+        "reverse": 96.71328393800333,
+        "rotate1": 96.71328393800333,
+        "swap_pairs": 96.71328393800333
+      }
+    },
+    "A4SCG_P2": {
+      "n": 25,
+      "expected": 25,
+      "mean": 86.83670787721267,
+      "std": 3.7819098978923997,
+      "runs": [
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4SCG_s42/20260906_191458_fedavg_A4SCG_multiclass_s42_P20_P2_f0_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4SCG_s43/20260906_193148_fedavg_A4SCG_multiclass_s43_P20_P2_f0_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4SCG_s44/20260906_194829_fedavg_A4SCG_multiclass_s44_P20_P2_f0_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4SCG_s45/20260906_200516_fedavg_A4SCG_multiclass_s45_P20_P2_f0_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4SCG_s46/20260906_202155_fedavg_A4SCG_multiclass_s46_P20_P2_f0_A4SCG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4SCG_s42/20260906_203746_fedavg_A4SCG_multiclass_s42_P20_P2_f1_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4SCG_s43/20260906_205411_fedavg_A4SCG_multiclass_s43_P20_P2_f1_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4SCG_s44/20260906_211218_fedavg_A4SCG_multiclass_s44_P20_P2_f1_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4SCG_s45/20260906_212844_fedavg_A4SCG_multiclass_s45_P20_P2_f1_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4SCG_s46/20260906_214458_fedavg_A4SCG_multiclass_s46_P20_P2_f1_A4SCG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4SCG_s42/20260907_004134_fedavg_A4SCG_multiclass_s42_P20_P2_f2_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4SCG_s43/20260907_005810_fedavg_A4SCG_multiclass_s43_P20_P2_f2_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4SCG_s44/20260907_011437_fedavg_A4SCG_multiclass_s44_P20_P2_f2_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4SCG_s45/20260907_013204_fedavg_A4SCG_multiclass_s45_P20_P2_f2_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4SCG_s46/20260907_014840_fedavg_A4SCG_multiclass_s46_P20_P2_f2_A4SCG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4SCG_s42/20260907_020512_fedavg_A4SCG_multiclass_s42_P20_P2_f3_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4SCG_s43/20260907_022147_fedavg_A4SCG_multiclass_s43_P20_P2_f3_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4SCG_s44/20260907_023816_fedavg_A4SCG_multiclass_s44_P20_P2_f3_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4SCG_s45/20260907_025458_fedavg_A4SCG_multiclass_s45_P20_P2_f3_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4SCG_s46/20260907_031100_fedavg_A4SCG_multiclass_s46_P20_P2_f3_A4SCG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4SCG_s42/20260907_032706_fedavg_A4SCG_multiclass_s42_P20_P2_f4_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4SCG_s43/20260907_034335_fedavg_A4SCG_multiclass_s43_P20_P2_f4_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4SCG_s44/20260907_035957_fedavg_A4SCG_multiclass_s44_P20_P2_f4_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4SCG_s45/20260907_041540_fedavg_A4SCG_multiclass_s45_P20_P2_f4_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4SCG_s46/20260907_043132_fedavg_A4SCG_multiclass_s46_P20_P2_f4_A4SCG_s46"
+      ],
+      "shuffle_mean": {
+        "reverse": 86.83670787721267,
+        "rotate1": 86.83670787721267,
+        "swap_pairs": 86.83670787721267
+      }
+    },
+    "A4SCG_P3": {
+      "n": 5,
+      "expected": 5,
+      "mean": 92.4455667351205,
+      "std": 1.4177382006735013,
+      "runs": [
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4SCG_s42/20260907_052929_fedavg_A4SCG_multiclass_s42_P20_P3_f-1_A4SCG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4SCG_s43/20260907_053834_fedavg_A4SCG_multiclass_s43_P20_P3_f-1_A4SCG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4SCG_s44/20260907_054746_fedavg_A4SCG_multiclass_s44_P20_P3_f-1_A4SCG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4SCG_s45/20260907_055653_fedavg_A4SCG_multiclass_s45_P20_P3_f-1_A4SCG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4SCG_s46/20260907_060547_fedavg_A4SCG_multiclass_s46_P20_P3_f-1_A4SCG_s46"
+      ],
+      "shuffle_mean": {
+        "reverse": 92.4455667351205,
+        "rotate1": 92.4455667351205,
+        "swap_pairs": 92.4455667351205
+      }
+    },
+    "A4ECG_P1": {
+      "n": 5,
+      "expected": 5,
+      "mean": 96.71492736036674,
+      "std": 0.5515560582259068,
+      "runs": [
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4ECG_s42/20260907_044853_fedavg_A4ECG_multiclass_s42_P20_P1_f-1_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4ECG_s43/20260907_045757_fedavg_A4ECG_multiclass_s43_P20_P1_f-1_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4ECG_s44/20260907_050702_fedavg_A4ECG_multiclass_s44_P20_P1_f-1_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4ECG_s45/20260907_051602_fedavg_A4ECG_multiclass_s45_P20_P1_f-1_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P1_f-1_A4ECG_s46/20260907_052503_fedavg_A4ECG_multiclass_s46_P20_P1_f-1_A4ECG_s46"
+      ],
+      "shuffle_mean": {
+        "reverse": 96.71492736036674,
+        "rotate1": 96.71492736036674,
+        "swap_pairs": 96.71492736036674
+      }
+    },
+    "A4ECG_P2": {
+      "n": 25,
+      "expected": 25,
+      "mean": 86.72014717229148,
+      "std": 4.101232233604871,
+      "runs": [
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4ECG_s42/20260906_192314_fedavg_A4ECG_multiclass_s42_P20_P2_f0_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4ECG_s43/20260906_194003_fedavg_A4ECG_multiclass_s43_P20_P2_f0_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4ECG_s44/20260906_195657_fedavg_A4ECG_multiclass_s44_P20_P2_f0_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4ECG_s45/20260906_201343_fedavg_A4ECG_multiclass_s45_P20_P2_f0_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f0_A4ECG_s46/20260906_202946_fedavg_A4ECG_multiclass_s46_P20_P2_f0_A4ECG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4ECG_s42/20260906_204608_fedavg_A4ECG_multiclass_s42_P20_P2_f1_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4ECG_s43/20260906_210221_fedavg_A4ECG_multiclass_s43_P20_P2_f1_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4ECG_s44/20260906_212037_fedavg_A4ECG_multiclass_s44_P20_P2_f1_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4ECG_s45/20260906_213657_fedavg_A4ECG_multiclass_s45_P20_P2_f1_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f1_A4ECG_s46/20260907_003331_fedavg_A4ECG_multiclass_s46_P20_P2_f1_A4ECG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4ECG_s42/20260907_004948_fedavg_A4ECG_multiclass_s42_P20_P2_f2_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4ECG_s43/20260907_010624_fedavg_A4ECG_multiclass_s43_P20_P2_f2_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4ECG_s44/20260907_012302_fedavg_A4ECG_multiclass_s44_P20_P2_f2_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4ECG_s45/20260907_014018_fedavg_A4ECG_multiclass_s45_P20_P2_f2_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f2_A4ECG_s46/20260907_015700_fedavg_A4ECG_multiclass_s46_P20_P2_f2_A4ECG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4ECG_s42/20260907_021332_fedavg_A4ECG_multiclass_s42_P20_P2_f3_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4ECG_s43/20260907_023004_fedavg_A4ECG_multiclass_s43_P20_P2_f3_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4ECG_s44/20260907_024636_fedavg_A4ECG_multiclass_s44_P20_P2_f3_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4ECG_s45/20260907_030302_fedavg_A4ECG_multiclass_s45_P20_P2_f3_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f3_A4ECG_s46/20260907_031904_fedavg_A4ECG_multiclass_s46_P20_P2_f3_A4ECG_s46",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4ECG_s42/20260907_033523_fedavg_A4ECG_multiclass_s42_P20_P2_f4_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4ECG_s43/20260907_035152_fedavg_A4ECG_multiclass_s43_P20_P2_f4_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4ECG_s44/20260907_040753_fedavg_A4ECG_multiclass_s44_P20_P2_f4_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4ECG_s45/20260907_042326_fedavg_A4ECG_multiclass_s45_P20_P2_f4_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P2_f4_A4ECG_s46/20260907_043944_fedavg_A4ECG_multiclass_s46_P20_P2_f4_A4ECG_s46"
+      ],
+      "shuffle_mean": {
+        "reverse": 86.72014717229148,
+        "rotate1": 86.72014717229148,
+        "swap_pairs": 86.72014717229148
+      }
+    },
+    "A4ECG_P3": {
+      "n": 5,
+      "expected": 5,
+      "mean": 91.71516489357019,
+      "std": 1.5705791063126155,
+      "runs": [
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4ECG_s42/20260907_053358_fedavg_A4ECG_multiclass_s42_P20_P3_f-1_A4ECG_s42",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4ECG_s43/20260907_054310_fedavg_A4ECG_multiclass_s43_P20_P3_f-1_A4ECG_s43",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4ECG_s44/20260907_055214_fedavg_A4ECG_multiclass_s44_P20_P3_f-1_A4ECG_s44",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4ECG_s45/20260907_060130_fedavg_A4ECG_multiclass_s45_P20_P3_f-1_A4ECG_s45",
+        "/home/shaokun/FL-FD/papers/upfall_spectral_fl/experiments/phase20_stage_conditioned/runs/P20_P3_f-1_A4ECG_s46/20260907_061020_fedavg_A4ECG_multiclass_s46_P20_P3_f-1_A4ECG_s46"
+      ],
+      "shuffle_mean": {
+        "reverse": 91.71516489357019,
+        "rotate1": 91.71516489357019,
+        "swap_pairs": 91.71516489357019
+      }
+    }
+  },
+  "paired_stage_minus_event": {
+    "P1": {
+      "n": 5,
+      "mean": -0.0016434223634121281,
+      "std": 0.0036748041203328815,
+      "wins": 0,
+      "losses": 1,
+      "ties": 4
+    },
+    "P2": {
+      "n": 25,
+      "mean": 0.11656070492120194,
+      "std": 1.6071021978236741,
+      "wins": 12,
+      "losses": 11,
+      "ties": 2
+    },
+    "P3": {
+      "n": 5,
+      "mean": 0.7304018415503037,
+      "std": 0.5259541965160363,
+      "wins": 4,
+      "losses": 0,
+      "ties": 1
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# phase5 新增依赖（带版本，勿 -U 升级 torch）
+scikit-learn>=1.3.0,<2.0.0

@@ -1,0 +1,10 @@
+{
+  "macsf_total_params": 499371,
+  "macsf_trainable_params": 499371,
+  "tinycfl_total_params": 481443,
+  "tinycfl_trainable_params": 66435,
+  "tinycfl_frontend_params": 415008,
+  "comm_ratio_trainable": 7.516685482050124,
+  "comm_bytes_per_round_macsf": 1997484,
+  "comm_bytes_per_round_tinycfl": 265740
+}

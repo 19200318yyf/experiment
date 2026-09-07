@@ -1,0 +1,42 @@
+{
+  "method": "a4pl",
+  "method_name": "普通直接频域注入",
+  "rule": "平均Accuracy距最高值不超过0.3个百分点时，优先标准差更低者；再比较平均Accuracy和Macro-F1",
+  "best_accuracy_mean": 91.26016260162602,
+  "selected_metrics": {
+    "method": "a4pl",
+    "method_name": "普通直接频域注入",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 91.26016260162602,
+    "accuracy_std": 0.9314178241780158,
+    "macro_f1_mean": 91.18870625636909,
+    "macro_f1_std": 0.8815426359191626,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  "eligible_candidates": [
+    {
+      "method": "a4pl",
+      "method_name": "普通直接频域注入",
+      "split": "dev",
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "accuracy_mean": 91.26016260162602,
+      "accuracy_std": 0.9314178241780158,
+      "macro_f1_mean": 91.18870625636909,
+      "macro_f1_std": 0.8815426359191626,
+      "communication_total_mib_mean": 1240.4411315917969,
+      "communication_per_round_mib_mean": 24.808822631835938
+    }
+  ]
+}

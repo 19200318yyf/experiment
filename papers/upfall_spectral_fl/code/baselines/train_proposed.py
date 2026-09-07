@@ -35,12 +35,12 @@ from spectral_config import (
 
 PROPOSED_VARIANTS = frozenset({
     "A0", "A0L", "A1", "A1V", "A1I", "A1L", "A1LI", "A2", "A2L", "A3", "A3L",
-    "A4", "A4L", "A4PL", "A4PLU", "A4PLR", "A4LN", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
+    "A4", "A4L", "A4PL", "A4PLU", "A4PLR", "A4COS", "A4LN", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
     "IMU", "IMUL", "VIDEO", "VIDEOL",
 })
 
 A4_FUSION_STATS_VARIANTS = frozenset({
-    "A4", "A4L", "A4PL", "A4PLU", "A4PLR", "A4LN", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
+    "A4", "A4L", "A4PL", "A4PLU", "A4PLR", "A4COS", "A4LN", "A4NR", "A4FC", "A4ND", "A4NC", "A4NH", "A4HO",
 })
 
 ROBUSTNESS_MISSING_RATES = (0.0, 0.2, 0.5, 1.0)

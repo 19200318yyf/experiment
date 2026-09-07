@@ -1,0 +1,172 @@
+[
+  {
+    "method": "a1l",
+    "method_name": "时域门控融合",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 89.83739837398375,
+    "accuracy_std": 1.960091618087998,
+    "macro_f1_mean": 89.68647296438276,
+    "macro_f1_std": 1.9991602467950151,
+    "communication_total_mib_mean": 1236.3126754760742,
+    "communication_per_round_mib_mean": 24.726253509521484
+  },
+  {
+    "method": "a4l",
+    "method_name": "受控频域残差",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 91.0569105691057,
+    "accuracy_std": 0.3520428470668448,
+    "macro_f1_mean": 91.07663376805016,
+    "macro_f1_std": 0.2564842889882336,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  {
+    "method": "a4l",
+    "method_name": "受控频域残差",
+    "split": "final",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 93.4959349593496,
+    "accuracy_std": 1.86283564835603,
+    "macro_f1_mean": 93.60608687862033,
+    "macro_f1_std": 1.8514085982731872,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  {
+    "method": "a4ln",
+    "method_name": "归一化直接频域注入",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 90.2439024390244,
+    "accuracy_std": 0.6097560975609753,
+    "macro_f1_mean": 90.23463130542893,
+    "macro_f1_std": 0.5176968855845449,
+    "communication_total_mib_mean": 1240.4386520385742,
+    "communication_per_round_mib_mean": 24.808773040771484
+  },
+  {
+    "method": "a4pl",
+    "method_name": "普通直接频域注入",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 91.26016260162602,
+    "accuracy_std": 0.9314178241780158,
+    "macro_f1_mean": 91.18870625636909,
+    "macro_f1_std": 0.8815426359191626,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  {
+    "method": "a4pl",
+    "method_name": "普通直接频域注入",
+    "split": "final",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 92.6829268292683,
+    "accuracy_std": 0.6097560975609753,
+    "macro_f1_mean": 92.77197468638148,
+    "macro_f1_std": 0.6677290873834291,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  {
+    "method": "a4plr",
+    "method_name": "归一化交叉频谱（仅实部）",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 90.85365853658537,
+    "accuracy_std": 1.8292682926829258,
+    "macro_f1_mean": 90.81124672530453,
+    "macro_f1_std": 1.791085741941534,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  {
+    "method": "a4plu",
+    "method_name": "未归一化复交叉频谱",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 34.959349593495936,
+    "accuracy_std": 1.8628356483560315,
+    "macro_f1_mean": 29.68760512505966,
+    "macro_f1_std": 0.9473093468108809,
+    "communication_total_mib_mean": 1240.4411315917969,
+    "communication_per_round_mib_mean": 24.808822631835938
+  },
+  {
+    "method": "imul",
+    "method_name": "仅惯性模态",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 76.21951219512195,
+    "accuracy_std": 0.6097560975609753,
+    "macro_f1_mean": 75.69958991773963,
+    "macro_f1_std": 0.7160839659546332,
+    "communication_total_mib_mean": 379.6964645385742,
+    "communication_per_round_mib_mean": 7.593929290771484
+  },
+  {
+    "method": "videol",
+    "method_name": "仅视觉模态",
+    "split": "dev",
+    "n_seeds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "accuracy_mean": 85.5691056910569,
+    "accuracy_std": 1.8628356483560315,
+    "macro_f1_mean": 85.3645720933851,
+    "macro_f1_std": 2.0813686468111157,
+    "communication_total_mib_mean": 656.3749313354492,
+    "communication_per_round_mib_mean": 13.127498626708984
+  }
+]
